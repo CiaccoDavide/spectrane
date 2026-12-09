@@ -1,0 +1,5 @@
+/target
+/recordings
+/test-media
+*.ffmpeg.log
+.DS_Store

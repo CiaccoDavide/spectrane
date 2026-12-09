@@ -1,0 +1,18 @@
+// Feedback: an 8-fold kaleidoscope tunnel painted by the spectrum ring, inverting on hard hits.
+(
+    name: "kaleido-ink",
+    active_scene: "Feedback",
+    scenes: {
+        "Feedback": [
+            (name: "kaleido segments", base: 8.0, mods: []),
+            (name: "zoom", base: 1.2, mods: [(source: Bass, amount: 0.15, curve: Squared, smooth_ms: 30.0)]),
+            (name: "rotate", base: -0.25, mods: [(source: BeatSine, amount: 0.05, curve: Linear, smooth_ms: 0.0)]),
+            (name: "decay", base: 0.965, mods: []),
+            (name: "hue drift", base: 0.8, mods: []),
+            (name: "wave amount", base: 0.3, mods: []),
+            (name: "invert flash", base: 0.5, mods: []),
+        ],
+    },
+    post: (bloom: 0.9, chroma: 0.9, saturation: 1.2),
+    transition: (duration: 1.5, style: Crossfade, on_beat: true),
+)

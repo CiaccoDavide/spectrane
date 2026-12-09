@@ -1,0 +1,18 @@
+// Raymarch: the Mandelbox variant, its folds breathing with the kick and its veins lit by the hats.
+(
+    name: "mandelbox-pulse",
+    active_scene: "Raymarch",
+    scenes: {
+        "Raymarch": [
+            (name: "variant", base: 1.0, mods: []),
+            (name: "scale", base: 2.4, mods: [(source: Bass, amount: 0.05, curve: Squared, smooth_ms: 50.0)]),
+            (name: "iterations", base: 10.0, mods: []),
+            (name: "camera distance", base: 3.3, mods: [(source: BeatSine, amount: -0.02, curve: Linear, smooth_ms: 0.0)]),
+            (name: "hue", base: 0.08, mods: [(source: Centroid, amount: 0.3, curve: Linear, smooth_ms: 600.0)]),
+            (name: "color spread", base: 0.6, mods: []),
+            (name: "glow", base: 1.4, mods: [(source: Onset, amount: 0.15, curve: Linear, smooth_ms: 0.0)]),
+        ],
+    },
+    post: (bloom: 1.0, exposure: 1.1, contrast: 0.35),
+    transition: (duration: 2.0, style: Radial, on_beat: true),
+)

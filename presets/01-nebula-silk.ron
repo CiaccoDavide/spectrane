@@ -1,0 +1,17 @@
+// Particles: slow cool silk that tears open on kicks. Parameters not listed keep their scene defaults.
+(
+    name: "nebula-silk",
+    active_scene: "Particles",
+    scenes: {
+        "Particles": [
+            (name: "field strength", base: 2.6, mods: [(source: Bass, amount: 0.35, curve: Squared, smooth_ms: 60.0)]),
+            (name: "field speed", base: 0.25, mods: [(source: Mid, amount: 0.12, curve: Linear, smooth_ms: 200.0)]),
+            (name: "burst", base: 3.5, mods: []),
+            (name: "hue", base: 0.58, mods: [(source: LfoSlow, amount: 0.12, curve: Smooth, smooth_ms: 0.0)]),
+            (name: "orbit speed", base: 0.04, mods: []),
+            (name: "streak", base: 1.4, mods: [(source: Flux, amount: 0.2, curve: Linear, smooth_ms: 80.0)]),
+        ],
+    },
+    post: (bloom: 1.1, chroma: 0.4, grain: 0.15, saturation: 1.05),
+    transition: (duration: 3.0, style: Dissolve, on_beat: true),
+)

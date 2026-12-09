@@ -1,0 +1,20 @@
+// Raymarch: a slowly orbiting Menger sponge, fog thick enough to read as architecture.
+(
+    name: "menger-cathedral",
+    active_scene: "Raymarch",
+    scenes: {
+        "Raymarch": [
+            (name: "variant", base: 2.0, mods: []),
+            (name: "iterations", base: 5.0, mods: []),
+            (name: "fold angle A", base: 0.2, mods: [(source: LfoSlow, amount: 0.05, curve: Smooth, smooth_ms: 0.0)]),
+            (name: "camera distance", base: 3.4, mods: []),
+            (name: "color spread", base: 0.35, mods: []),
+            (name: "camera speed", base: 0.08, mods: []),
+            (name: "fog", base: 0.8, mods: []),
+            (name: "twist", base: 0.0, mods: [(source: Bass, amount: 0.08, curve: Squared, smooth_ms: 80.0)]),
+            (name: "hue", base: 0.62, mods: [(source: Centroid, amount: 0.2, curve: Linear, smooth_ms: 800.0)]),
+        ],
+    },
+    post: (bloom: 0.8, vignette: 0.7, contrast: 0.3),
+    transition: (duration: 4.0, style: LumaKey, on_beat: true),
+)

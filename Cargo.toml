@@ -1,0 +1,47 @@
+[package]
+name = "audio-visual-realtime"
+version = "0.1.0"
+edition = "2024"
+description = "Real-time audio-reactive visual engine for live performance, studio use and video rendering"
+
+[[bin]]
+name = "avr"
+path = "src/main.rs"
+
+[dependencies]
+# GPU and windowing
+wgpu = "30"
+winit = "0.30.13"
+glam = { version = "0.34", features = ["bytemuck"] }
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "1"
+
+# Control UI
+egui = "0.37"
+egui-wgpu = { version = "0.37", features = ["winit"] }
+egui-winit = "0.37"
+
+# Audio
+cpal = "0.18"
+rtrb = "0.3"
+realfft = "3.5"
+hound = "3.5"
+symphonia = { version = "0.5.5", features = ["mp3", "aac", "isomp4", "alac"] }
+
+# Infrastructure
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+ron = "0.12"
+notify = "7"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"

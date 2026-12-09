@@ -1,0 +1,14 @@
+// Hands-free set: starts on the geometry scene and advances to the next scene every 32 beats.
+(
+    name: "autopilot-set",
+    active_scene: "Geometry",
+    scenes: {
+        "Geometry": [
+            (name: "noise amount", base: 0.16, mods: [(source: Bass, amount: 0.3, curve: Squared, smooth_ms: 50.0)]),
+            (name: "spectrum amount", base: 0.35, mods: []),
+            (name: "twist", base: 0.6, mods: [(source: BarPhase, amount: 0.1, curve: Smooth, smooth_ms: 0.0)]),
+            (name: "facets", base: 0.0, mods: [(source: BeatRandom, amount: 0.6, curve: Gate, smooth_ms: 0.0)]),
+        ],
+    },
+    transition: (duration: 3.0, style: Dissolve, on_beat: true, auto_switch: true, auto_beats: 32),
+)
