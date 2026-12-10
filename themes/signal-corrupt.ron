@@ -1,0 +1,12 @@
+(
+    name: "signal-corrupt",
+    harmony: SplitComplementary,
+    hue: 0.34,
+    accent_hue: Some(0.92),
+    saturation: 1.05,
+    value: 0.42,
+    temperature: -0.15,
+    contrast: 0.95,
+    post_saturation: 1.25,
+    post_contrast: 1.15,
+)

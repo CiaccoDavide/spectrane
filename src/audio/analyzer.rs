@@ -5,7 +5,7 @@ use realfft::num_complex::Complex;
 use realfft::{RealFftPlanner, RealToComplex};
 use serde::{Deserialize, Serialize};
 
-use super::features::{AudioFeatures, NUM_BANDS, SPECTRUM_BINS, WAVE_LEN};
+use super::features::{AudioFeatures, CHROMA_BINS, NUM_BANDS, SPECTRUM_BINS, WAVE_LEN};
 
 pub const FFT_SIZE: usize = 2048;
 /// Analysis hop in samples. The analyzer advances on audio time, never on frame time,
@@ -35,6 +35,14 @@ pub struct AnalysisSettings {
     pub tilt_db_per_octave: f32,
     /// 0..1, higher fires more onsets.
     pub onset_sensitivity: f32,
+    /// Absolute RMS dB at/below which presence is 0 (scene goes dark/empty).
+    pub silence_db: f32,
+    /// Soft knee width in dB above `silence_db` where presence rises 0→1.
+    pub presence_knee_db: f32,
+    /// Presence envelope attack (ms). Fast so sound snaps the scene awake.
+    pub presence_attack_ms: f32,
+    /// Presence envelope release (ms). Slower so dropouts fade intentionally.
+    pub presence_release_ms: f32,
 }
 
 impl Default for AnalysisSettings {
@@ -47,8 +55,19 @@ impl Default for AnalysisSettings {
             agc: true,
             tilt_db_per_octave: 3.0,
             onset_sensitivity: 0.5,
+            silence_db: -45.0,
+            presence_knee_db: 12.0,
+            presence_attack_ms: 25.0,
+            presence_release_ms: 450.0,
         }
     }
+}
+
+/// Hermite smoothstep used for the absolute-level presence gate.
+pub fn presence_from_level(level_db: f32, silence_db: f32, knee_db: f32) -> f32 {
+    let knee = knee_db.max(0.5);
+    let t = ((level_db - silence_db) / knee).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
 }
 
 /// Tracks the recent peak level in dB and maps a level into 0..1 below it.
@@ -158,6 +177,10 @@ pub struct Analyzer {
     tempo_candidate: f32,
     tempo_candidate_hits: u32,
     samples_seen: u64,
+    prev_half_phase: f32,
+    prev_eighth_phase: f32,
+    prev_rms_lin: f32,
+    chroma_smooth: [f32; CHROMA_BINS],
     features: AudioFeatures,
 }
 
@@ -207,6 +230,10 @@ impl Analyzer {
             tempo_candidate: 120.0,
             tempo_candidate_hits: 0,
             samples_seen: 0,
+            prev_half_phase: 0.0,
+            prev_eighth_phase: 0.0,
+            prev_rms_lin: 0.0,
+            chroma_smooth: [0.0; CHROMA_BINS],
             features: AudioFeatures::default(),
         }
     }
@@ -271,6 +298,15 @@ impl Analyzer {
         }
         f.peak = peak;
         let rms_db = to_db((sum_sq / (HOP_SIZE * 2) as f32).sqrt());
+        f.level_db = rms_db;
+        let presence_target = presence_from_level(rms_db, s.silence_db, s.presence_knee_db);
+        f.presence = one_pole(
+            f.presence,
+            presence_target,
+            dt,
+            s.presence_attack_ms / 1000.0,
+            s.presence_release_ms / 1000.0,
+        );
 
         // Waveform: the most recent 1024 samples, decimated.
         let wave_scale = 10f32.powf(-self.rms_agc.peak_db / 20.0) * 0.35;
@@ -383,15 +419,115 @@ impl Analyzer {
             self.estimate_tempo();
         }
 
-        // Beat oscillator.
-        let f = &mut self.features;
-        f.beat = decay(f.beat, dt, 0.15);
-        f.beat_phase += dt * f.bpm / 60.0;
-        if f.beat_phase >= 1.0 {
-            f.beat_phase -= 1.0;
-            if f.beat_confidence > 0.08 && f.rms > 0.08 {
-                f.beat = 1.0;
-                f.beat_count += 1;
+        // Beat oscillator + subdivisions.
+        {
+            let prev_half = self.prev_half_phase;
+            let prev_eighth = self.prev_eighth_phase;
+            let f = &mut self.features;
+            f.beat = decay(f.beat, dt, 0.15);
+            f.half_beat = decay(f.half_beat, dt, 0.1);
+            f.eighth_beat = decay(f.eighth_beat, dt, 0.07);
+            f.beat_phase += dt * f.bpm / 60.0;
+            if f.beat_phase >= 1.0 {
+                f.beat_phase -= 1.0;
+                if f.beat_confidence > 0.08 && f.rms > 0.08 {
+                    f.beat = 1.0;
+                    f.beat_count += 1;
+                }
+            }
+            f.half_phase = (f.beat_phase * 2.0).fract();
+            f.eighth_phase = (f.beat_phase * 4.0).fract();
+            let gated = f.beat_confidence > 0.08 && f.rms > 0.08;
+            if gated && f.half_phase < prev_half {
+                f.half_beat = 1.0;
+            }
+            if gated && f.eighth_phase < prev_eighth {
+                f.eighth_beat = 1.0;
+            }
+            let half = f.half_phase;
+            let eighth = f.eighth_phase;
+            drop(f);
+            self.prev_half_phase = half;
+            self.prev_eighth_phase = eighth;
+        }
+
+        // Transient vs sustain.
+        {
+            let rms_lin = (sum_sq / (HOP_SIZE * 2) as f32).sqrt();
+            let rise = (rms_lin - self.prev_rms_lin).max(0.0);
+            self.prev_rms_lin = rms_lin;
+            let transient_raw = (flux_norm * 0.65 + (rise * 8.0).clamp(0.0, 1.0) * 0.55).clamp(0.0, 1.0);
+            let f = &mut self.features;
+            f.transient = one_pole(f.transient, transient_raw, dt, 0.008, 0.12);
+            let sustain_raw = (f.rms * (1.0 - flux_norm).max(0.0)).clamp(0.0, 1.0);
+            f.sustain = one_pole(f.sustain, sustain_raw, dt, 0.08, 0.35);
+        }
+
+        // Spectral flatness (geometric / arithmetic mean of positive magnitudes).
+        {
+            let mut log_sum = 0.0f32;
+            let mut arith = 0.0f32;
+            let mut n = 0u32;
+            let bin_hz = self.sample_rate / FFT_SIZE as f32;
+            for (k, &m) in self.mags.iter().enumerate().skip(2) {
+                let hz = k as f32 * bin_hz;
+                if hz < 80.0 || hz > 8_000.0 {
+                    continue;
+                }
+                let mm = m.max(1e-9);
+                log_sum += mm.ln();
+                arith += mm;
+                n += 1;
+            }
+            if n > 0 {
+                let geo = (log_sum / n as f32).exp();
+                let flat = (geo / (arith / n as f32 + 1e-9)).clamp(0.0, 1.0);
+                let f = &mut self.features;
+                f.flatness = one_pole(f.flatness, flat, dt, 0.05, 0.2);
+            }
+        }
+
+        // Chroma / key from FFT magnitudes.
+        {
+            let bin_hz = self.sample_rate / FFT_SIZE as f32;
+            let mut raw = [0.0f32; CHROMA_BINS];
+            for (k, &m) in self.mags.iter().enumerate().skip(2) {
+                let hz = k as f32 * bin_hz;
+                if hz < 55.0 || hz > 5_000.0 {
+                    continue;
+                }
+                let midi = 69.0 + 12.0 * (hz / 440.0).log2();
+                let pc = midi.rem_euclid(12.0) as usize;
+                raw[pc] += m * m;
+            }
+            let peak = raw.iter().copied().fold(1e-9f32, f32::max);
+            for i in 0..CHROMA_BINS {
+                let target = (raw[i] / peak).sqrt().clamp(0.0, 1.0);
+                self.chroma_smooth[i] = one_pole(self.chroma_smooth[i], target, dt, 0.04, 0.18);
+            }
+            let chroma = self.chroma_smooth;
+            let (best_i, _) = chroma.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap_or((0, &0.0));
+            let key_target = best_i as f32 / 12.0;
+            let f = &mut self.features;
+            f.chroma = chroma;
+            f.key = one_pole(f.key, key_target, dt, 0.12, 0.25);
+        }
+
+        // YIN pitch on the latest analysis window (unwindowed ring).
+        {
+            let (f0, voiced) = yin_pitch(&self.ring, self.ring_pos, self.sample_rate, gain);
+            let f = &mut self.features;
+            f.voiced = one_pole(f.voiced, voiced, dt, 0.04, 0.15);
+            if voiced > 0.35 {
+                f.f0_hz = one_pole(f.f0_hz.max(f0 * 0.5), f0, dt, 0.03, 0.12);
+            } else {
+                f.f0_hz = decay(f.f0_hz, dt, 0.25);
+            }
+            if f.f0_hz > 1.0 {
+                let norm = ((f.f0_hz.max(1.0).log2() - 40f32.log2()) / (800f32.log2() - 40f32.log2())).clamp(0.0, 1.0);
+                f.f0_norm = one_pole(f.f0_norm, norm, dt, 0.04, 0.15);
+            } else {
+                f.f0_norm = decay(f.f0_norm, dt, 0.2);
             }
         }
     }
@@ -471,6 +607,89 @@ impl Analyzer {
     }
 }
 
+/// YIN fundamental-frequency estimate on a ring buffer (oldest → newest via `ring_pos`).
+/// Returns `(f0_hz, voiced_confidence)`.
+fn yin_pitch(ring: &[f32], ring_pos: usize, sample_rate: f32, gain: f32) -> (f32, f32) {
+    const W: usize = 1024;
+    let n = ring.len();
+    if n < W + 4 {
+        return (0.0, 0.0);
+    }
+    // Copy last W samples (unwindowed) into a contiguous buffer.
+    let mut x = [0.0f32; W];
+    let start = (ring_pos + n - W) % n;
+    for (i, s) in x.iter_mut().enumerate() {
+        *s = ring[(start + i) % n] * gain;
+    }
+    let energy: f32 = x.iter().map(|v| v * v).sum::<f32>() / W as f32;
+    if energy < 1e-8 {
+        return (0.0, 0.0);
+    }
+
+    let tau_min = (sample_rate / 800.0).floor() as usize; // ~800 Hz
+    let tau_max = ((sample_rate / 40.0).ceil() as usize).min(W / 2); // ~40 Hz
+    if tau_min + 2 >= tau_max {
+        return (0.0, 0.0);
+    }
+
+    let mut d = vec![0.0f32; tau_max + 1];
+    for tau in 1..=tau_max {
+        let mut s = 0.0f32;
+        for i in 0..W - tau {
+            let diff = x[i] - x[i + tau];
+            s += diff * diff;
+        }
+        d[tau] = s;
+    }
+
+    // Cumulative mean normalized difference.
+    let mut cmnd = vec![1.0f32; tau_max + 1];
+    let mut running = 0.0f32;
+    for tau in 1..=tau_max {
+        running += d[tau];
+        cmnd[tau] = if running > 1e-12 { d[tau] * tau as f32 / running } else { 1.0 };
+    }
+
+    const THRESH: f32 = 0.15;
+    let mut best_tau = 0usize;
+    for tau in tau_min..=tau_max {
+        if cmnd[tau] < THRESH {
+            // Local minimum: walk while decreasing.
+            let mut t = tau;
+            while t + 1 <= tau_max && cmnd[t + 1] < cmnd[t] {
+                t += 1;
+            }
+            best_tau = t;
+            break;
+        }
+    }
+    if best_tau == 0 {
+        // Fallback: absolute minimum in range.
+        let (t, _) = cmnd[tau_min..=tau_max]
+            .iter()
+            .enumerate()
+            .min_by(|a, b| a.1.total_cmp(b.1))
+            .unwrap_or((0, &1.0));
+        best_tau = t + tau_min;
+        if cmnd[best_tau] > 0.4 {
+            return (0.0, 0.0);
+        }
+    }
+
+    // Parabolic interpolation.
+    let tau = best_tau;
+    let (a, b, c) = (cmnd[tau.saturating_sub(1)], cmnd[tau], cmnd[(tau + 1).min(tau_max)]);
+    let denom = a - 2.0 * b + c;
+    let offset = if denom.abs() > 1e-9 { (0.5 * (a - c) / denom).clamp(-1.0, 1.0) } else { 0.0 };
+    let period = tau as f32 + offset;
+    if period < 1.0 {
+        return (0.0, 0.0);
+    }
+    let f0 = sample_rate / period;
+    let voiced = (1.0 - cmnd[tau] / THRESH.max(1e-3)).clamp(0.0, 1.0);
+    (f0.clamp(40.0, 800.0), voiced)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -527,5 +746,64 @@ mod tests {
         }
         assert_eq!(a.features().bands, b.features().bands);
         assert_eq!(a.features().beat_phase, b.features().beat_phase);
+    }
+
+    #[test]
+    fn presence_maps_absolute_level_through_knee() {
+        assert!((presence_from_level(-60.0, -45.0, 12.0) - 0.0).abs() < 1e-5);
+        assert!((presence_from_level(-45.0, -45.0, 12.0) - 0.0).abs() < 1e-5);
+        assert!((presence_from_level(-33.0, -45.0, 12.0) - 1.0).abs() < 1e-5);
+        let mid = presence_from_level(-39.0, -45.0, 12.0);
+        assert!(mid > 0.4 && mid < 0.6, "mid was {mid}");
+    }
+
+    #[test]
+    fn silence_keeps_presence_near_zero_even_with_agc() {
+        let sr = 48_000;
+        let mut settings = AnalysisSettings::default();
+        settings.agc = true;
+        settings.silence_db = -45.0;
+        settings.presence_knee_db = 12.0;
+        let mut a = Analyzer::new(sr, settings);
+        // Very quiet sine (~ -60 dBFS) — AGC would still lift rms, but presence must stay low.
+        let quiet: Vec<f32> = (0..sr * 2)
+            .map(|i| 0.001 * (i as f32 * 440.0 * std::f32::consts::TAU / sr as f32).sin())
+            .collect();
+        a.push_mono(&quiet);
+        let f = a.features();
+        assert!(f.level_db < -45.0, "level_db was {}", f.level_db);
+        assert!(f.presence < 0.15, "presence was {}", f.presence);
+    }
+
+    #[test]
+    fn yin_tracks_sine_pitch() {
+        let sr = 48_000;
+        let hz = 220.0f32;
+        let mut a = Analyzer::new(sr, AnalysisSettings::default());
+        let tone: Vec<f32> = (0..sr * 2)
+            .map(|i| 0.4 * (i as f32 * hz * std::f32::consts::TAU / sr as f32).sin())
+            .collect();
+        a.push_mono(&tone);
+        let f = a.features();
+        assert!(f.voiced > 0.4, "voiced was {}", f.voiced);
+        assert!((f.f0_hz - hz).abs() < 8.0, "f0 was {} want {hz}", f.f0_hz);
+        assert!(f.f0_norm > 0.2 && f.f0_norm < 0.9, "f0_norm {}", f.f0_norm);
+        assert!(f.flatness < 0.35, "flatness of sine was {}", f.flatness);
+    }
+
+    #[test]
+    fn chroma_peaks_on_matching_pitch_class() {
+        let sr = 48_000;
+        // A4 = 440 Hz → pitch class 9 (A).
+        let mut a = Analyzer::new(sr, AnalysisSettings::default());
+        let tone: Vec<f32> = (0..sr * 2)
+            .map(|i| 0.45 * (i as f32 * 440.0 * std::f32::consts::TAU / sr as f32).sin())
+            .collect();
+        a.push_mono(&tone);
+        let f = a.features();
+        let (peak_i, &peak_v) = f.chroma.iter().enumerate().max_by(|x, y| x.1.total_cmp(y.1)).unwrap();
+        assert_eq!(peak_i, 9, "chroma peak class {peak_i}");
+        assert!(peak_v > 0.5, "chroma peak {peak_v}");
+        assert!((f.key - 9.0 / 12.0).abs() < 0.08, "key was {}", f.key);
     }
 }

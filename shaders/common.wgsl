@@ -18,12 +18,38 @@ struct Audio {
     aspect: f32,
     bands: array<vec4<f32>, 16>,
     wave: array<vec4<f32>, 32>,
+    presence: f32,
+    beat_confidence: f32,
+    half_phase: f32,
+    eighth_phase: f32,
+    half_beat: f32,
+    eighth_beat: f32,
+    transient: f32,
+    sustain: f32,
+    flatness: f32,
+    f0_norm: f32,
+    voiced: f32,
+    key: f32,
+    chroma: array<vec4<f32>, 3>,
+};
+
+// Must match `ThemeUniform` in src/theme.rs.
+struct ThemePalette {
+    a: vec4<f32>,
+    b: vec4<f32>,
+    c: vec4<f32>,
+    d: vec4<f32>,
+    post_saturation: f32,
+    post_contrast: f32,
+    _pad0: f32,
+    _pad1: f32,
 };
 
 @group(0) @binding(0) var<uniform> audio: Audio;
 // x: 128 log-frequency bins (low to high), y: history (0 = newest row, 1 = ~2 s ago).
 @group(0) @binding(1) var spectrum_tex: texture_2d<f32>;
 @group(0) @binding(2) var linear_clamp: sampler;
+@group(0) @binding(3) var<uniform> theme: ThemePalette;
 
 const PI: f32 = 3.14159265359;
 const TAU: f32 = 6.28318530718;
@@ -55,6 +81,18 @@ fn wave_at(x: f32) -> f32 {
 /// Spectrogram lookup: x = frequency 0..1, age = 0 (now) .. 1 (oldest).
 fn spectrum(x: f32, age: f32) -> f32 {
     return textureSampleLevel(spectrum_tex, linear_clamp, vec2<f32>(x, age), 0.0).r;
+}
+
+fn chroma(i: u32) -> f32 {
+    let j = min(i, 11u);
+    return audio.chroma[j / 4u][j % 4u];
+}
+
+/// Pitch-class energy at x in 0..1 (wraps the octave).
+fn chroma_at(x: f32) -> f32 {
+    let p = fract(x) * 12.0;
+    let i = u32(floor(p));
+    return mix(chroma(i), chroma((i + 1u) % 12u), fract(p));
 }
 
 // ---------------------------------------------------------------- fullscreen triangle
@@ -135,14 +173,29 @@ fn noise2(p: vec2<f32>) -> f32 {
 
 // ---------------------------------------------------------------- color and transforms
 
+/// Absolute-level presence gate (0 = silence / empty, 1 = full scene).
+fn presence() -> f32 {
+    return audio.presence;
+}
+
+/// Soft presence used for fades that should stay near-black until sound arrives.
+fn presence_fade() -> f32 {
+    return smoothstep(0.02, 0.25, audio.presence);
+}
+
 /// Inigo Quilez cosine palette.
 fn palette(t: f32, a: vec3<f32>, b: vec3<f32>, c: vec3<f32>, d: vec3<f32>) -> vec3<f32> {
     return a + b * cos(TAU * (c * t + d));
 }
 
-/// A rich default palette that drifts with `hue` (0..1).
+/// Theme-constrained colour. `hue` is an offset within the active theme, not a free rainbow spin.
+fn theme_color(t: f32) -> vec3<f32> {
+    return palette(t, theme.a.xyz, theme.b.xyz, theme.c.xyz, theme.d.xyz);
+}
+
+/// Compatibility wrapper: scene `hue` params become offsets inside the theme gamut.
 fn spectral(t: f32, hue: f32) -> vec3<f32> {
-    return palette(t + hue, vec3<f32>(0.5), vec3<f32>(0.5), vec3<f32>(1.0, 1.0, 1.0), vec3<f32>(0.0, 0.33, 0.67));
+    return theme_color(t + hue);
 }
 
 fn hue_rotate(c: vec3<f32>, angle: f32) -> vec3<f32> {

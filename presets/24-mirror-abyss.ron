@@ -1,0 +1,15 @@
+// Hero look for MirrorAbyss.
+(
+    name: "mirror-abyss",
+    theme: "violet-jade",
+    active_scene: "MirrorAbyss",
+    scenes: {
+        "MirrorAbyss": [
+            (name: "depth", base: 0.8, mods: []),
+            (name: "tilt", base: 0.35, mods: [(source: Flux, amount: 0.25, curve: Linear, smooth_ms: 45.0)]),
+            (name: "pulse", base: 0.6, mods: [(source: Bass, amount: 0.25, curve: Squared, smooth_ms: 40.0)]),
+        ],
+    },
+    post: (bloom: 1.1, kaleidoscope: 0.25, vignette: 0.8, saturation: 1.2, swirl: 0.1),
+    transition: (duration: 2.4, style: Iris, on_beat: true),
+)

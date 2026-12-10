@@ -1,0 +1,12 @@
+(
+    name: "ink-lime",
+    harmony: Complementary,
+    hue: 0.32,
+    accent_hue: Some(0.82),
+    saturation: 0.9,
+    value: 0.4,
+    temperature: -0.1,
+    contrast: 0.85,
+    post_saturation: 1.2,
+    post_contrast: 1.1,
+)

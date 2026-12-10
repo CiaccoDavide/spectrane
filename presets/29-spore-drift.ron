@@ -1,0 +1,17 @@
+// Hero look for SporeField.
+(
+    name: "spore-drift",
+    theme: "violet-jade",
+    active_scene: "SporeField",
+    scenes: {
+        "SporeField": [
+            (name: "count", base: 0.6, mods: [(source: High, amount: 0.35, curve: Linear, smooth_ms: 70.0)]),
+            (name: "size", base: 0.5, mods: [(source: Bass, amount: 0.2, curve: Linear, smooth_ms: 90.0)]),
+            (name: "drift", base: 0.55, mods: [(source: Flux, amount: 0.4, curve: Linear, smooth_ms: 50.0)]),
+            (name: "burst", base: 0.45, mods: [(source: Beat, amount: 0.6, curve: Linear, smooth_ms: 30.0)]),
+            (name: "hue", base: 0.52, mods: []),
+        ],
+    },
+    post: (bloom: 1.0, chroma: 0.45, saturation: 1.12),
+    transition: (duration: 2.4, style: Crossfade, on_beat: true),
+)

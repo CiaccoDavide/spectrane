@@ -1,0 +1,15 @@
+// Hero look for HelixWeave.
+(
+    name: "helix-weave",
+    theme: "violet-jade",
+    active_scene: "HelixWeave",
+    scenes: {
+        "HelixWeave": [
+            (name: "radius", base: 0.4, mods: [(source: Bass, amount: 0.15, curve: Linear, smooth_ms: 60.0)]),
+            (name: "twist", base: 1.4, mods: [(source: Flux, amount: 0.35, curve: Linear, smooth_ms: 40.0)]),
+            (name: "rungs", base: 0.85, mods: [(source: Mid, amount: 0.2, curve: Linear, smooth_ms: 50.0)]),
+        ],
+    },
+    post: (bloom: 0.9, chroma: 0.5, kaleidoscope: 0.0, saturation: 1.15),
+    transition: (duration: 2.4, style: SpiralWipe, on_beat: true),
+)

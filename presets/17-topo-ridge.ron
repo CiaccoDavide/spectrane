@@ -1,0 +1,15 @@
+// Hero look for Topograph.
+(
+    name: "topo-ridge",
+    theme: "topo-mist",
+    active_scene: "Topograph",
+    scenes: {
+        "Topograph": [
+            (name: "ridge density", base: 0.8, mods: [(source: Mid, amount: 0.25, curve: Linear, smooth_ms: 70.0)]),
+            (name: "height", base: 0.65, mods: [(source: Bass, amount: 0.3, curve: Squared, smooth_ms: 50.0)]),
+            (name: "levels", base: 9.0, mods: []),
+        ],
+    },
+    post: (bloom: 0.4, edge_ink: 0.25, frost: 0.1, saturation: 0.9, contrast: 0.35),
+    transition: (duration: 2.4, style: WaveRipple, on_beat: true),
+)

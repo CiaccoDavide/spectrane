@@ -1,0 +1,15 @@
+// Hero look for CelMesh.
+(
+    name: "cel-sunset",
+    theme: "sunset-triad",
+    active_scene: "CelMesh",
+    scenes: {
+        "CelMesh": [
+            (name: "displace", base: 0.4, mods: [(source: Bass, amount: 0.3, curve: Squared, smooth_ms: 40.0)]),
+            (name: "bands", base: 4.0, mods: []),
+            (name: "ink width", base: 1.4, mods: []),
+        ],
+    },
+    post: (bloom: 0.6, posterize: 0.45, edge_ink: 0.35, saturation: 1.15, contrast: 0.35),
+    transition: (duration: 2.4, style: Pixelate, on_beat: true),
+)

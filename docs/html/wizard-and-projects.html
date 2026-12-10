@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wizard &amp; projects · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html" class="active">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="wizard-projects">Wizard &amp; projects</h1>
+<h2 id="modes">Modes</h2>
+<div class="table-wrap"><table>
+<tr><th>Mode</th><th>Input</th><th>Typical use</th></tr>
+<tr><td><strong>Performance</strong></td><td>Live mic (+ optional camera)</td><td>Stage / DJ / VJ</td></tr>
+<tr><td><strong>Studio</strong></td><td>Audio file (+ optional video file)</td><td>Offline design, renders</td></tr>
+</table></div>
+<p>Mode is chosen on the first wizard screen and stored on the project.</p>
+<h2 id="setup-wizard-6-steps">Setup wizard (6 steps)</h2>
+<ol>
+<li><strong>Mode</strong> — Performance vs Studio.</li>
+<li><strong>Audio</strong> — mic device or file path; levels.</li>
+<li><strong>Video</strong> — camera or file; optional.</li>
+<li><strong>Merge</strong> — chroma matte colour, range, softness; exclude-mask tools.</li>
+<li><strong>Timeline</strong> — cue list, scene order, transitions.</li>
+<li><strong>Review</strong> — summary → Start Performance / Start Studio.</li>
+</ol>
+<p>After start, the Control window keeps full editing (params, post, matte, meters).</p>
+<h2 id="projects">Projects</h2>
+<p>Projects are RON files under <code>projects/</code>:</p>
+<ul>
+<li><code>projects/01-live-performance.ron</code> — Performance template</li>
+<li><code>projects/02-studio-clip.ron</code> — Studio template</li>
+</ul>
+<p>Open with:</p>
+<pre><code class="language-bash">spectrane live --project projects/01-live-performance.ron</code></pre>
+<p>A project can hold audio/video paths, source-comp (matte) settings, timeline cues, and references to presets.</p>
+<h2 id="control-window">Control window</h2>
+<ul>
+<li><strong>Setup</strong> — wizard / project fields</li>
+<li><strong>Params</strong> — scene uniforms + modulation</li>
+<li><strong>Post</strong> — bloom, grain, glitch bank, etc.</li>
+<li><strong>Matte</strong> — chroma + exclude mask</li>
+<li><strong>Meters</strong> — audio features live</li>
+<li><strong>Timeline</strong> — cues and transitions</li>
+</ul>
+<p>See <a href="video-matte.html">Video matte</a> and <a href="audio-and-modulation.html">Audio &amp; modulation</a>.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

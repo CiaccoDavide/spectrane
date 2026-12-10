@@ -29,7 +29,7 @@ impl Gpu {
         log::info!("GPU: {} ({:?})", info.name, info.backend);
 
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("avr-device"),
+            label: Some("spectrane-device"),
             required_features: wgpu::Features::empty(),
             required_limits: adapter.limits(),
             ..Default::default()

@@ -1,0 +1,11 @@
+(
+    name: "sunset-triad",
+    harmony: Triadic,
+    hue: 0.05,
+    saturation: 0.78,
+    value: 0.5,
+    temperature: 0.35,
+    contrast: 0.65,
+    post_saturation: 1.12,
+    post_contrast: 1.05,
+)

@@ -1,0 +1,15 @@
+// Hero look for SparseLines.
+(
+    name: "sparse-steel",
+    theme: "mono-steel",
+    active_scene: "SparseLines",
+    scenes: {
+        "SparseLines": [
+            (name: "density", base: 0.35, mods: [(source: Rms, amount: 0.6, curve: Squared, smooth_ms: 80.0)]),
+            (name: "weight", base: 0.9, mods: []),
+            (name: "length", base: 0.6, mods: []),
+        ],
+    },
+    post: (bloom: 0.25, grain: 0.1, vignette: 0.55, saturation: 0.8, contrast: 0.3),
+    transition: (duration: 2.4, style: Crossfade, on_beat: true),
+)

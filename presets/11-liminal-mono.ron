@@ -1,0 +1,15 @@
+// Hero look for LiminalRooms.
+(
+    name: "liminal-mono",
+    theme: "mono-steel",
+    active_scene: "LiminalRooms",
+    scenes: {
+        "LiminalRooms": [
+            (name: "walk speed", base: 0.45, mods: [(source: Bass, amount: 0.12, curve: Squared, smooth_ms: 80.0)]),
+            (name: "fog", base: 0.7, mods: []),
+            (name: "light flicker", base: 0.55, mods: [(source: Flux, amount: 0.25, curve: Linear, smooth_ms: 40.0)]),
+        ],
+    },
+    post: (bloom: 0.5, grain: 0.25, vignette: 0.9, saturation: 0.85, frost: 0.15),
+    transition: (duration: 2.4, style: Iris, on_beat: true),
+)

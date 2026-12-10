@@ -1,7 +1,8 @@
 use bytemuck::{Pod, Zeroable};
 
 use crate::audio::AudioFeatures;
-use crate::audio::features::{NUM_BANDS, SPECTRUM_BINS, WAVE_LEN};
+use crate::audio::features::{CHROMA_BINS, NUM_BANDS, SPECTRUM_BINS, WAVE_LEN};
+use crate::theme::{Theme, ThemeUniform};
 
 pub const SPECTRUM_HISTORY: usize = 128;
 
@@ -26,13 +27,28 @@ pub struct AudioUniform {
     pub aspect: f32,
     pub bands: [f32; NUM_BANDS],
     pub wave: [f32; WAVE_LEN],
+    /// Trailing music features (must stay 16-byte aligned as a block before chroma).
+    pub presence: f32,
+    pub beat_confidence: f32,
+    pub half_phase: f32,
+    pub eighth_phase: f32,
+    pub half_beat: f32,
+    pub eighth_beat: f32,
+    pub transient: f32,
+    pub sustain: f32,
+    pub flatness: f32,
+    pub f0_norm: f32,
+    pub voiced: f32,
+    pub key: f32,
+    pub chroma: [f32; CHROMA_BINS],
 }
 
-/// Bind group 0 shared by every pipeline: the audio uniform, the spectrogram texture and a sampler.
+/// Bind group 0 shared by every pipeline: audio, spectrogram, sampler, and colour theme.
 pub struct Globals {
     pub layout: wgpu::BindGroupLayout,
     pub bind_group: wgpu::BindGroup,
     uniform: wgpu::Buffer,
+    theme_uniform: wgpu::Buffer,
     spectrum_tex: wgpu::Texture,
     history: Vec<u8>,
 }
@@ -64,11 +80,23 @@ impl Globals {
                     ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
                     count: None,
                 },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 3,
+                    visibility: wgpu::ShaderStages::VERTEX_FRAGMENT | wgpu::ShaderStages::COMPUTE,
+                    ty: wgpu::BindingType::Buffer { ty: wgpu::BufferBindingType::Uniform, has_dynamic_offset: false, min_binding_size: None },
+                    count: None,
+                },
             ],
         });
         let uniform = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("audio-uniform"),
             size: std::mem::size_of::<AudioUniform>() as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let theme_uniform = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("theme-uniform"),
+            size: std::mem::size_of::<ThemeUniform>() as u64,
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
@@ -91,9 +119,22 @@ impl Globals {
                 wgpu::BindGroupEntry { binding: 0, resource: uniform.as_entire_binding() },
                 wgpu::BindGroupEntry { binding: 1, resource: wgpu::BindingResource::TextureView(&view) },
                 wgpu::BindGroupEntry { binding: 2, resource: wgpu::BindingResource::Sampler(&sampler) },
+                wgpu::BindGroupEntry { binding: 3, resource: theme_uniform.as_entire_binding() },
             ],
         });
-        Self { layout, bind_group, uniform, spectrum_tex, history: vec![0; SPECTRUM_BINS * SPECTRUM_HISTORY] }
+        Self {
+            layout,
+            bind_group,
+            uniform,
+            theme_uniform,
+            spectrum_tex,
+            history: vec![0; SPECTRUM_BINS * SPECTRUM_HISTORY],
+        }
+    }
+
+    pub fn upload_theme(&self, queue: &wgpu::Queue, theme: &Theme) {
+        let u = theme.to_uniform();
+        queue.write_buffer(&self.theme_uniform, 0, bytemuck::bytes_of(&u));
     }
 
     pub fn update(&mut self, queue: &wgpu::Queue, f: &AudioFeatures, time: f32, dt: f32, frame: u64, size: (u32, u32)) {
@@ -115,6 +156,19 @@ impl Globals {
             aspect: size.0 as f32 / size.1.max(1) as f32,
             bands: f.bands,
             wave: f.wave,
+            presence: f.presence,
+            beat_confidence: f.beat_confidence,
+            half_phase: f.half_phase,
+            eighth_phase: f.eighth_phase,
+            half_beat: f.half_beat,
+            eighth_beat: f.eighth_beat,
+            transient: f.transient,
+            sustain: f.sustain,
+            flatness: f.flatness,
+            f0_norm: f.f0_norm,
+            voiced: f.voiced,
+            key: f.key,
+            chroma: f.chroma,
         };
         queue.write_buffer(&self.uniform, 0, bytemuck::bytes_of(&u));
 

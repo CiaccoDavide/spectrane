@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html" class="active">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="architecture">Architecture</h1>
+<h2 id="high-level">High level</h2>
+<pre><code>Audio (mic|file) → Analyzer → AudioFeatures → AudioUniform (GPU)
+Video (cam|file) → SourceCompositor (chroma + exclude mask)
+Scenes (×26) → Mix (transition) → Post → Present / Encode
+Control UI (egui) ⇄ Engine state / project / presets</code></pre>
+<h2 id="crates-modules-sketch">Crates / modules (sketch)</h2>
+<div class="table-wrap"><table>
+<tr><th>Area</th><th>Location (approx.)</th></tr>
+<tr><td>Binary CLI</td><td><code>spectrane</code> crate — <code>live</code>, <code>render</code>, <code>devices</code></td></tr>
+<tr><td>Analyzer</td><td>hop STFT, YIN, chroma, beat subdivisions</td></tr>
+<tr><td>Scenes</td><td><code>Scene</code> trait, <code>create_scenes</code>, WGSL per look</td></tr>
+<tr><td>Mix</td><td><code>TransitionStyle</code>, <code>mix.wgsl</code></td></tr>
+<tr><td>Post</td><td><code>PostSettings</code>, <code>post.wgsl</code></td></tr>
+<tr><td>Matte</td><td><code>SourceCompSettings</code>, <code>source_comp.wgsl</code>, <code>video/mask.rs</code></td></tr>
+<tr><td>Modulation</td><td><code>ModSource</code> bindings on params</td></tr>
+<tr><td>Presets / themes</td><td>RON under <code>presets/</code>, theme layer</td></tr>
+<tr><td>Projects</td><td>RON under <code>projects/</code>, wizard state</td></tr>
+</table></div>
+<h2 id="live-vs-render">Live vs render</h2>
+<div class="table-wrap"><table>
+<tr><th></th><th>Live</th><th>Render</th></tr>
+<tr><td>Audio</td><td>cpal mic (or file in Studio)</td><td>Decoded file, clocked</td></tr>
+<tr><td>Present</td><td>wgpu surface</td><td>Offscreen → ffmpeg</td></tr>
+<tr><td>UI</td><td>Control + output windows</td><td>Headless</td></tr>
+</table></div>
+<p>Both share analyzer → GPU feature path so offline demos match live behaviour for the same audio.</p>
+<h2 id="colour-silence">Colour / silence</h2>
+<ul>
+<li>Colour theory helpers drive harmonious palettes.</li>
+<li>Near-silence collapses energy → dark frame (no idle sparkle).</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

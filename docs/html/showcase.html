@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showcase · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html" class="active">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="showcase">Showcase</h1>
+<p>Clips below are offline-rendered with synthesized audio (<code>scripts/gen_showcase_audio.py</code>) and <code>spectrane render</code>. Regenerate with <code>./scripts/build_docs_media.sh</code>.</p>
+<h2 id="particles-nebula-silk">Particles — nebula silk</h2>
+<p>Audio: <code>full-mix.wav</code> / <code>kick-pulse.wav</code> · Preset: <code>01-nebula-silk</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/particles-nebula.png" src="../media/videos/particles-nebula.mp4"></video></div>
+<h2 id="synthhorizon-miami">SynthHorizon — Miami</h2>
+<p>Audio: <code>pad-swell.wav</code> · Preset: <code>10-miami-horizon</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/synth-horizon.png" src="../media/videos/synth-horizon.mp4"></video></div>
+<h2 id="glitchfield-signal">GlitchField — signal</h2>
+<p>Audio: <code>noise-glitch.wav</code> · Preset: <code>09-glitch-signal</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/glitch-field.png" src="../media/videos/glitch-field.mp4"></video></div>
+<h2 id="hyperfold-violet">HyperFold — violet</h2>
+<p>Audio: <code>melody-arp.wav</code> · Preset: <code>16-hyper-violet</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/hyperfold.png" src="../media/videos/hyperfold.mp4"></video></div>
+<h2 id="phosphorcrt-amber">PhosphorCRT — amber</h2>
+<p>Audio: <code>bass-drone.wav</code> · Preset: <code>14-amber-crt</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/phosphor-crt.png" src="../media/videos/phosphor-crt.mp4"></video></div>
+<h2 id="sparselines-steel">SparseLines — steel</h2>
+<p>Audio: <code>bass-drone.wav</code> · Preset: <code>15-sparse-steel</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/sparse-lines.png" src="../media/videos/sparse-lines.mp4"></video></div>
+<h2 id="synth-audio-cast">Synth audio cast</h2>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Character</th></tr>
+<tr><td><code>kick-pulse.wav</code></td><td>4-on-floor + hats</td></tr>
+<tr><td><code>bass-drone.wav</code></td><td>Low sine + AM</td></tr>
+<tr><td><code>melody-arp.wav</code></td><td>A minor arp</td></tr>
+<tr><td><code>noise-glitch.wav</code></td><td>Filtered bursts</td></tr>
+<tr><td><code>pad-swell.wav</code></td><td>Soft chord swell</td></tr>
+<tr><td><code>full-mix.wav</code></td><td>Layered hero bed</td></tr>
+</table></div>
+<p>All under <code>docs/media/audio/</code>.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -38,12 +38,13 @@ fn model(v: vec3<f32>) -> vec3<f32> {
 /// Radial displacement: noise plus the spectrogram wrapped around the sphere.
 /// Latitude picks the frequency (equator = bass, poles = highs), longitude picks the history.
 fn displace(n: vec3<f32>) -> f32 {
-    var d = fbm3(n * P(NOISE_FREQ) + vec3<f32>(0.0, geo.misc.y, geo.misc.y * 0.3), 4) * P(NOISE_AMOUNT);
+    let pr = presence();
+    var d = fbm3(n * P(NOISE_FREQ) + vec3<f32>(0.0, geo.misc.y, geo.misc.y * 0.3), 4) * P(NOISE_AMOUNT) * pr;
     let lat = acos(clamp(n.y, -1.0, 1.0)) / PI;
     let freq = abs(lat - 0.5) * 2.0;
     let lon = atan2(n.z, n.x) / TAU + 0.5;
     let age = abs(lon * 2.0 - 1.0) * 0.35;
-    d = d + spectrum(freq, age) * P(SPECTRUM_AMOUNT);
+    d = d + spectrum(freq, age) * P(SPECTRUM_AMOUNT) * pr;
     return d;
 }
 
@@ -90,6 +91,7 @@ fn fs_main(in: VOut) -> @location(0) vec4<f32> {
     let ndv = clamp(dot(nrm, v), 0.0, 1.0);
     let fres = pow(1.0 - ndv, P(FRESNEL_POWER));
 
+    let pr = presence();
     // Thin-film style iridescence: hue follows view angle and displacement.
     let film = spectral(ndv * 1.6 + in.disp * 2.5 + P(HUE), audio.time * 0.02);
     let base = spectral(in.disp * 1.5 + P(HUE) + 0.5, 0.0) * 0.12;
@@ -99,11 +101,12 @@ fn fs_main(in: VOut) -> @location(0) vec4<f32> {
     let h = normalize(l + v);
     let spec = pow(max(dot(nrm, h), 0.0), 80.0) * 1.2;
     var c = base * diff + film * fres * P(IRIDESCENCE) * 1.3 + film * 0.06 + vec3<f32>(spec * 0.7);
+    c = c * mix(0.06, 1.0, pr);
 
     // Glowing contour lines flowing across the displacement field.
     let w = fract(in.disp * 10.0 - audio.time * 0.4);
     let lines = smoothstep(0.05, 0.0, abs(w - 0.5) - 0.45);
-    c = c + film * lines * P(EMISSION) * (0.12 + audio.high * 1.1);
+    c = c + film * lines * P(EMISSION) * (0.12 + audio.high * 1.1) * pr;
     return vec4<f32>(c, 1.0);
 }
 
@@ -125,7 +128,7 @@ fn fs_aura(in: VOut) -> @location(0) vec4<f32> {
     let v = normalize(geo.eye.xyz - in.world);
     let ndv = clamp(dot(normalize(in.normal), v), 0.0, 1.0);
     let rim = pow(1.0 - ndv, 3.0) * smoothstep(0.0, 0.15, ndv);
-    let c = spectral(P(HUE) + 0.15 + ndv * 0.3, audio.time * 0.05) * rim * P(AURA);
+    let c = spectral(P(HUE) + 0.15 + ndv * 0.3, audio.time * 0.05) * rim * P(AURA) * presence();
     return vec4<f32>(c, 1.0);
 }
 
@@ -136,9 +139,10 @@ fn fs_background(in: FsOut) -> @location(0) vec4<f32> {
     let r = length(d);
     let ang = abs(atan2(d.y, d.x)) / PI;
     let s = spectrum(ang, clamp(r * 1.1, 0.0, 1.0));
-    var c = vec3<f32>(0.006, 0.008, 0.016) * (1.0 - r);
-    c = c + spectral(ang * 0.5 + P(HUE), 0.0) * s * s * 0.25 * P(BG_GLOW) * smoothstep(0.05, 0.4, r);
+    let pr = presence();
+    var c = vec3<f32>(0.006, 0.008, 0.016) * (1.0 - r) * mix(0.2, 1.0, pr);
+    c = c + spectral(ang * 0.5 + P(HUE), 0.0) * s * s * 0.25 * P(BG_GLOW) * smoothstep(0.05, 0.4, r) * pr;
     let cell = floor(in.uv * audio.resolution / 3.0);
-    let star = step(0.9985, hash21(cell)) * (0.3 + audio.high);
+    let star = step(0.9985, hash21(cell)) * (0.3 + audio.high) * pr;
     return vec4<f32>(c + vec3<f32>(star * 0.6), 1.0);
 }

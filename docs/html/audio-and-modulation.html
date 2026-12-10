@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audio &amp; modulation · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html" class="active">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="audio-modulation">Audio &amp; modulation</h1>
+<h2 id="pipeline">Pipeline</h2>
+<p>Mic or file → hop STFT analyzer → <code>AudioFeatures</code> → GPU <code>AudioUniform</code> → scene shaders + <code>ModSource</code> bindings.</p>
+<h2 id="feature-set">Feature set</h2>
+<div class="table-wrap"><table>
+<tr><th>Feature</th><th>Role</th></tr>
+<tr><td>Level / bands</td><td>Broadband + low/mid/high energy</td></tr>
+<tr><td>Beat / eighth / sixteenth</td><td>Subdivision envelopes</td></tr>
+<tr><td>Beat confidence</td><td>Stability of tempo estimate</td></tr>
+<tr><td>Transient / sustain</td><td>Attack vs body</td></tr>
+<tr><td>Spectral flatness</td><td>Tonal vs noise</td></tr>
+<tr><td>Spectral flux</td><td>Frame-to-frame change</td></tr>
+<tr><td>Pitch (YIN F0)</td><td>Fundamental estimate</td></tr>
+<tr><td>Chroma / key</td><td>12-bin chroma + key hint</td></tr>
+<tr><td>Presence</td><td>Mid “forward” energy</td></tr>
+</table></div>
+<p>Meters in Control mirror these values live.</p>
+<h2 id="modsource">ModSource</h2>
+<p>Params can bind to modulation sources (level, bands, beat subdivisions, transient, sustain, flatness, flux, pitch, chroma aggregates, presence, etc.). Amount + curve live on the binding.</p>
+<p>Use cases:</p>
+<ul>
+<li>Kick → particle size / bloom (<code>beat</code>, <code>transient</code>)</li>
+<li>Pad → soft bloom / fog (<code>sustain</code>, <code>presence</code>)</li>
+<li>Glitch looks → <code>flatness</code>, <code>flux</code></li>
+<li>Pitch-aware colour → <code>pitch</code> / chroma</li>
+</ul>
+<h2 id="silence">Silence</h2>
+<p>Near-silence drives the look toward dark / idle so empty rooms do not sparkle.</p>
+<h2 id="offline">Offline</h2>
+<p><code>spectrane render</code> feeds the same analyzer from decoded audio frames — features match live paths for the same file.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

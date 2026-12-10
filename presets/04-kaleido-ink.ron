@@ -1,6 +1,7 @@
 // Feedback: an 8-fold kaleidoscope tunnel painted by the spectrum ring, inverting on hard hits.
 (
     name: "kaleido-ink",
+    theme: "ink-lime",
     active_scene: "Feedback",
     scenes: {
         "Feedback": [

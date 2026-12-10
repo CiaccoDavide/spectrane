@@ -1,6 +1,7 @@
 // Raymarch: a slowly orbiting Menger sponge, fog thick enough to read as architecture.
 (
     name: "menger-cathedral",
+    theme: "mono-steel",
     active_scene: "Raymarch",
     scenes: {
         "Raymarch": [

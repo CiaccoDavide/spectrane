@@ -1,0 +1,15 @@
+// Hero look for HyperFold.
+(
+    name: "hyper-violet",
+    theme: "violet-jade",
+    active_scene: "HyperFold",
+    scenes: {
+        "HyperFold": [
+            (name: "fold", base: 1.2, mods: [(source: Flux, amount: 0.2, curve: Linear, smooth_ms: 50.0), (source: Pitch, amount: 0.15, curve: Smooth, smooth_ms: 120.0)]),
+            (name: "twist", base: 0.85, mods: [(source: Mid, amount: 0.15, curve: Linear, smooth_ms: 70.0), (source: Key, amount: 0.12, curve: Smooth, smooth_ms: 200.0)]),
+            (name: "w4", base: 0.65, mods: [(source: Bass, amount: 0.15, curve: Squared, smooth_ms: 40.0), (source: Sustain, amount: 0.2, curve: Linear, smooth_ms: 100.0)]),
+        ],
+    },
+    post: (bloom: 1.5, chroma: 0.8, swirl: 0.15, saturation: 1.25, vignette: 0.55),
+    transition: (duration: 2.4, style: ZoomBlur, on_beat: true),
+)

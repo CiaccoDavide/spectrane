@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video matte · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html" class="active">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="video-matte">Video matte</h1>
+<p>Composite camera or file video over the reactive scene with a <strong>chroma key of any colour</strong> plus an optional <strong>freehand exclude mask</strong>.</p>
+<h2 id="chroma-key">Chroma key</h2>
+<ul>
+<li>Pick matte colour (RGB) — not limited to green/blue.</li>
+<li><strong>Range</strong> — how far from the key colour is keyed out.</li>
+<li><strong>Softness</strong> — edge feather.</li>
+<li>Eyedropper (Control Matte panel) samples the video frame.</li>
+</ul>
+<p>Implemented in <code>SourceCompositor</code> / <code>source_comp.wgsl</code>.</p>
+<h2 id="exclude-mask">Exclude mask</h2>
+<ul>
+<li>Freehand paint on an R8 mask (<code>video/mask.rs</code>).</li>
+<li>Masked regions stay opaque (not keyed) even if they match chroma — useful for subjects wearing key-adjacent colours.</li>
+<li>Clear / brush size tools in the Matte panel.</li>
+</ul>
+<h2 id="wizard">Wizard</h2>
+<p><strong>Merge</strong> step configures matte before Start. Settings persist on the project (<code>SourceCompSettings</code>).</p>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Light the backdrop evenly; raise range slowly.</li>
+<li>Softness reduces sparkle on hair edges.</li>
+<li>Combine exclude mask with a loose chroma range for difficult wardrobes.</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

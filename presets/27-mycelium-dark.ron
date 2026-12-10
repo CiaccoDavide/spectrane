@@ -1,0 +1,17 @@
+// Hero look for Mycelium.
+(
+    name: "mycelium-dark",
+    theme: "topo-mist",
+    active_scene: "Mycelium",
+    scenes: {
+        "Mycelium": [
+            (name: "growth", base: 0.6, mods: [(source: Flux, amount: 0.45, curve: Linear, smooth_ms: 60.0)]),
+            (name: "density", base: 0.55, mods: [(source: Mid, amount: 0.35, curve: Linear, smooth_ms: 80.0)]),
+            (name: "branch", base: 0.7, mods: []),
+            (name: "glow", base: 0.5, mods: [(source: High, amount: 0.25, curve: Linear, smooth_ms: 50.0)]),
+            (name: "hue", base: 0.3, mods: []),
+        ],
+    },
+    post: (bloom: 0.7, chroma: 0.2, vignette: 0.45, saturation: 1.0),
+    transition: (duration: 2.6, style: Dissolve, on_beat: false),
+)

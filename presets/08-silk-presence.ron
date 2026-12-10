@@ -1,0 +1,17 @@
+// Particles with presence explicitly driving brightness so silence collapses the field.
+(
+    name: "silk-presence",
+    theme: "default",
+    active_scene: "Particles",
+    scenes: {
+        "Particles": [
+            (name: "field strength", base: 2.4, mods: [(source: Bass, amount: 0.3, curve: Squared, smooth_ms: 60.0), (source: Presence, amount: 0.2, curve: Smooth, smooth_ms: 80.0)]),
+            (name: "brightness", base: 0.15, mods: [(source: Presence, amount: 0.7, curve: Smooth, smooth_ms: 120.0)]),
+            (name: "burst", base: 1.0, mods: [(source: Onset, amount: 0.4, curve: Linear, smooth_ms: 0.0), (source: Presence, amount: 0.5, curve: Squared, smooth_ms: 60.0)]),
+            (name: "hue", base: 0.05, mods: [(source: Centroid, amount: 0.15, curve: Linear, smooth_ms: 400.0)]),
+            (name: "streak", base: 0.8, mods: [(source: Flux, amount: 0.25, curve: Linear, smooth_ms: 80.0)]),
+        ],
+    },
+    post: (bloom: 1.0, chroma: 0.35, grain: 0.18, saturation: 1.0),
+    transition: (duration: 2.5, style: Crossfade, on_beat: true),
+)

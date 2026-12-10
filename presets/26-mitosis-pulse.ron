@@ -1,0 +1,16 @@
+// Hero look for Mitosis.
+(
+    name: "mitosis-pulse",
+    theme: "violet-jade",
+    active_scene: "Mitosis",
+    scenes: {
+        "Mitosis": [
+            (name: "cells", base: 0.5, mods: [(source: Bass, amount: 0.25, curve: Linear, smooth_ms: 80.0)]),
+            (name: "split", base: 0.45, mods: [(source: Onset, amount: 0.75, curve: Linear, smooth_ms: 20.0)]),
+            (name: "nucleus", base: 0.6, mods: [(source: Beat, amount: 0.3, curve: Linear, smooth_ms: 40.0)]),
+            (name: "hue", base: 0.4, mods: []),
+        ],
+    },
+    post: (bloom: 0.85, chroma: 0.4, saturation: 1.1),
+    transition: (duration: 2.2, style: Radial, on_beat: true),
+)

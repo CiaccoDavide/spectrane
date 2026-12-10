@@ -1,0 +1,15 @@
+// Hero look for GlitchField.
+(
+    name: "glitch-signal",
+    theme: "signal-corrupt",
+    active_scene: "GlitchField",
+    scenes: {
+        "GlitchField": [
+            (name: "block size", base: 0.55, mods: [(source: Bass, amount: 0.25, curve: Squared, smooth_ms: 40.0)]),
+            (name: "rgb split", base: 0.7, mods: [(source: Flux, amount: 0.3, curve: Linear, smooth_ms: 30.0)]),
+            (name: "scramble", base: 0.85, mods: [(source: Onset, amount: 0.45, curve: Linear, smooth_ms: 0.0)]),
+        ],
+    },
+    post: (bloom: 0.7, chroma: 0.9, grain: 0.35, glitch: 0.55, rgb_split: 0.4, saturation: 1.2),
+    transition: (duration: 2.4, style: GlitchSlice, on_beat: true),
+)

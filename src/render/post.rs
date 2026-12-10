@@ -24,6 +24,22 @@ pub struct PostSettings {
     pub contrast: f32,
     /// Exposure kick on each tracked beat.
     pub beat_flash: f32,
+    /// Block RGB offsets + row tear (also reacts to flux).
+    pub glitch: f32,
+    /// CRT horizontal scanlines.
+    pub scanlines: f32,
+    /// Colour banding amount (0 = off).
+    pub posterize: f32,
+    /// Static RGB channel separation (on top of beat chroma).
+    pub rgb_split: f32,
+    /// Segmented kaleidoscope fold (0 = off).
+    pub kaleidoscope: f32,
+    /// Sobel ink outline mix.
+    pub edge_ink: f32,
+    /// Radial swirl warp around centre.
+    pub swirl: f32,
+    /// Soft frost / diffusion haze.
+    pub frost: f32,
 }
 
 impl Default for PostSettings {
@@ -40,6 +56,14 @@ impl Default for PostSettings {
             saturation: 1.1,
             contrast: 0.25,
             beat_flash: 0.15,
+            glitch: 0.0,
+            scanlines: 0.0,
+            posterize: 0.0,
+            rgb_split: 0.0,
+            kaleidoscope: 0.0,
+            edge_ink: 0.0,
+            swirl: 0.0,
+            frost: 0.0,
         }
     }
 }
@@ -58,6 +82,14 @@ struct PostUniform {
     contrast: f32,
     bloom_radius: f32,
     beat_flash: f32,
+    glitch: f32,
+    scanlines: f32,
+    posterize: f32,
+    rgb_split: f32,
+    kaleidoscope: f32,
+    edge_ink: f32,
+    swirl: f32,
+    frost: f32,
     _pad: f32,
 }
 
@@ -145,6 +177,14 @@ impl Post {
             contrast: s.contrast,
             bloom_radius: s.bloom_radius,
             beat_flash: s.beat_flash,
+            glitch: s.glitch,
+            scanlines: s.scanlines,
+            posterize: s.posterize,
+            rgb_split: s.rgb_split,
+            kaleidoscope: s.kaleidoscope,
+            edge_ink: s.edge_ink,
+            swirl: s.swirl,
+            frost: s.frost,
             _pad: 0.0,
         };
         queue.write_buffer(&self.uniform, 0, bytemuck::bytes_of(&u));

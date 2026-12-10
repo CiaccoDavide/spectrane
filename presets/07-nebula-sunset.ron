@@ -1,0 +1,18 @@
+// Same Particles motion as nebula-silk, triadic sunset colour layer.
+(
+    name: "nebula-sunset",
+    theme: "sunset-triad",
+    active_scene: "Particles",
+    scenes: {
+        "Particles": [
+            (name: "field strength", base: 2.6, mods: [(source: Bass, amount: 0.35, curve: Squared, smooth_ms: 60.0)]),
+            (name: "field speed", base: 0.25, mods: [(source: Mid, amount: 0.12, curve: Linear, smooth_ms: 200.0)]),
+            (name: "burst", base: 3.5, mods: []),
+            (name: "hue", base: 0.0, mods: [(source: LfoSlow, amount: 0.08, curve: Smooth, smooth_ms: 0.0)]),
+            (name: "orbit speed", base: 0.04, mods: []),
+            (name: "streak", base: 1.4, mods: [(source: Flux, amount: 0.2, curve: Linear, smooth_ms: 80.0)]),
+        ],
+    },
+    post: (bloom: 1.15, chroma: 0.45, grain: 0.12, saturation: 1.1),
+    transition: (duration: 3.0, style: Dissolve, on_beat: true),
+)

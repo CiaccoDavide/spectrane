@@ -1,0 +1,15 @@
+// Hero look for StainedShatter.
+(
+    name: "stained-pulse",
+    theme: "stained-nocturne",
+    active_scene: "StainedShatter",
+    scenes: {
+        "StainedShatter": [
+            (name: "cells", base: 0.5, mods: []),
+            (name: "crack", base: 0.55, mods: [(source: Onset, amount: 0.6, curve: Linear, smooth_ms: 0.0)]),
+            (name: "glow", base: 1.1, mods: [(source: Bass, amount: 0.2, curve: Squared, smooth_ms: 40.0)]),
+        ],
+    },
+    post: (bloom: 1.0, posterize: 0.2, saturation: 1.2, vignette: 0.5, grain: 0.15),
+    transition: (duration: 2.4, style: DiamondTile, on_beat: true),
+)

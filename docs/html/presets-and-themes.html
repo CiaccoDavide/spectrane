@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presets &amp; themes · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html" class="active">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="presets-themes">Presets &amp; themes</h1>
+<h2 id="presets">Presets</h2>
+<p>RON files under <code>presets/</code> encode scene choice, param values, modulation, and often a colour story.</p>
+<p>Examples:</p>
+<ul>
+<li><code>01-nebula-silk.ron</code> — Particles, soft nebula</li>
+<li><code>09-glitch-signal.ron</code> — GlitchField</li>
+<li><code>10-miami-horizon.ron</code> — SynthHorizon</li>
+<li><code>14-amber-crt.ron</code> — PhosphorCRT</li>
+<li><code>15-sparse-steel.ron</code> — SparseLines</li>
+<li><code>16-hyper-violet.ron</code> — HyperFold</li>
+</ul>
+<p>Load live:</p>
+<pre><code class="language-bash">spectrane live --preset presets/01-nebula-silk.ron</code></pre>
+<p>Cycle with keyboard <strong>P</strong> (next preset) when bound in the live window.</p>
+<h2 id="themes">Themes</h2>
+<p>Themes are a <strong>colour / grade layer on top of presets</strong>, not a full preset replace. Swap theme with <strong>T</strong> without losing param/mod bindings.</p>
+<p>This keeps “look library” (presets) separate from “palette shift” (themes).</p>
+<h2 id="layering-mental-model">Layering mental model</h2>
+<ol>
+<li>Scene graph + params (preset)</li>
+<li>Theme colours / grade</li>
+<li>Post FX bank</li>
+<li>Video matte (if any)</li>
+</ol>
+<p>See <a href="transitions-and-post.html">Transitions &amp; post</a>.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

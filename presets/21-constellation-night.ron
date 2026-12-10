@@ -1,0 +1,15 @@
+// Hero look for Constellation.
+(
+    name: "constellation-night",
+    theme: "default",
+    active_scene: "Constellation",
+    scenes: {
+        "Constellation": [
+            (name: "stars", base: 0.7, mods: [(source: Rms, amount: 0.4, curve: Squared, smooth_ms: 90.0)]),
+            (name: "link distance", base: 0.4, mods: [(source: Mid, amount: 0.25, curve: Linear, smooth_ms: 80.0)]),
+            (name: "twinkle", base: 0.6, mods: [(source: High, amount: 0.25, curve: Linear, smooth_ms: 40.0)]),
+        ],
+    },
+    post: (bloom: 1.2, grain: 0.12, vignette: 0.7, saturation: 1.05),
+    transition: (duration: 2.4, style: Crossfade, on_beat: true),
+)

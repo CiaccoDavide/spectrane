@@ -1,0 +1,17 @@
+// Hero look for TissueVeil.
+(
+    name: "tissue-veil",
+    theme: "ember",
+    active_scene: "TissueVeil",
+    scenes: {
+        "TissueVeil": [
+            (name: "thickness", base: 0.6, mods: [(source: Sustain, amount: 0.45, curve: Linear, smooth_ms: 100.0)]),
+            (name: "undulate", base: 0.55, mods: [(source: LfoSlow, amount: 0.3, curve: Linear, smooth_ms: 0.0)]),
+            (name: "scatter", base: 0.65, mods: [(source: Mid, amount: 0.25, curve: Linear, smooth_ms: 80.0)]),
+            (name: "opacity", base: 0.75, mods: [(source: Rms, amount: 0.2, curve: Linear, smooth_ms: 60.0)]),
+            (name: "hue", base: 0.16, mods: [(source: Centroid, amount: 0.25, curve: Linear, smooth_ms: 150.0)]),
+        ],
+    },
+    post: (bloom: 0.9, chroma: 0.3, vignette: 0.3, frost: 0.15, saturation: 1.08),
+    transition: (duration: 2.8, style: Dissolve, on_beat: false),
+)

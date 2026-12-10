@@ -1,0 +1,11 @@
+(
+    name: "default",
+    harmony: Analogous,
+    hue: 0.58,
+    saturation: 0.72,
+    value: 0.48,
+    temperature: -0.25,
+    contrast: 0.55,
+    post_saturation: 1.05,
+    post_contrast: 1.0,
+)

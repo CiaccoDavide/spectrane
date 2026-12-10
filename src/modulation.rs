@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::audio::AudioFeatures;
-use crate::audio::features::NUM_BANDS;
+use crate::audio::features::{CHROMA_BINS, NUM_BANDS};
 
 /// Maximum parameters per scene; they are uploaded as 4 x vec4 to the shader.
 pub const MAX_PARAMS: usize = 16;
@@ -24,16 +24,42 @@ pub enum ModSource {
     BarPhase,
     /// New random value 0..1 on every beat (deterministic).
     BeatRandom,
+    /// Tempo tracker confidence 0..1.
+    BeatConfidence,
+    /// Sawtooth 0..1 across a half beat.
+    HalfPhase,
+    /// Sawtooth 0..1 across an eighth note.
+    EighthPhase,
+    /// Impulse on every half beat.
+    HalfBeat,
+    /// Impulse on every eighth.
+    EighthBeat,
+    /// Hit / attack energy.
+    Transient,
+    /// Pad / drone energy when flux is low.
+    Sustain,
+    /// 0 = tonal, 1 = noise-like.
+    Flatness,
+    /// Log-mapped F0 (gate with Voiced).
+    Pitch,
+    /// Pitch periodicity confidence.
+    Voiced,
+    /// Dominant pitch class 0..1.
+    Key,
     /// Slow sine LFO, 0.05 Hz.
     LfoSlow,
     /// Faster sine LFO, 0.5 Hz.
     LfoFast,
+    /// Absolute-level presence gate (pre-AGC silence → dark/empty).
+    Presence,
     /// A single analysis band (0..63).
     Band(u8),
+    /// A single chroma bin (0..11 = C..B).
+    Chroma(u8),
 }
 
 impl ModSource {
-    pub const ALL: [ModSource; 15] = [
+    pub const ALL: [ModSource; 28] = [
         ModSource::Rms,
         ModSource::Bass,
         ModSource::Mid,
@@ -46,9 +72,22 @@ impl ModSource {
         ModSource::BeatSine,
         ModSource::BarPhase,
         ModSource::BeatRandom,
+        ModSource::BeatConfidence,
+        ModSource::HalfPhase,
+        ModSource::EighthPhase,
+        ModSource::HalfBeat,
+        ModSource::EighthBeat,
+        ModSource::Transient,
+        ModSource::Sustain,
+        ModSource::Flatness,
+        ModSource::Pitch,
+        ModSource::Voiced,
+        ModSource::Key,
         ModSource::LfoSlow,
         ModSource::LfoFast,
+        ModSource::Presence,
         ModSource::Band(4),
+        ModSource::Chroma(0),
     ];
 
     pub fn label(&self) -> String {
@@ -65,9 +104,25 @@ impl ModSource {
             ModSource::BeatSine => "Beat sine".into(),
             ModSource::BarPhase => "Bar phase".into(),
             ModSource::BeatRandom => "Beat random".into(),
+            ModSource::BeatConfidence => "Beat conf".into(),
+            ModSource::HalfPhase => "Half phase".into(),
+            ModSource::EighthPhase => "Eighth phase".into(),
+            ModSource::HalfBeat => "Half beat".into(),
+            ModSource::EighthBeat => "Eighth beat".into(),
+            ModSource::Transient => "Transient".into(),
+            ModSource::Sustain => "Sustain".into(),
+            ModSource::Flatness => "Flatness".into(),
+            ModSource::Pitch => "Pitch".into(),
+            ModSource::Voiced => "Voiced".into(),
+            ModSource::Key => "Key".into(),
             ModSource::LfoSlow => "LFO slow".into(),
             ModSource::LfoFast => "LFO fast".into(),
+            ModSource::Presence => "Presence".into(),
             ModSource::Band(b) => format!("Band {b}"),
+            ModSource::Chroma(c) => {
+                const NAMES: [&str; 12] = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+                format!("Chroma {}", NAMES[(*c as usize).min(11)])
+            }
         }
     }
 
@@ -90,9 +145,22 @@ impl ModSource {
                 x = ((x >> ((x >> 28) + 4)) ^ x).wrapping_mul(277803737);
                 ((x >> 22) ^ x) as f32 / u32::MAX as f32
             }
+            ModSource::BeatConfidence => f.beat_confidence,
+            ModSource::HalfPhase => f.half_phase,
+            ModSource::EighthPhase => f.eighth_phase,
+            ModSource::HalfBeat => f.half_beat,
+            ModSource::EighthBeat => f.eighth_beat,
+            ModSource::Transient => f.transient,
+            ModSource::Sustain => f.sustain,
+            ModSource::Flatness => f.flatness,
+            ModSource::Pitch => f.f0_norm,
+            ModSource::Voiced => f.voiced,
+            ModSource::Key => f.key,
             ModSource::LfoSlow => 0.5 + 0.5 * (time * 0.05 * TAU).sin(),
             ModSource::LfoFast => 0.5 + 0.5 * (time * 0.5 * TAU).sin(),
+            ModSource::Presence => f.presence,
             ModSource::Band(b) => f.bands[(b as usize).min(NUM_BANDS - 1)],
+            ModSource::Chroma(c) => f.chroma[(c as usize).min(CHROMA_BINS - 1)],
         }
     }
 }

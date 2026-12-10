@@ -1,0 +1,15 @@
+// Hero look for RainGlass.
+(
+    name: "rain-glass",
+    theme: "mono-steel",
+    active_scene: "RainGlass",
+    scenes: {
+        "RainGlass": [
+            (name: "density", base: 0.6, mods: [(source: High, amount: 0.45, curve: Linear, smooth_ms: 60.0)]),
+            (name: "refraction", base: 0.55, mods: [(source: Flux, amount: 0.2, curve: Linear, smooth_ms: 40.0)]),
+            (name: "speed", base: 0.9, mods: []),
+        ],
+    },
+    post: (bloom: 0.7, frost: 0.35, vignette: 0.45, saturation: 0.95, grain: 0.2),
+    transition: (duration: 2.4, style: MirrorFlip, on_beat: true),
+)

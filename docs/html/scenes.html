@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scenes · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html" class="active">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="scenes">Scenes</h1>
+<p>Twenty-six GPU scenes. Each implements the shared <code>Scene</code> trait and reads <code>AudioUniform</code> + time.</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Name</th><th>Feel</th></tr>
+<tr><td>0</td><td>Particles</td><td>Curl-noise particles + onset bursts</td></tr>
+<tr><td>1</td><td>Raymarch</td><td>KIFS / Mandelbox / Menger SDF worlds</td></tr>
+<tr><td>2</td><td>Geometry</td><td>Displaced icosphere + spectrogram normals</td></tr>
+<tr><td>3</td><td>Feedback</td><td>Ping-pong HDR warp / kaleido / spectrum paint</td></tr>
+<tr><td>4</td><td>GlitchField</td><td>Block scramble, RGB split, datamosh</td></tr>
+<tr><td>5</td><td>SynthHorizon</td><td>Perspective grid, sun disc, chrome hills</td></tr>
+<tr><td>6</td><td>LiminalRooms</td><td>Empty fluorescent corridors (presence → dark)</td></tr>
+<tr><td>7</td><td>PigmentWash</td><td>Watercolour bleed / paper tooth</td></tr>
+<tr><td>8</td><td>CelMesh</td><td>Soft blobs with cel bands + ink</td></tr>
+<tr><td>9</td><td>PhosphorCRT</td><td>CRT wave/spectrum, scan roll, barrel</td></tr>
+<tr><td>10</td><td>SparseLines</td><td>Minimal stroke field; RMS scales density</td></tr>
+<tr><td>11</td><td>HyperFold</td><td>4D-projected non-Euclidean folds</td></tr>
+<tr><td>12</td><td>Topograph</td><td>Spectrum heightfield contour ridges</td></tr>
+<tr><td>13</td><td>StainedShatter</td><td>Voronoi glass that cracks on onset</td></tr>
+<tr><td>14</td><td>HelixWeave</td><td>Double helix twisted by flux</td></tr>
+<tr><td>15</td><td>RainGlass</td><td>Refractive rain from highs</td></tr>
+<tr><td>16</td><td>Constellation</td><td>Star field with mid-energy links</td></tr>
+<tr><td>17</td><td>OrigamiFold</td><td>Paper crease planes on beat</td></tr>
+<tr><td>18</td><td>PlasmaRibbon</td><td>Flowing plasma ribbons</td></tr>
+<tr><td>19</td><td>MirrorAbyss</td><td>Recursive mirror tunnel</td></tr>
+<tr><td>20</td><td>Corrosion</td><td>Rust pits / acid veins eating a metal plate</td></tr>
+<tr><td>21</td><td>Mitosis</td><td>Soft cells pinching and splitting on onset</td></tr>
+<tr><td>22</td><td>Mycelium</td><td>Branching hyphae network across dark field</td></tr>
+<tr><td>23</td><td>Capillary</td><td>Vein tree with beat-pulsed flow</td></tr>
+<tr><td>24</td><td>SporeField</td><td>Floating spores with soft trails / bursts</td></tr>
+<tr><td>25</td><td>TissueVeil</td><td>Translucent membrane, subsurface scatter</td></tr>
+</table></div>
+<h2 id="usage">Usage</h2>
+<ul>
+<li>Live: cycle scenes from Control, keys, or timeline cues.</li>
+<li>Offline: pick a look via preset RON, or <code>--scene 20</code> … <code>25</code>.</li>
+<li>Transitions: see <a href="transitions-and-post.html">Transitions &amp; post</a>.</li>
+</ul>
+<h2 id="shots">Shots</h2>
+<p>Screenshots (after <code>scripts/build_docs_media.sh</code>):</p>
+<p><img src="../media/shots/particles-nebula.png" alt="Particles / nebula" loading="lazy" /></p>
+<p><img src="../media/shots/synth-horizon.png" alt="SynthHorizon" loading="lazy" /></p>
+<p><img src="../media/shots/glitch-field.png" alt="GlitchField" loading="lazy" /></p>
+<p><img src="../media/shots/hyperfold.png" alt="HyperFold" loading="lazy" /></p>
+<p><img src="../media/shots/phosphor-crt.png" alt="PhosphorCRT" loading="lazy" /></p>
+<p><img src="../media/shots/sparse-lines.png" alt="SparseLines" loading="lazy" /></p>
+<p>Full motion clips: <a href="showcase.html">Showcase</a>.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

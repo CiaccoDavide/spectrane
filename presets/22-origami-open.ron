@@ -1,0 +1,15 @@
+// Hero look for OrigamiFold.
+(
+    name: "origami-open",
+    theme: "paper-ink",
+    active_scene: "OrigamiFold",
+    scenes: {
+        "OrigamiFold": [
+            (name: "folds", base: 5.0, mods: []),
+            (name: "open", base: 0.55, mods: [(source: BeatSine, amount: 0.3, curve: Linear, smooth_ms: 0.0)]),
+            (name: "crease", base: 0.8, mods: []),
+        ],
+    },
+    post: (bloom: 0.3, edge_ink: 0.2, grain: 0.25, contrast: 0.3, saturation: 0.95),
+    transition: (duration: 2.4, style: ChromaSwipe, on_beat: true),
+)

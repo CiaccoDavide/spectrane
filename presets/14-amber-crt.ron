@@ -1,0 +1,15 @@
+// Hero look for PhosphorCRT.
+(
+    name: "amber-crt",
+    theme: "amber-terminal",
+    active_scene: "PhosphorCRT",
+    scenes: {
+        "PhosphorCRT": [
+            (name: "wave amp", base: 0.4, mods: [(source: Bass, amount: 0.25, curve: Squared, smooth_ms: 40.0)]),
+            (name: "spectrum height", base: 0.65, mods: [(source: Mid, amount: 0.2, curve: Linear, smooth_ms: 60.0)]),
+            (name: "bloom", base: 1.3, mods: []),
+        ],
+    },
+    post: (bloom: 1.4, scanlines: 0.7, vignette: 0.85, grain: 0.3, saturation: 1.05),
+    transition: (duration: 2.4, style: FilmStrip, on_beat: true),
+)

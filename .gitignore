@@ -3,3 +3,5 @@
 /test-media
 *.ffmpeg.log
 .DS_Store
+# Regenerable via ./scripts/build_docs_media.sh (keep shots/audio for README)
+/docs/media/videos/

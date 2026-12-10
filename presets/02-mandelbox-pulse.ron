@@ -1,6 +1,7 @@
 // Raymarch: the Mandelbox variant, its folds breathing with the kick and its veins lit by the hats.
 (
     name: "mandelbox-pulse",
+    theme: "ember",
     active_scene: "Raymarch",
     scenes: {
         "Raymarch": [

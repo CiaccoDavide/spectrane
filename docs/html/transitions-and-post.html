@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transitions &amp; post · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html" class="active">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="transitions-post">Transitions &amp; post</h1>
+<h2 id="transitions-16">Transitions (16)</h2>
+<p>Crossfades between scenes use <code>TransitionStyle</code> and <code>shaders/mix.wgsl</code>.</p>
+<div class="table-wrap"><table>
+<tr><th>Style</th><th>Character</th></tr>
+<tr><td>Crossfade</td><td>Linear blend</td></tr>
+<tr><td>WipeLeft / WipeRight</td><td>Hard directional wipe</td></tr>
+<tr><td>WipeUp / WipeDown</td><td>Vertical wipe</td></tr>
+<tr><td>CircleIn / CircleOut</td><td>Radial iris</td></tr>
+<tr><td>Pixelate</td><td>Block dissolve</td></tr>
+<tr><td>GlitchCut</td><td>Tear / RGB offset cut</td></tr>
+<tr><td>ZoomBlur</td><td>Motion zoom mix</td></tr>
+<tr><td>FlashWhite / FlashBlack</td><td>Strobe flash</td></tr>
+<tr><td>SlideLeft / SlideRight</td><td>Sliding panels</td></tr>
+<tr><td>MorphNoise</td><td>Noise-driven morph</td></tr>
+<tr><td>SoftLight</td><td>Soft-light composite mix</td></tr>
+</table></div>
+<p>Drive from the <strong>Timeline</strong> panel or project cues. Duration and style are per cue.</p>
+<h2 id="post-fx-bank">Post FX bank</h2>
+<p><code>PostSettings</code> → <code>shaders/post.wgsl</code> after mix:</p>
+<ul>
+<li>Bloom / threshold / intensity</li>
+<li>Grain / vignette</li>
+<li>Chromatic aberration</li>
+<li>Glitch strip (block, tear, RGB split) — shares language with GlitchField</li>
+<li>Colour grade / lift-gamma-gain style knobs where exposed</li>
+</ul>
+<p>Post is a <strong>layer on top of any scene</strong>, independent of preset colours (themes layer similarly — see <a href="presets-and-themes.html">Presets &amp; themes</a>).</p>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Heavy glitch post + GlitchField scene = stacked digital look; dial one down for clarity.</li>
+<li>Flash transitions pair well with kick-driven cues (beat / transient sources).</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

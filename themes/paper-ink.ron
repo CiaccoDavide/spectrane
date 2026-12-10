@@ -1,0 +1,12 @@
+(
+    name: "paper-ink",
+    harmony: Analogous,
+    hue: 0.06,
+    accent_hue: Some(0.12),
+    saturation: 0.55,
+    value: 0.55,
+    temperature: 0.25,
+    contrast: 0.7,
+    post_saturation: 0.95,
+    post_contrast: 0.95,
+)

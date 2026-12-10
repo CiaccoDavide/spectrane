@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recording &amp; export · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html" class="active">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="recording-export">Recording &amp; export</h1>
+<h2 id="live-record">Live record</h2>
+<p>From a running live session, start/stop recording (see <a href="shortcuts.html">Shortcuts</a>). Output is an H.264 (or configured) video via ffmpeg, capturing the composited frame.</p>
+<p>Requires <code>ffmpeg</code> on <code>PATH</code>.</p>
+<h2 id="offline-render">Offline render</h2>
+<p>Deterministic path — same engine, file audio, no window:</p>
+<pre><code class="language-bash">spectrane render \
+  --audio path/to/track.wav \
+  --preset presets/01-nebula-silk.ron \
+  --out out.mp4 \
+  --size 1920x1080 \
+  --fps 60 \
+  --duration 30</code></pre>
+<p>Optional: <code>--start</code> (seconds into audio), <code>--project</code> for project-driven settings.</p>
+<p>Docs media uses this path:</p>
+<pre><code class="language-bash">./scripts/build_docs_media.sh</code></pre>
+<h2 id="export-project">Export project</h2>
+<p>Save Control state / wizard fields back to a <code>.ron</code> project for reload with <code>spectrane live --project …</code>.</p>
+<h2 id="formats">Formats</h2>
+<ul>
+<li>Audio in: wav, flac, mp3, m4a, ogg (via decoding stack)</li>
+<li>Video out: mp4 (ffmpeg)</li>
+<li>Stills: extract with ffmpeg from renders (docs pipeline)</li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

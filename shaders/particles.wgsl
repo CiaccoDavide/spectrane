@@ -92,13 +92,16 @@ fn cs_simulate(@builtin(global_invocation_id) id: vec3<u32>) {
         life = 1.0;
     }
 
+    let pr = presence();
     let r = length(pos);
     let dir = pos / max(r, 1e-4);
-    vel = vel + curl(pos * P(FIELD_SCALE), sim.misc.x) * P(FIELD_STRENGTH) * dt;
-    vel = vel - dir * (r - P(ATTRACT_RADIUS)) * P(ATTRACT_STRENGTH) * dt;
-    vel = vel + dir * sim.misc.y * P(BURST) * (0.4 + hash11(i * 7u + 3u));
-    vel = vel + cross(vec3<f32>(0.0, 1.0, 0.0), pos) * P(SPIN) * dt;
-    vel = vel * exp(-P(DRAG) * dt);
+    // Quiet audio collapses the field: weaker curl/burst, stronger drag, tighter attractor.
+    let attract_r = P(ATTRACT_RADIUS) * mix(0.15, 1.0, pr);
+    vel = vel + curl(pos * P(FIELD_SCALE), sim.misc.x) * P(FIELD_STRENGTH) * pr * dt;
+    vel = vel - dir * (r - attract_r) * (P(ATTRACT_STRENGTH) + (1.0 - pr) * 2.5) * dt;
+    vel = vel + dir * sim.misc.y * P(BURST) * pr * (0.4 + hash11(i * 7u + 3u));
+    vel = vel + cross(vec3<f32>(0.0, 1.0, 0.0), pos) * P(SPIN) * pr * dt;
+    vel = vel * exp(-(P(DRAG) + (1.0 - pr) * 4.0) * dt);
     pos = pos + vel * dt;
 
     particles[i] = Particle(vec4<f32>(pos, life), vec4<f32>(vel, seed));
@@ -122,8 +125,9 @@ fn vs_sprite(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -
     let pt = particles_ro[ii];
     let center = sim.view_proj * vec4<f32>(pt.pos.xyz, 1.0);
 
+    let pr = presence();
     // Keep sprites at least ~1.2 px wide; shrink brightness to conserve energy instead.
-    var size = P(SIZE);
+    var size = P(SIZE) * mix(0.25, 1.0, pr);
     let px = size * sim.misc2.x / max(center.w, 1e-3) * audio.resolution.y * 0.5;
     let min_px = 1.2;
     var energy = 1.0;
@@ -140,18 +144,18 @@ fn vs_sprite(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -
     let d = select(vec2<f32>(1.0, 0.0), v2 / max(v2len, 1e-5), v2len > 1e-5);
     let along = sim.cam_right.xyz * d.x + sim.cam_up.xyz * d.y;
     let across = sim.cam_right.xyz * -d.y + sim.cam_up.xyz * d.x;
-    let stretch = 1.0 + v2len * P(STREAK) * 0.06 / size;
+    let stretch = 1.0 + v2len * P(STREAK) * pr * 0.06 / max(size, 1e-5);
     let world = pt.pos.xyz + along * (corner.x * size * stretch) + across * (corner.y * size);
 
     let fade = smoothstep(0.0, 0.15, pt.pos.w) * smoothstep(1.0, 0.9, pt.pos.w);
     var color = spectral(P(HUE) + speed * P(COLOR_SPREAD) * 0.15 + pt.pos.w * 0.15, 0.0);
     color = color * (0.3 + speed * 0.45);
-    let sparkle = step(0.996, hash11(ii * 31u + 7u)) * audio.high * 2.5;
+    let sparkle = step(0.996, hash11(ii * 31u + 7u)) * audio.high * 2.5 * pr;
 
     var o: VOut;
     o.clip = sim.view_proj * vec4<f32>(world, 1.0);
     o.corner = corner;
-    o.color = color * (P(BRIGHTNESS) + sparkle) * fade * energy / stretch;
+    o.color = color * (P(BRIGHTNESS) + sparkle) * fade * energy / stretch * pr;
     return o;
 }
 
@@ -165,6 +169,6 @@ fn fs_sprite(in: VOut) -> @location(0) vec4<f32> {
 @fragment
 fn fs_background(in: FsOut) -> @location(0) vec4<f32> {
     let d = (in.uv - 0.5) * vec2<f32>(audio.aspect, 1.0);
-    let glow = exp(-dot(d, d) * 3.0) * (0.015 + audio.bass * 0.03);
+    let glow = exp(-dot(d, d) * 3.0) * (0.015 + audio.bass * 0.03) * presence();
     return vec4<f32>(spectral(P(HUE) + 0.5, 0.0) * glow, 1.0);
 }

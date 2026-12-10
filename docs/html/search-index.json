@@ -1,0 +1,143 @@
+[
+  {
+    "file": "architecture.html",
+    "title": "Architecture",
+    "headings": [
+      "Architecture",
+      "High level",
+      "Crates / modules (sketch)",
+      "Live vs render",
+      "Colour / silence"
+    ],
+    "body": "Architecture High level Crates / modules sketch Area Location approx. Binary CLI spectrane crate — live , render , devices Analyzer hop STFT, YIN, chroma, beat subdivisions Scenes Scene trait, create scenes , WGSL per look Mix TransitionStyle , mix.wgsl Post PostSettings , post.wgsl Matte SourceCompSettings , source comp.wgsl , video/mask.rs Modulation ModSource bindings on params Presets / themes RON under presets/ , theme layer Projects RON under projects/ , wizard state Live vs render Live Render Audio cpal mic or file in Studio Decoded file, clocked Present wgpu surface Offscreen → ffmpeg UI Control + output windows Headless Both share analyzer → GPU feature path so offline demos match live behaviour for the same audio. Colour / silence Colour theory helpers drive harmonious palettes. Near silence collapses energy → dark frame no idle sparkle ."
+  },
+  {
+    "file": "audio-and-modulation.html",
+    "title": "Audio & modulation",
+    "headings": [
+      "Audio & modulation",
+      "Pipeline",
+      "Feature set",
+      "ModSource",
+      "Silence",
+      "Offline"
+    ],
+    "body": "Audio & modulation Pipeline Mic or file → hop STFT analyzer → AudioFeatures → GPU AudioUniform → scene shaders + ModSource bindings. Feature set Feature Role Level / bands Broadband + low/mid/high energy Beat / eighth / sixteenth Subdivision envelopes Beat confidence Stability of tempo estimate Transient / sustain Attack vs body Spectral flatness Tonal vs noise Spectral flux Frame to frame change Pitch YIN F0 Fundamental estimate Chroma / key 12 bin chroma + key hint Presence Mid “forward” energy Meters in Control mirror these values live. ModSource Params can bind to modulation sources level, bands, beat subdivisions, transient, sustain, flatness, flux, pitch, chroma aggregates, presence, etc. . Amount + curve live on the binding. Use cases: Kick → particle size / bloom beat , transient Pad → soft bloom / fog sustain , presence Glitch looks → flatness , flux Pitch aware colour → pitch / chroma Silence Near silence drives the look toward dark / idle so empty rooms do not sparkle. Offline spectrane render feeds the same analyzer from decoded audio frames — features match live paths for the same file."
+  },
+  {
+    "file": "getting-started.html",
+    "title": "Getting started",
+    "headings": [
+      "Getting started",
+      "Requirements",
+      "Build",
+      "First live session",
+      "First offline render",
+      "Next steps"
+    ],
+    "body": "Getting started Requirements macOS with Metal primary target Rust toolchain cargo ffmpeg on PATH brew install ffmpeg for recording and offline render Build Binary: target/release/spectrane . First live session 1. Control opens in Setup . 2. Walk the wizard: Mode → Audio → Video → Merge → Timeline → Review. 3. Choose Start Performance mic or Start Studio files . 4. Output window shows the reactive look; Control edits params, post, matte. Useful flags: List devices: First offline render Audio can be wav/flac/mp3/m4a/ogg. Use start / duration to trim. Next steps Wizard & projects wizard and projects.md Shortcuts shortcuts.md Showcase showcase.md"
+  },
+  {
+    "file": "index.html",
+    "title": "Spectrane Documentation",
+    "headings": [
+      "Spectrane Documentation",
+      "Watch",
+      "Start here",
+      "Product map",
+      "Build docs media"
+    ],
+    "body": "Spectrane Documentation Spectrane is a native audio reactive visual engine: live performance, studio timelines, and frame perfect offline video — built in Rust on wgpu Metal . Watch Hero trailer Particles · nebula silk · full synth mix : Particles trailer ../media/shots/particles trailer.png More clips on the Showcase showcase.md page. Start here 1. Getting started getting started.md — install, first live session, first offline render 2. Wizard & projects wizard and projects.md — Performance vs Studio 3. Scenes scenes.md — all twenty six look engines 4. Audio & modulation audio and modulation.md — music aware analysis Product map Area Docs Visual engines Scenes scenes.md , Transitions & post transitions and post.md Sound → motion Audio & modulation audio and modulation.md Camera / file video Video matte video matte.md Looks library Presets & themes presets and themes.md Capture Recording & export recording and export.md Internals Architecture architecture.md Keys Shortcuts shortcuts.md Build docs media Open ../html/index.html ../html/index.html for the searchable HTML site."
+  },
+  {
+    "file": "presets-and-themes.html",
+    "title": "Presets & themes",
+    "headings": [
+      "Presets & themes",
+      "Presets",
+      "Themes",
+      "Layering mental model"
+    ],
+    "body": "Presets & themes Presets RON files under presets/ encode scene choice, param values, modulation, and often a colour story. Examples: 01 nebula silk.ron — Particles, soft nebula 09 glitch signal.ron — GlitchField 10 miami horizon.ron — SynthHorizon 14 amber crt.ron — PhosphorCRT 15 sparse steel.ron — SparseLines 16 hyper violet.ron — HyperFold Load live: Cycle with keyboard P next preset when bound in the live window. Themes Themes are a colour / grade layer on top of presets , not a full preset replace. Swap theme with T without losing param/mod bindings. This keeps “look library” presets separate from “palette shift” themes . Layering mental model 1. Scene graph + params preset 2. Theme colours / grade 3. Post FX bank 4. Video matte if any See Transitions & post transitions and post.md ."
+  },
+  {
+    "file": "recording-and-export.html",
+    "title": "Recording & export",
+    "headings": [
+      "Recording & export",
+      "Live record",
+      "Offline render",
+      "Export project",
+      "Formats"
+    ],
+    "body": "Recording & export Live record From a running live session, start/stop recording see Shortcuts shortcuts.md . Output is an H.264 or configured video via ffmpeg, capturing the composited frame. Requires ffmpeg on PATH . Offline render Deterministic path — same engine, file audio, no window: Optional: start seconds into audio , project for project driven settings. Docs media uses this path: Export project Save Control state / wizard fields back to a .ron project for reload with spectrane live project … . Formats Audio in: wav, flac, mp3, m4a, ogg via decoding stack Video out: mp4 ffmpeg Stills: extract with ffmpeg from renders docs pipeline"
+  },
+  {
+    "file": "scenes.html",
+    "title": "Scenes",
+    "headings": [
+      "Scenes",
+      "Usage",
+      "Shots"
+    ],
+    "body": "Scenes Twenty six GPU scenes. Each implements the shared Scene trait and reads AudioUniform + time. Name Feel 0 Particles Curl noise particles + onset bursts 1 Raymarch KIFS / Mandelbox / Menger SDF worlds 2 Geometry Displaced icosphere + spectrogram normals 3 Feedback Ping pong HDR warp / kaleido / spectrum paint 4 GlitchField Block scramble, RGB split, datamosh 5 SynthHorizon Perspective grid, sun disc, chrome hills 6 LiminalRooms Empty fluorescent corridors presence → dark 7 PigmentWash Watercolour bleed / paper tooth 8 CelMesh Soft blobs with cel bands + ink 9 PhosphorCRT CRT wave/spectrum, scan roll, barrel 10 SparseLines Minimal stroke field; RMS scales density 11 HyperFold 4D projected non Euclidean folds 12 Topograph Spectrum heightfield contour ridges 13 StainedShatter Voronoi glass that cracks on onset 14 HelixWeave Double helix twisted by flux 15 RainGlass Refractive rain from highs 16 Constellation Star field with mid energy links 17 OrigamiFold Paper crease planes on beat 18 PlasmaRibbon Flowing plasma ribbons 19 MirrorAbyss Recursive mirror tunnel 20 Corrosion Rust pits / acid veins eating a metal plate 21 Mitosis Soft cells pinching and splitting on onset 22 Mycelium Branching hyphae network across dark field 23 Capillary Vein tree with beat pulsed flow 24 SporeField Floating spores with soft trails / bursts 25 TissueVeil Translucent membrane, subsurface scatter Usage Live: cycle scenes from Control, keys, or timeline cues. Offline: pick a look via preset RON, or scene 20 … 25 . Transitions: see Transitions & post transitions and post.md . Shots Screenshots after scripts/build docs media.sh : Particles / nebula ../media/shots/particles nebula.png SynthHorizon ../media/shots/synth horizon.png GlitchField ../media/shots/glitch field.png HyperFold ../media/shots/hyperfold.png PhosphorCRT ../media/shots/phosphor crt.png SparseLines ../media/shots/sparse lines.png Full motion clips: Showcase showcase.md ."
+  },
+  {
+    "file": "shortcuts.html",
+    "title": "Shortcuts",
+    "headings": [
+      "Shortcuts"
+    ],
+    "body": "Shortcuts Bindings may vary slightly by focus output vs Control . Core set: Key Action Space Play / pause Studio / timeline where applicable P Next preset T Next theme R Start / stop recording live Esc Exit / close overlay 1 – 0 Jump scenes or cues when mapped Prev / next scene , . Transition nudge / cue step F Toggle fullscreen output H Toggle HUD / meters overlay M Mute audio input monitoring if enabled S Save project / snapshot Control Mouse: Input Action Drag Matte Paint exclude mask Click eyedropper Sample chroma colour For the authoritative map in your build, check Control → Shortcuts / help strip — this page tracks the product intent."
+  },
+  {
+    "file": "showcase.html",
+    "title": "Showcase",
+    "headings": [
+      "Showcase",
+      "Particles — nebula silk",
+      "SynthHorizon — Miami",
+      "GlitchField — signal",
+      "HyperFold — violet",
+      "PhosphorCRT — amber",
+      "SparseLines — steel",
+      "Synth audio cast"
+    ],
+    "body": "Showcase Clips below are offline rendered with synthesized audio scripts/gen showcase audio.py and spectrane render . Regenerate with ./scripts/build docs media.sh . Particles — nebula silk Audio: full mix.wav / kick pulse.wav · Preset: 01 nebula silk SynthHorizon — Miami Audio: pad swell.wav · Preset: 10 miami horizon GlitchField — signal Audio: noise glitch.wav · Preset: 09 glitch signal HyperFold — violet Audio: melody arp.wav · Preset: 16 hyper violet PhosphorCRT — amber Audio: bass drone.wav · Preset: 14 amber crt SparseLines — steel Audio: bass drone.wav · Preset: 15 sparse steel Synth audio cast File Character kick pulse.wav 4 on floor + hats bass drone.wav Low sine + AM melody arp.wav A minor arp noise glitch.wav Filtered bursts pad swell.wav Soft chord swell full mix.wav Layered hero bed All under docs/media/audio/ ."
+  },
+  {
+    "file": "transitions-and-post.html",
+    "title": "Transitions & post",
+    "headings": [
+      "Transitions & post",
+      "Transitions (16)",
+      "Post FX bank",
+      "Tips"
+    ],
+    "body": "Transitions & post Transitions 16 Crossfades between scenes use TransitionStyle and shaders/mix.wgsl . Style Character Crossfade Linear blend WipeLeft / WipeRight Hard directional wipe WipeUp / WipeDown Vertical wipe CircleIn / CircleOut Radial iris Pixelate Block dissolve GlitchCut Tear / RGB offset cut ZoomBlur Motion zoom mix FlashWhite / FlashBlack Strobe flash SlideLeft / SlideRight Sliding panels MorphNoise Noise driven morph SoftLight Soft light composite mix Drive from the Timeline panel or project cues. Duration and style are per cue. Post FX bank PostSettings → shaders/post.wgsl after mix: Bloom / threshold / intensity Grain / vignette Chromatic aberration Glitch strip block, tear, RGB split — shares language with GlitchField Colour grade / lift gamma gain style knobs where exposed Post is a layer on top of any scene , independent of preset colours themes layer similarly — see Presets & themes presets and themes.md . Tips Heavy glitch post + GlitchField scene = stacked digital look; dial one down for clarity. Flash transitions pair well with kick driven cues beat / transient sources ."
+  },
+  {
+    "file": "video-matte.html",
+    "title": "Video matte",
+    "headings": [
+      "Video matte",
+      "Chroma key",
+      "Exclude mask",
+      "Wizard",
+      "Tips"
+    ],
+    "body": "Video matte Composite camera or file video over the reactive scene with a chroma key of any colour plus an optional freehand exclude mask . Chroma key Pick matte colour RGB — not limited to green/blue. Range — how far from the key colour is keyed out. Softness — edge feather. Eyedropper Control Matte panel samples the video frame. Implemented in SourceCompositor / source comp.wgsl . Exclude mask Freehand paint on an R8 mask video/mask.rs . Masked regions stay opaque not keyed even if they match chroma — useful for subjects wearing key adjacent colours. Clear / brush size tools in the Matte panel. Wizard Merge step configures matte before Start. Settings persist on the project SourceCompSettings . Tips Light the backdrop evenly; raise range slowly. Softness reduces sparkle on hair edges. Combine exclude mask with a loose chroma range for difficult wardrobes."
+  },
+  {
+    "file": "wizard-and-projects.html",
+    "title": "Wizard & projects",
+    "headings": [
+      "Wizard & projects",
+      "Modes",
+      "Setup wizard (6 steps)",
+      "Projects",
+      "Control window"
+    ],
+    "body": "Wizard & projects Modes Mode Input Typical use Performance Live mic + optional camera Stage / DJ / VJ Studio Audio file + optional video file Offline design, renders Mode is chosen on the first wizard screen and stored on the project. Setup wizard 6 steps 1. Mode — Performance vs Studio. 2. Audio — mic device or file path; levels. 3. Video — camera or file; optional. 4. Merge — chroma matte colour, range, softness; exclude mask tools. 5. Timeline — cue list, scene order, transitions. 6. Review — summary → Start Performance / Start Studio. After start, the Control window keeps full editing params, post, matte, meters . Projects Projects are RON files under projects/ : projects/01 live performance.ron — Performance template projects/02 studio clip.ron — Studio template Open with: A project can hold audio/video paths, source comp matte settings, timeline cues, and references to presets. Control window Setup — wizard / project fields Params — scene uniforms + modulation Post — bloom, grain, glitch bank, etc. Matte — chroma + exclude mask Meters — audio features live Timeline — cues and transitions See Video matte video matte.md and Audio & modulation audio and modulation.md ."
+  }
+]

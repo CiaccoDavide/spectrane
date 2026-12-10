@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Getting started · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="getting-started.html" class="active">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="getting-started">Getting started</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>macOS with Metal (primary target)</li>
+<li>Rust toolchain (<code>cargo</code>)</li>
+<li><code>ffmpeg</code> on <code>PATH</code> (<code>brew install ffmpeg</code>) for recording and offline render</li>
+</ul>
+<h2 id="build">Build</h2>
+<pre><code class="language-bash">cargo build --release
+cargo test --release</code></pre>
+<p>Binary: <code>target/release/spectrane</code>.</p>
+<h2 id="first-live-session">First live session</h2>
+<pre><code class="language-bash">cargo run --release -- live</code></pre>
+<ol>
+<li>Control opens in <strong>Setup</strong>.</li>
+<li>Walk the wizard: Mode → Audio → Video → Merge → Timeline → Review.</li>
+<li>Choose <strong>Start Performance</strong> (mic) or <strong>Start Studio</strong> (files).</li>
+<li>Output window shows the reactive look; Control edits params, post, matte.</li>
+</ol>
+<p>Useful flags:</p>
+<pre><code class="language-bash">cargo run --release -- live --device &quot;Scarlett&quot; --preset presets/01-nebula-silk.ron
+cargo run --release -- live --project projects/01-live-performance.ron</code></pre>
+<p>List devices:</p>
+<pre><code class="language-bash">cargo run --release -- devices</code></pre>
+<h2 id="first-offline-render">First offline render</h2>
+<pre><code class="language-bash">cargo run --release -- render \
+  --audio docs/media/audio/full-mix.wav \
+  --preset presets/01-nebula-silk.ron \
+  --out /tmp/spectrane-demo.mp4 \
+  --size 1280x720 --fps 30 --duration 8</code></pre>
+<p>Audio can be wav/flac/mp3/m4a/ogg. Use <code>--start</code> / <code>--duration</code> to trim.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+</ul>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

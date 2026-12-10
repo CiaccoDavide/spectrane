@@ -3,10 +3,15 @@ mod audio;
 mod engine;
 mod modulation;
 mod preset;
+mod project;
 mod record;
 mod render;
 mod scenes;
+mod studio;
+mod theme;
+mod timeline;
 mod ui;
+mod video;
 
 use std::path::PathBuf;
 
@@ -16,7 +21,7 @@ use clap::{Parser, Subcommand};
 use record::ffmpeg::Codec;
 
 #[derive(Parser)]
-#[command(name = "avr", about = "Audio-reactive visual engine: live performance, studio and video rendering")]
+#[command(name = "spectrane", about = "Spectrane — audio-reactive visual engine: live performance, studio and video rendering")]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -45,7 +50,7 @@ enum Command {
         /// Session recorded live (session.ron) to replay scene changes and edits.
         #[arg(long)]
         session: Option<PathBuf>,
-        /// Scene index to start on (0 = Particles, 1 = Raymarch, 2 = Geometry, 3 = Feedback).
+        /// Scene index to start on (0..25; 0=Particles … 19=MirrorAbyss … 25=TissueVeil).
         #[arg(long)]
         scene: Option<usize>,
         #[arg(long, value_enum, default_value_t = Codec::H264)]
@@ -62,6 +67,11 @@ enum Command {
     },
     /// List audio input devices and their channel counts.
     Devices,
+    /// Export a project offline (audio file + timeline ± video file).
+    Export {
+        #[arg(long)]
+        project: PathBuf,
+    },
 }
 
 #[derive(clap::Args, Default)]
@@ -69,9 +79,12 @@ struct LiveArgs {
     /// Audio input device name (case-insensitive substring). Defaults to the system input.
     #[arg(long)]
     device: Option<String>,
-    /// Preset file to load at startup.
+    /// Preset file to seed a one-clip project timeline.
     #[arg(long)]
     preset: Option<PathBuf>,
+    /// Project file to load into the setup wizard.
+    #[arg(long)]
+    project: Option<PathBuf>,
     /// Start with the output window fullscreen on this monitor index.
     #[arg(long)]
     fullscreen: Option<usize>,
@@ -97,6 +110,7 @@ fn main() -> Result<()> {
         Command::Live(a) => app::run(app::LiveOptions {
             device: a.device,
             preset: a.preset,
+            project: a.project,
             fullscreen: a.fullscreen,
             hot_reload: !a.no_hot_reload,
         }),
@@ -105,6 +119,10 @@ fn main() -> Result<()> {
                 bail!("fps must be 1..240");
             }
             record::offline::run(record::offline::RenderArgs { audio, out, fps, size, preset, session, scene, codec, crf, start, duration })
+        }
+        Command::Export { project } => {
+            let proj = project::Project::load(&project)?;
+            studio::export_project(&proj)
         }
         Command::Devices => {
             let devices = audio::input::list_input_devices();

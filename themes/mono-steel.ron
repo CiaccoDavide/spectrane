@@ -1,0 +1,11 @@
+(
+    name: "mono-steel",
+    harmony: Monochrome,
+    hue: 0.58,
+    saturation: 0.28,
+    value: 0.42,
+    temperature: -0.4,
+    contrast: 0.45,
+    post_saturation: 0.85,
+    post_contrast: 1.1,
+)

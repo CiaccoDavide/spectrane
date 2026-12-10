@@ -57,7 +57,10 @@ fn fs_feedback(in: FsOut) -> @location(0) vec4<f32> {
     var prev = textureSampleLevel(prev_tex, linear_clamp, puv, 0.0).rgb;
     // Soft knee keeps the zoom's fixed point from integrating to white.
     prev = prev / (1.0 + 0.12 * luma(prev));
-    prev = hue_rotate(prev, fb.misc2.z) * fb.misc2.y;
+    let pr = presence();
+    // Silence drains the feedback buffer toward black.
+    let decay = fb.misc2.y * mix(0.82, 1.0, pr);
+    prev = hue_rotate(prev, fb.misc2.z) * decay;
 
     // New ink: a ring whose radius follows the spectrum around its circumference.
     let r = length(kq);
@@ -66,16 +69,16 @@ fn fs_feedback(in: FsOut) -> @location(0) vec4<f32> {
     let s = spectrum(ang, 0.0);
     let sr = P(RING_RADIUS) * (1.0 + s * 0.7);
     let w = 0.0035 * P(INK_WIDTH);
-    let ring = exp(-pow((r - sr) / w, 2.0)) * (0.2 + s * 2.5) * P(RING);
+    let ring = exp(-pow((r - sr) / w, 2.0)) * (0.2 + s * 2.5) * P(RING) * pr;
 
     // The waveform as a bright horizontal trace.
     let wy = 0.5 + wave_at(in.uv.x) * 0.18;
-    let wline = exp(-pow((in.uv.y - wy) / (w * 0.8), 2.0)) * P(WAVE) * (0.2 + audio.rms);
+    let wline = exp(-pow((in.uv.y - wy) / (w * 0.8), 2.0)) * P(WAVE) * (0.2 + audio.rms) * pr;
 
     let hue = P(HUE);
     var ink = spectral(ang * 0.6 + hue + t * 0.03, 0.0) * ring;
     ink = ink + spectral(hue + 0.5 + in.uv.x * 0.3, 0.0) * wline;
-    ink = ink + spectral(hue + 0.2, 0.0) * exp(-r * r * 60.0) * audio.onset * 1.5 * P(RING);
+    ink = ink + spectral(hue + 0.2, 0.0) * exp(-r * r * 60.0) * audio.onset * 1.5 * P(RING) * pr;
 
     // Max-compositing bounds ink that stays in place (it cannot integrate frame over frame),
     // while ink that moves with the warp still leaves full-strength trails.
@@ -85,7 +88,7 @@ fn fs_feedback(in: FsOut) -> @location(0) vec4<f32> {
 
 @fragment
 fn fs_present(in: FsOut) -> @location(0) vec4<f32> {
-    var c = textureSampleLevel(prev_tex, linear_clamp, in.uv, 0.0).rgb * P(BRIGHTNESS);
+    var c = textureSampleLevel(prev_tex, linear_clamp, in.uv, 0.0).rgb * P(BRIGHTNESS) * mix(0.05, 1.0, presence());
     // Inversion is display-only; feeding it back would leave a permanent grey wash.
     c = mix(c, max(vec3<f32>(1.0) - c / (1.0 + c), vec3<f32>(0.0)) * 0.8, fb.misc.w * P(INVERT));
     let l = luma(c);

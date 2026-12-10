@@ -1,6 +1,7 @@
 // Hands-free set: starts on the geometry scene and advances to the next scene every 32 beats.
 (
     name: "autopilot-set",
+    theme: "violet-jade",
     active_scene: "Geometry",
     scenes: {
         "Geometry": [

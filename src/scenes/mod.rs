@@ -1,7 +1,30 @@
+pub mod capillary;
+pub mod cel_mesh;
+pub mod constellation;
+pub mod corrosion;
 pub mod feedback;
+pub mod fs_core;
 pub mod geometry;
+pub mod glitch_field;
+pub mod helix_weave;
+pub mod hyper_fold;
+pub mod liminal_rooms;
+pub mod mirror_abyss;
+pub mod mitosis;
+pub mod mycelium;
+pub mod origami_fold;
 pub mod particles;
+pub mod phosphor_crt;
+pub mod pigment_wash;
+pub mod plasma_ribbon;
+pub mod rain_glass;
 pub mod raymarch;
+pub mod sparse_lines;
+pub mod spore_field;
+pub mod stained_shatter;
+pub mod synth_horizon;
+pub mod tissue_veil;
+pub mod topograph;
 
 use anyhow::Result;
 use bytemuck::{Pod, Zeroable};
@@ -53,6 +76,28 @@ pub fn create_scenes(ctx: &FrameCtx) -> Result<Vec<Box<dyn Scene>>> {
         Box::new(raymarch::Raymarch::new(ctx)?),
         Box::new(geometry::Geometry::new(ctx)?),
         Box::new(feedback::Feedback::new(ctx)?),
+        Box::new(glitch_field::GlitchField::new(ctx)?),
+        Box::new(synth_horizon::SynthHorizon::new(ctx)?),
+        Box::new(liminal_rooms::LiminalRooms::new(ctx)?),
+        Box::new(pigment_wash::PigmentWash::new(ctx)?),
+        Box::new(cel_mesh::CelMesh::new(ctx)?),
+        Box::new(phosphor_crt::PhosphorCRT::new(ctx)?),
+        Box::new(sparse_lines::SparseLines::new(ctx)?),
+        Box::new(hyper_fold::HyperFold::new(ctx)?),
+        Box::new(topograph::Topograph::new(ctx)?),
+        Box::new(stained_shatter::StainedShatter::new(ctx)?),
+        Box::new(helix_weave::HelixWeave::new(ctx)?),
+        Box::new(rain_glass::RainGlass::new(ctx)?),
+        Box::new(constellation::Constellation::new(ctx)?),
+        Box::new(origami_fold::OrigamiFold::new(ctx)?),
+        Box::new(plasma_ribbon::PlasmaRibbon::new(ctx)?),
+        Box::new(mirror_abyss::MirrorAbyss::new(ctx)?),
+        Box::new(corrosion::Corrosion::new(ctx)?),
+        Box::new(mitosis::Mitosis::new(ctx)?),
+        Box::new(mycelium::Mycelium::new(ctx)?),
+        Box::new(capillary::Capillary::new(ctx)?),
+        Box::new(spore_field::SporeField::new(ctx)?),
+        Box::new(tissue_veil::TissueVeil::new(ctx)?),
     ])
 }
 
@@ -67,10 +112,39 @@ pub enum TransitionStyle {
     Dissolve,
     Radial,
     LumaKey,
+    GlitchSlice,
+    LightLeak,
+    Pixelate,
+    ZoomBlur,
+    Iris,
+    ChromaSwipe,
+    SpiralWipe,
+    MirrorFlip,
+    BurnAway,
+    WaveRipple,
+    DiamondTile,
+    FilmStrip,
 }
 
 impl TransitionStyle {
-    pub const ALL: [TransitionStyle; 4] = [TransitionStyle::Crossfade, TransitionStyle::Dissolve, TransitionStyle::Radial, TransitionStyle::LumaKey];
+    pub const ALL: [TransitionStyle; 16] = [
+        TransitionStyle::Crossfade,
+        TransitionStyle::Dissolve,
+        TransitionStyle::Radial,
+        TransitionStyle::LumaKey,
+        TransitionStyle::GlitchSlice,
+        TransitionStyle::LightLeak,
+        TransitionStyle::Pixelate,
+        TransitionStyle::ZoomBlur,
+        TransitionStyle::Iris,
+        TransitionStyle::ChromaSwipe,
+        TransitionStyle::SpiralWipe,
+        TransitionStyle::MirrorFlip,
+        TransitionStyle::BurnAway,
+        TransitionStyle::WaveRipple,
+        TransitionStyle::DiamondTile,
+        TransitionStyle::FilmStrip,
+    ];
 
     pub fn label(&self) -> &'static str {
         match self {
@@ -78,6 +152,18 @@ impl TransitionStyle {
             TransitionStyle::Dissolve => "Noise dissolve",
             TransitionStyle::Radial => "Spectral radial",
             TransitionStyle::LumaKey => "Luma key",
+            TransitionStyle::GlitchSlice => "Glitch slice",
+            TransitionStyle::LightLeak => "Light leak",
+            TransitionStyle::Pixelate => "Pixelate",
+            TransitionStyle::ZoomBlur => "Zoom blur",
+            TransitionStyle::Iris => "Iris",
+            TransitionStyle::ChromaSwipe => "Chroma swipe",
+            TransitionStyle::SpiralWipe => "Spiral wipe",
+            TransitionStyle::MirrorFlip => "Mirror flip",
+            TransitionStyle::BurnAway => "Burn away",
+            TransitionStyle::WaveRipple => "Wave ripple",
+            TransitionStyle::DiamondTile => "Diamond tile",
+            TransitionStyle::FilmStrip => "Film strip",
         }
     }
 }

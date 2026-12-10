@@ -2,10 +2,10 @@
 name = "audio-visual-realtime"
 version = "0.1.0"
 edition = "2024"
-description = "Real-time audio-reactive visual engine for live performance, studio use and video rendering"
+description = "Spectrane — native audio-reactive visual engine for live performance, studio use and video rendering"
 
 [[bin]]
-name = "avr"
+name = "spectrane"
 path = "src/main.rs"
 
 [dependencies]
@@ -28,6 +28,9 @@ realfft = "3.5"
 hound = "3.5"
 symphonia = { version = "0.5.5", features = ["mp3", "aac", "isomp4", "alac"] }
 
+# Video capture (webcam / external cameras)
+nokhwa = { version = "0.10", features = ["input-native"] }
+
 # Infrastructure
 anyhow = "1"
 log = "0.4"
@@ -36,6 +39,7 @@ clap = { version = "4.6", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 ron = "0.12"
 notify = "7"
+image = { version = "0.25", default-features = false, features = ["png"] }
 
 [profile.dev]
 opt-level = 1

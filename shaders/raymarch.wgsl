@@ -150,7 +150,8 @@ fn normal_at(p: vec3<f32>, eps: f32) -> vec3<f32> {
 
 fn background(rd: vec3<f32>) -> vec3<f32> {
     let h = rd.y * 0.5 + 0.5;
-    return spectral(P(HUE) + 0.55 + h * 0.2, 0.0) * 0.02 * h + vec3<f32>(0.002, 0.003, 0.006);
+    let pr = presence();
+    return spectral(P(HUE) + 0.55 + h * 0.2, 0.0) * 0.02 * h * pr + vec3<f32>(0.002, 0.003, 0.006) * mix(0.15, 1.0, pr);
 }
 
 @fragment
@@ -184,6 +185,7 @@ fn fs_main(in: FsOut) -> @location(0) vec4<f32> {
     let bg = background(rd);
     var c = bg;
     let hue = P(HUE);
+    let pr = presence();
     if (hit) {
         let p = ro + rd * t;
         let n = normal_at(p, max(0.0003, pix * t * 0.75));
@@ -195,17 +197,17 @@ fn fs_main(in: FsOut) -> @location(0) vec4<f32> {
         let h = normalize(l - rd);
         let spec = pow(max(dot(n, h), 0.0), 48.0);
         let fres = pow(1.0 - max(dot(n, -rd), 0.0), 4.0);
-        let albedo = spectral(trap * P(COLOR_SPREAD) + hue, audio.time * 0.01);
+        let albedo = spectral(trap * P(COLOR_SPREAD) + hue, audio.time * 0.01) * mix(0.08, 1.0, pr);
         let rim_col = spectral(hue + 0.45, 0.0);
         let back = max(dot(n, normalize(vec3<f32>(-0.6, -0.2, 0.7))), 0.0);
-        c = albedo * (0.05 + diff * 0.75) * ao * ao + rim_col * back * 0.25 * ao + vec3<f32>(spec) * 0.45 * ao + albedo * fres * 0.35;
+        c = albedo * (0.05 + diff * 0.75) * ao * ao + rim_col * back * 0.25 * ao * pr + vec3<f32>(spec) * 0.45 * ao * pr + albedo * fres * 0.35;
         // Emissive veins on the orbit trap, pulsing with the highs.
         let vein = smoothstep(0.015, 0.0, abs(fract(trap * 6.0 - audio.time * 0.3) - 0.5) - 0.47);
-        c = c + albedo * vein * (0.12 + audio.high * 1.4);
+        c = c + albedo * vein * (0.12 + audio.high * 1.4) * pr;
         c = mix(c, bg, 1.0 - exp(-t * t * P(FOG) * 0.04));
     }
     // Saturating glow: a halo that hugs the surface instead of flooding the frame.
     let g = 1.0 - exp(-glow * 1.5);
-    c = c + spectral(hue + 0.3 + g * 0.3, 0.0) * g * P(GLOW) * (0.12 + audio.bass * 0.5);
-    return vec4<f32>(c * P(BRIGHTNESS), 1.0);
+    c = c + spectral(hue + 0.3 + g * 0.3, 0.0) * g * P(GLOW) * (0.12 + audio.bass * 0.5) * pr;
+    return vec4<f32>(c * P(BRIGHTNESS) * mix(0.05, 1.0, pr), 1.0);
 }

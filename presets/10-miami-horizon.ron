@@ -1,0 +1,15 @@
+// Hero look for SynthHorizon.
+(
+    name: "miami-horizon",
+    theme: "miami-night",
+    active_scene: "SynthHorizon",
+    scenes: {
+        "SynthHorizon": [
+            (name: "sun size", base: 0.28, mods: [(source: Bass, amount: 0.15, curve: Squared, smooth_ms: 50.0)]),
+            (name: "grid speed", base: 0.7, mods: [(source: BeatSine, amount: 0.1, curve: Linear, smooth_ms: 0.0)]),
+            (name: "glow", base: 1.4, mods: []),
+        ],
+    },
+    post: (bloom: 1.3, chroma: 0.7, saturation: 1.35, posterize: 0.15, vignette: 0.6),
+    transition: (duration: 2.4, style: LightLeak, on_beat: true),
+)

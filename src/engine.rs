@@ -3,12 +3,16 @@ use anyhow::Result;
 use crate::audio::{AnalysisSettings, AudioFeatures};
 use crate::modulation::ParamState;
 use crate::preset::Preset;
+use crate::project::SourceCompSettings;
 use crate::render::globals::Globals;
 use crate::render::gpu::Gpu;
 use crate::render::post::{Post, PostSettings};
 use crate::render::shaders::ShaderLibrary;
+use crate::render::source_comp::{SourceCompositor, black_video_texture};
 use crate::render::targets::{OUTPUT_FORMAT, RenderTarget};
 use crate::scenes::{FrameCtx, Mixer, Scene, TransitionSettings, create_scenes};
+use crate::theme::{Theme, load_theme_by_name};
+use crate::video::ExcludeMask;
 
 pub struct ActiveTransition {
     pub to: usize,
@@ -31,11 +35,19 @@ pub struct Engine {
     pub pending: Option<usize>,
     pub transition_settings: TransitionSettings,
     pub post_settings: PostSettings,
+    pub theme: Theme,
+    pub source_comp_settings: SourceCompSettings,
     post: Post,
     mixer: Mixer,
+    source_comp: SourceCompositor,
     hdr_a: RenderTarget,
     hdr_b: RenderTarget,
+    /// Scene (or transition mix) target when source compositing is enabled.
+    hdr_scene: RenderTarget,
     hdr_final: RenderTarget,
+    video_black: RenderTarget,
+    /// Freehand exclude mask (white keep / black transparent).
+    pub exclude_mask: ExcludeMask,
     pub output: RenderTarget,
     size: (u32, u32),
     time: f64,
@@ -53,16 +65,24 @@ impl Engine {
         let shaders = ShaderLibrary::new(hot_reload);
         let hdr_a = RenderTarget::hdr(&device, "hdr-a", size.0, size.1);
         let hdr_b = RenderTarget::hdr(&device, "hdr-b", size.0, size.1);
+        let hdr_scene = RenderTarget::hdr(&device, "hdr-scene", size.0, size.1);
         let hdr_final = RenderTarget::hdr(&device, "hdr-final", size.0, size.1);
+        let video_black = black_video_texture(&device);
+        let mut exclude_mask = ExcludeMask::new(&device);
+        exclude_mask.upload(&queue);
         let output = Self::make_output(&device, size);
         let post = Post::new(&device, &globals, &shaders, &hdr_final.view, size)?;
         let mut mixer = Mixer::new(&device, &globals, &shaders)?;
         mixer.bind(&device, &hdr_a, &hdr_b);
+        let mut source_comp = SourceCompositor::new(&device, &globals, &shaders)?;
+        source_comp.bind(&device, &hdr_scene.view, &video_black.view, exclude_mask.view());
         let mut scenes = {
             let ctx = FrameCtx { device: &device, queue: &queue, globals: &globals, shaders: &shaders, time: 0.0, dt: 0.0, frame: 0, size };
             create_scenes(&ctx)?
         };
         let defaults = scenes.iter_mut().map(|s| s.params().state()).collect();
+        let theme = load_theme_by_name("default").unwrap_or_default();
+        globals.upload_theme(&queue, &theme);
         Ok(Self {
             device,
             queue,
@@ -75,11 +95,17 @@ impl Engine {
             pending: None,
             transition_settings: TransitionSettings::default(),
             post_settings: PostSettings::default(),
+            theme,
+            source_comp_settings: SourceCompSettings::default(),
             post,
             mixer,
+            source_comp,
             hdr_a,
             hdr_b,
+            hdr_scene,
             hdr_final,
+            video_black,
+            exclude_mask,
             output,
             size,
             time: 0.0,
@@ -87,6 +113,37 @@ impl Engine {
             last_beat_count: 0,
             beats_since_switch: 0,
         })
+    }
+
+    pub fn set_source_comp_enabled(&mut self, enabled: bool) {
+        self.source_comp.enabled = enabled;
+    }
+
+    pub fn bind_video_view(&mut self, video: &wgpu::TextureView) {
+        self.exclude_mask.upload(&self.queue);
+        self.source_comp.bind(&self.device, &self.hdr_scene.view, video, self.exclude_mask.view());
+    }
+
+    pub fn bind_black_video(&mut self) {
+        self.exclude_mask.upload(&self.queue);
+        self.source_comp.bind(&self.device, &self.hdr_scene.view, &self.video_black.view, self.exclude_mask.view());
+    }
+
+    /// Flush painted mask pixels to the GPU (call after brush strokes).
+    pub fn sync_exclude_mask(&mut self) {
+        self.exclude_mask.upload(&self.queue);
+    }
+
+    pub fn set_theme(&mut self, theme: Theme) {
+        self.globals.upload_theme(&self.queue, &theme);
+        self.theme = theme;
+    }
+
+    pub fn set_theme_by_name(&mut self, name: &str) {
+        match load_theme_by_name(name) {
+            Ok(t) => self.set_theme(t),
+            Err(e) => log::warn!("theme '{name}': {e:#}"),
+        }
     }
 
     fn make_output(device: &wgpu::Device, size: (u32, u32)) -> RenderTarget {
@@ -114,10 +171,14 @@ impl Engine {
         let d = &self.device;
         self.hdr_a = RenderTarget::hdr(d, "hdr-a", size.0, size.1);
         self.hdr_b = RenderTarget::hdr(d, "hdr-b", size.0, size.1);
+        self.hdr_scene = RenderTarget::hdr(d, "hdr-scene", size.0, size.1);
         self.hdr_final = RenderTarget::hdr(d, "hdr-final", size.0, size.1);
         self.output = Self::make_output(d, size);
         self.post.resize(d, &self.hdr_final.view, size);
         self.mixer.bind(d, &self.hdr_a, &self.hdr_b);
+        // Rebind compositor against the new scene target; caller should re-bind video if needed.
+        self.exclude_mask.upload(&self.queue);
+        self.source_comp.bind(d, &self.hdr_scene.view, &self.video_black.view, self.exclude_mask.view());
         let ctx = FrameCtx { device: d, queue: &self.queue, globals: &self.globals, shaders: &self.shaders, time: self.time as f32, dt: 0.0, frame: self.frame, size };
         for s in &mut self.scenes {
             s.resize(&ctx);
@@ -215,6 +276,7 @@ impl Engine {
             frame: self.frame,
             size: self.size,
         };
+        let scene_target = if self.source_comp.enabled { &self.hdr_scene.view } else { &self.hdr_final.view };
         match &self.transition {
             Some(t) => {
                 let (a, b) = (self.active, t.to);
@@ -222,13 +284,16 @@ impl Engine {
                 self.scenes[a].render(&ctx, enc, &self.hdr_a.view);
                 self.scenes[b].update(&ctx, f);
                 self.scenes[b].render(&ctx, enc, &self.hdr_b.view);
-                self.mixer.render(&self.queue, enc, &self.globals, t.progress, self.transition_settings.style, t.seed, &self.hdr_final.view);
+                self.mixer.render(&self.queue, enc, &self.globals, t.progress, self.transition_settings.style, t.seed, scene_target);
             }
             None => {
                 let a = self.active;
                 self.scenes[a].update(&ctx, f);
-                self.scenes[a].render(&ctx, enc, &self.hdr_final.view);
+                self.scenes[a].render(&ctx, enc, scene_target);
             }
+        }
+        if self.source_comp.enabled {
+            self.source_comp.render(&self.queue, enc, &self.globals, &self.source_comp_settings, &self.hdr_final.view);
         }
         self.post.render(&self.queue, enc, &self.globals, &self.post_settings, &self.output.view);
     }
@@ -251,12 +316,14 @@ impl Engine {
         }
         self.post.reload(&self.device, &self.globals, &self.shaders);
         self.mixer.reload(&self.device, &self.globals, &self.shaders);
+        self.source_comp.reload(&self.device, &self.globals, &self.shaders);
     }
 
     pub fn capture_preset(&mut self, name: &str, analysis: AnalysisSettings) -> Preset {
         let active = self.target_scene();
         Preset {
             name: name.to_string(),
+            theme: self.theme.name.clone(),
             active_scene: self.scenes[active].name().to_string(),
             scenes: self.scenes.iter_mut().map(|s| (s.name().to_string(), s.params().state())).collect(),
             post: self.post_settings,
@@ -275,6 +342,8 @@ impl Engine {
         }
         self.post_settings = p.post;
         self.transition_settings = p.transition;
+        let theme_name = if p.theme.is_empty() { "default" } else { p.theme.as_str() };
+        self.set_theme_by_name(theme_name);
         if let Some(i) = self.scenes.iter().position(|s| s.name() == p.active_scene) {
             if immediate { self.select_immediate(i) } else { self.select(i) }
         }
@@ -304,6 +373,7 @@ mod tests {
         let mut f = AudioFeatures::default();
         f.bass = 0.8;
         f.rms = 0.6;
+        f.presence = 1.0;
         f.onset = 1.0;
         f.beat = 1.0;
         f.bands = [0.5; 64];
@@ -318,6 +388,15 @@ mod tests {
                 engine.render(&f, 1.0 / 60.0, &mut enc);
                 engine.queue.submit([enc.finish()]);
             }
+        }
+        // Silence path: presence gate must still compile and draw without errors.
+        f.presence = 0.0;
+        f.rms = 0.0;
+        f.bass = 0.0;
+        {
+            let mut enc = engine.device.create_command_encoder(&Default::default());
+            engine.render(&f, 1.0 / 60.0, &mut enc);
+            engine.queue.submit([enc.finish()]);
         }
         for style in TransitionStyle::ALL {
             engine.transition_settings.style = style;
@@ -355,6 +434,8 @@ mod tests {
                 }
             }
             engine.apply_preset(&p, true);
+            let theme_name = if p.theme.is_empty() { "default" } else { p.theme.as_str() };
+            assert_eq!(engine.theme.name, theme_name, "{}: theme mismatch", path.display());
         }
     }
 }

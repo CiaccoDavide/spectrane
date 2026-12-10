@@ -1,0 +1,15 @@
+// Hero look for PigmentWash.
+(
+    name: "pigment-paper",
+    theme: "paper-ink",
+    active_scene: "PigmentWash",
+    scenes: {
+        "PigmentWash": [
+            (name: "bleed", base: 0.8, mods: [(source: Mid, amount: 0.2, curve: Linear, smooth_ms: 100.0)]),
+            (name: "splatter", base: 0.9, mods: [(source: Onset, amount: 0.5, curve: Linear, smooth_ms: 0.0)]),
+            (name: "paper tooth", base: 0.55, mods: []),
+        ],
+    },
+    post: (bloom: 0.35, grain: 0.45, saturation: 0.9, contrast: 0.15, vignette: 0.4),
+    transition: (duration: 2.4, style: BurnAway, on_beat: true),
+)

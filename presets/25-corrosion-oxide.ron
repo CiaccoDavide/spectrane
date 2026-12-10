@@ -1,0 +1,17 @@
+// Hero look for Corrosion.
+(
+    name: "corrosion-oxide",
+    theme: "ember",
+    active_scene: "Corrosion",
+    scenes: {
+        "Corrosion": [
+            (name: "pits", base: 0.65, mods: [(source: Transient, amount: 0.5, curve: Linear, smooth_ms: 30.0)]),
+            (name: "spread", base: 0.5, mods: [(source: Sustain, amount: 0.4, curve: Linear, smooth_ms: 120.0)]),
+            (name: "rough", base: 0.55, mods: [(source: Flatness, amount: 0.45, curve: Linear, smooth_ms: 80.0)]),
+            (name: "veins", base: 0.75, mods: [(source: Flux, amount: 0.3, curve: Linear, smooth_ms: 50.0)]),
+            (name: "hue", base: 0.07, mods: []),
+        ],
+    },
+    post: (bloom: 0.55, chroma: 0.25, grain: 0.35, saturation: 1.05),
+    transition: (duration: 2.0, style: BurnAway, on_beat: true),
+)

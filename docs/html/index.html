@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spectrane Documentation · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+      </div>
+      <ul>
+<li><a href="index.html" class="active">Overview</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
+<li><a href="scenes.html">Scenes</a></li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
+<li><a href="video-matte.html">Video matte</a></li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
+<li><a href="recording-and-export.html">Recording &amp; export</a></li>
+<li><a href="architecture.html">Architecture</a></li>
+<li><a href="shortcuts.html">Shortcuts</a></li>
+<li><a href="showcase.html">Showcase</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="spectrane-documentation">Spectrane Documentation</h1>
+<p><strong>Spectrane</strong> is a native audio-reactive visual engine: live performance, studio timelines, and frame-perfect offline video — built in Rust on <code>wgpu</code> (Metal).</p>
+<h2 id="watch">Watch</h2>
+<p>Hero trailer (Particles · nebula-silk · full synth mix):</p>
+<p><img src="../media/shots/particles-trailer.png" alt="Particles trailer" loading="lazy" /></p>
+<div class="video-wrap"><video src="../media/videos/particles-trailer.mp4" controls playsinline poster="../media/shots/particles-trailer.png"></video></div>
+<p>More clips on the <a href="showcase.html">Showcase</a> page.</p>
+<h2 id="start-here">Start here</h2>
+<ol>
+<li><a href="getting-started.html">Getting started</a> — install, first live session, first offline render  </li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a> — Performance vs Studio  </li>
+<li><a href="scenes.html">Scenes</a> — all twenty-six look engines  </li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a> — music-aware analysis  </li>
+</ol>
+<h2 id="product-map">Product map</h2>
+<div class="table-wrap"><table>
+<tr><th>Area</th><th>Docs</th></tr>
+<tr><td>Visual engines</td><td><a href="scenes.html">Scenes</a>, <a href="transitions-and-post.html">Transitions &amp; post</a></td></tr>
+<tr><td>Sound → motion</td><td><a href="audio-and-modulation.html">Audio &amp; modulation</a></td></tr>
+<tr><td>Camera / file video</td><td><a href="video-matte.html">Video matte</a></td></tr>
+<tr><td>Looks library</td><td><a href="presets-and-themes.html">Presets &amp; themes</a></td></tr>
+<tr><td>Capture</td><td><a href="recording-and-export.html">Recording &amp; export</a></td></tr>
+<tr><td>Internals</td><td><a href="architecture.html">Architecture</a></td></tr>
+<tr><td>Keys</td><td><a href="shortcuts.html">Shortcuts</a></td></tr>
+</table></div>
+<h2 id="build-docs-media">Build docs media</h2>
+<pre><code class="language-bash">python3 scripts/gen_showcase_audio.py
+./scripts/build_docs_media.sh
+python3 scripts/build_docs_site.py</code></pre>
+<p>Open <a href="../html/index.html"><code>../html/index.html</code></a> for the searchable HTML site.</p>
+      </article>
+    </main>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

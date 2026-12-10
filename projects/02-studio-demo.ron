@@ -1,0 +1,18 @@
+(
+    name: "studio-demo",
+    mode: Studio,
+    audio: File(path: "test-media/track.wav"),
+    video: None,
+    source_comp: (style: SpectrumMatte, amount: 0.55, order: VideoOverGen, param_a: 0.4, param_b: 0.5),
+    timeline: (
+        looks: [
+            (preset: "01-nebula-silk", start: 0.0, duration: 8.0, transition: (duration: 2.0, style: Dissolve, on_beat: true)),
+            (preset: "06-nebula-ember", start: 8.0, duration: 8.0, transition: (duration: 2.0, style: Crossfade, on_beat: true)),
+            (preset: "07-nebula-sunset", start: 16.0, duration: 8.0, transition: (duration: 3.0, style: LumaKey, on_beat: true)),
+        ],
+        auto_advance: true,
+    ),
+    theme: "default",
+    analysis: (),
+    export: (out: "studio-export.mp4", size: (1280, 720), fps: 30, codec: H264, crf: 18),
+)

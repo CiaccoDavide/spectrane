@@ -10,6 +10,7 @@ use crate::modulation::{Curve, ModSlot, ModSource, Param};
 use crate::record::ffmpeg::{self, Codec};
 use crate::record::realtime::RecordSettings;
 use crate::scenes::TransitionStyle;
+use crate::theme::Harmony;
 
 /// Requests the control panel hands back to the app; everything else is edited in place.
 pub enum Action {
@@ -24,6 +25,9 @@ pub enum Action {
     SavePreset(String),
     LoadPreset(PathBuf),
     RefreshPresets,
+    LoadTheme(PathBuf),
+    RefreshThemes,
+    SaveTheme,
 }
 
 #[derive(Clone, Copy)]
@@ -66,6 +70,8 @@ pub struct PanelCtx<'a> {
     pub record: RecordInfo,
     pub stats: Stats,
     pub fullscreen: bool,
+    /// Latest video frame for matte preview / eyedropper (RGBA8).
+    pub video_preview: Option<&'a (u32, u32, Vec<u8>)>,
 }
 
 pub struct Panel {
@@ -74,6 +80,7 @@ pub struct Panel {
     pub mode_choice: ChannelMode,
     pub preset_name: String,
     pub presets: Vec<PathBuf>,
+    pub themes: Vec<PathBuf>,
     pub monitors: Vec<String>,
     pub monitor_choice: usize,
     pub record: RecordSettings,
@@ -81,12 +88,17 @@ pub struct Panel {
     ffmpeg_ok: bool,
     peak_hold: f32,
     beat_glow: f32,
+    /// Brush radius in UV (0..1 of width).
+    pub brush_radius: f32,
+    pub brush_erase: bool,
+    pub eyedropper: bool,
+    preview_tex: Option<egui::TextureHandle>,
 }
 
 const RESOLUTIONS: [(&str, (u32, u32)); 4] = [("720p", (1280, 720)), ("1080p", (1920, 1080)), ("1440p", (2560, 1440)), ("4K UHD", (3840, 2160))];
 
 impl Panel {
-    pub fn new(devices: Vec<DeviceInfo>, presets: Vec<PathBuf>, monitors: Vec<String>) -> Self {
+    pub fn new(devices: Vec<DeviceInfo>, presets: Vec<PathBuf>, themes: Vec<PathBuf>, monitors: Vec<String>) -> Self {
         let ffmpeg_ok = ffmpeg::ffmpeg_available();
         let encoders = Codec::ALL.iter().map(|&c| (c, ffmpeg_ok && ffmpeg::has_encoder(c))).collect::<Vec<_>>();
         let mut record = RecordSettings::default();
@@ -99,6 +111,7 @@ impl Panel {
             mode_choice: ChannelMode::MixAll,
             preset_name: "my-preset".into(),
             presets,
+            themes,
             monitors,
             monitor_choice: 0,
             record,
@@ -106,12 +119,16 @@ impl Panel {
             ffmpeg_ok,
             peak_hold: 0.0,
             beat_glow: 0.0,
+            brush_radius: 0.04,
+            brush_erase: false,
+            eyedropper: false,
+            preview_tex: None,
         }
     }
 
     pub fn show(&mut self, ui: &mut Ui, cx: PanelCtx) -> Vec<Action> {
         let mut actions = Vec::new();
-        let PanelCtx { engine, analysis, features, input, record, stats, fullscreen } = cx;
+        let PanelCtx { engine, analysis, features, input, record, stats, fullscreen, video_preview } = cx;
         let dt = ui.input(|i| i.stable_dt).min(0.1);
         self.peak_hold = (self.peak_hold - dt * 0.4).max(input.peak);
         self.beat_glow = if features.beat > 0.9 { 1.0 } else { (self.beat_glow - dt * 4.0).max(0.0) };
@@ -123,6 +140,7 @@ impl Panel {
                 self.output_section(ui, engine, &stats, fullscreen, &mut actions);
                 self.record_section(ui, &record, &mut actions);
                 self.preset_section(ui, &mut actions);
+                self.theme_section(ui, engine, &mut actions);
             });
         });
         egui::CentralPanel::default().show(ui, |ui| {
@@ -130,6 +148,7 @@ impl Panel {
                 scene_section(ui, engine, &mut actions);
                 param_section(ui, engine);
                 post_section(ui, engine);
+                self.video_matte_section(ui, engine, video_preview);
             });
         });
         actions
@@ -219,18 +238,25 @@ impl Panel {
             let clip = self.peak_hold > 0.98;
             meter(ui, "Peak", input.peak.sqrt(), self.peak_hold.sqrt(), if clip { DANGER } else { ICE }, if clip { "CLIP".into() } else { db_text(input.peak) });
             meter(ui, "Level", f.rms, f.rms, ACCENT, format!("{:.2}", f.rms));
+            meter(ui, "Presence", f.presence, f.presence, ICE, format!("{:.2}  {:+.0} dB", f.presence, f.level_db));
             meter(ui, "Bass", f.bass, f.bass, ACCENT, format!("{:.2}", f.bass));
             meter(ui, "Mid", f.mid, f.mid, ACCENT, format!("{:.2}", f.mid));
             meter(ui, "High", f.high, f.high, ACCENT, format!("{:.2}", f.high));
             meter(ui, "Flux", f.flux, f.flux, WARN, format!("{:.2}", f.flux));
             meter(ui, "Bright", f.centroid, f.centroid, ICE, format!("{:.2}", f.centroid));
+            meter(ui, "Hit", f.transient, f.transient, WARN, format!("{:.2}", f.transient));
+            meter(ui, "Pad", f.sustain, f.sustain, ICE, format!("{:.2}", f.sustain));
+            meter(ui, "Flat", f.flatness, f.flatness, MUTED, format!("{:.2}", f.flatness));
+            meter(ui, "Pitch", f.f0_norm, f.f0_norm, ACCENT, format!("{:.0} Hz · v{:.2}", f.f0_hz, f.voiced));
             spectrum(ui, f);
+            chroma_meter(ui, f);
             ui.label(theme::mono(format!(
-                "TEMPO {:.1} BPM · CONF {:.2} · BEAT {} · BAND0 {:.2}",
+                "TEMPO {:.1} BPM · CONF {:.2} · BEAT {} · 1/8 {:.2} · KEY {:.2}",
                 f.bpm,
                 f.beat_confidence,
                 f.beat_count,
-                f.band_at(0.0)
+                f.eighth_beat,
+                f.key
             ))
             .size(10.5));
         });
@@ -243,6 +269,12 @@ impl Panel {
             ui.add(Slider::new(&mut analysis.release_ms, 20.0..=1000.0).logarithmic(true).text("release ms"));
             ui.add(Slider::new(&mut analysis.tilt_db_per_octave, 0.0..=6.0).text("tilt dB/oct"));
             ui.add(Slider::new(&mut analysis.onset_sensitivity, 0.0..=1.0).text("onset sens"));
+            ui.add_space(4.0);
+            ui.label(theme::label("silence gate (absolute level, ignores AGC)"));
+            ui.add(Slider::new(&mut analysis.silence_db, -70.0..=-20.0).text("silence dB"));
+            ui.add(Slider::new(&mut analysis.presence_knee_db, 2.0..=24.0).text("presence knee dB"));
+            ui.add(Slider::new(&mut analysis.presence_attack_ms, 5.0..=200.0).text("presence attack ms"));
+            ui.add(Slider::new(&mut analysis.presence_release_ms, 50.0..=2000.0).logarithmic(true).text("presence release ms"));
         });
     }
 
@@ -262,7 +294,7 @@ impl Panel {
             });
             let (w, h) = stats.render_size;
             ui.label(theme::mono(format!("RENDER {w}x{h} · {}", stats.adapter)).size(10.5).color(MUTED));
-            ui.label(theme::label("1-4 scene · space next · f fullscreen · tab panel · r rec · p preset"));
+            ui.label(theme::label("1-9 scene · space next · f fullscreen · tab panel · r rec · p preset · t theme"));
         });
     }
 
@@ -314,7 +346,7 @@ impl Panel {
                 ui.label(RichText::new(&record.status).size(11.0).color(if record.status.contains("failed") { DANGER } else { ICE }));
             }
             ui.label(theme::label("frame-perfect 4K re-render of a take:"));
-            ui.label(theme::mono("avr render --audio <take>/audio.wav --session <take>/session.ron --out take-4k.mp4").size(10.0).color(MUTED));
+            ui.label(theme::mono("spectrane render --audio <take>/audio.wav --session <take>/session.ron --out take-4k.mp4").size(10.0).color(MUTED));
         });
     }
 
@@ -341,16 +373,64 @@ impl Panel {
             }
         });
     }
+
+    fn theme_section(&mut self, ui: &mut Ui, engine: &mut Engine, actions: &mut Vec<Action>) {
+        section(ui, "Theme", |ui| {
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(engine.theme.name.to_uppercase()).color(ACCENT).extra_letter_spacing(1.5));
+                if ui.button("SAVE").clicked() {
+                    actions.push(Action::SaveTheme);
+                }
+                if ui.small_button("↻").on_hover_text("Rescan themes folder").clicked() {
+                    actions.push(Action::RefreshThemes);
+                }
+            });
+            ui.label(theme::mono(format!("{} · hue {:.2}", engine.theme.harmony.label(), engine.theme.hue)).size(10.5).color(MUTED));
+            if self.themes.is_empty() {
+                ui.label(theme::label("no themes yet"));
+            }
+            for p in &self.themes {
+                let name = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+                let selected = name == engine.theme.name;
+                if ui.selectable_label(selected, theme::mono(name)).clicked() {
+                    actions.push(Action::LoadTheme(p.clone()));
+                }
+            }
+            ui.add_space(4.0);
+            ui.label(theme::label("live tweaks — SAVE writes themes/<name>.ron"));
+            let mut dirty = false;
+            let before = engine.theme.clone();
+            ComboBox::from_id_salt("harmony")
+                .selected_text(engine.theme.harmony.label())
+                .show_ui(ui, |ui| {
+                    for h in Harmony::ALL {
+                        if ui.selectable_value(&mut engine.theme.harmony, h, h.label()).changed() {
+                            dirty = true;
+                        }
+                    }
+                });
+            dirty |= ui.add(Slider::new(&mut engine.theme.hue, 0.0..=1.0).text("hue")).changed();
+            dirty |= ui.add(Slider::new(&mut engine.theme.saturation, 0.0..=1.5).text("saturation")).changed();
+            dirty |= ui.add(Slider::new(&mut engine.theme.value, 0.1..=1.0).text("value")).changed();
+            dirty |= ui.add(Slider::new(&mut engine.theme.temperature, -1.0..=1.0).text("temperature")).changed();
+            dirty |= ui.add(Slider::new(&mut engine.theme.contrast, 0.1..=1.2).text("contrast")).changed();
+            if dirty || engine.theme != before {
+                engine.globals.upload_theme(&engine.queue, &engine.theme);
+            }
+        });
+    }
 }
 
 fn scene_section(ui: &mut Ui, engine: &mut Engine, actions: &mut Vec<Action>) {
     section(ui, "Scenes", |ui| {
         let target = engine.target_scene();
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
             for (i, name) in engine.scene_names().iter().enumerate() {
                 let selected = i == target;
-                let text = RichText::new(format!("{}  {}", i + 1, name.to_uppercase())).extra_letter_spacing(1.2).color(if selected { ACCENT } else { ICE });
-                let mut button = egui::Button::new(text).min_size(vec2(118.0, 30.0));
+                let label = if i < 9 { format!("{}  {}", i + 1, name.to_uppercase()) } else { name.to_uppercase() };
+                let text = RichText::new(label).extra_letter_spacing(1.0).color(if selected { ACCENT } else { ICE });
+                let mut button = egui::Button::new(text).min_size(vec2(108.0, 28.0));
                 if selected {
                     button = button.fill(theme::accent(0.12)).stroke(Stroke::new(1.0, ACCENT));
                 }
@@ -358,7 +438,7 @@ fn scene_section(ui: &mut Ui, engine: &mut Engine, actions: &mut Vec<Action>) {
                     actions.push(Action::SelectScene(i));
                 }
             }
-            if ui.add(egui::Button::new("NEXT ▸").min_size(vec2(70.0, 30.0))).clicked() {
+            if ui.add(egui::Button::new("NEXT ▸").min_size(vec2(70.0, 28.0))).clicked() {
                 actions.push(Action::NextScene);
             }
         });
@@ -440,10 +520,14 @@ fn param_row(ui: &mut Ui, index: usize, p: &mut Param, live: f32) {
 fn mod_slot_row(ui: &mut Ui, slot: &mut ModSlot) -> bool {
     let mut remove = false;
     ui.horizontal(|ui| {
-        ComboBox::from_id_salt("source").width(96.0).selected_text(slot.source.label()).show_ui(ui, |ui| {
+        ComboBox::from_id_salt("source").width(110.0).selected_text(slot.source.label()).show_ui(ui, |ui| {
             for src in ModSource::ALL {
                 let same = std::mem::discriminant(&src) == std::mem::discriminant(&slot.source);
-                let text = if matches!(src, ModSource::Band(_)) { "Band".to_string() } else { src.label() };
+                let text = match src {
+                    ModSource::Band(_) => "Band".to_string(),
+                    ModSource::Chroma(_) => "Chroma".to_string(),
+                    _ => src.label(),
+                };
                 if ui.selectable_label(same, text).clicked() && !same {
                     slot.source = src;
                 }
@@ -451,6 +535,9 @@ fn mod_slot_row(ui: &mut Ui, slot: &mut ModSlot) -> bool {
         });
         if let ModSource::Band(b) = &mut slot.source {
             ui.add(Slider::new(b, 0..=63).text("band"));
+        }
+        if let ModSource::Chroma(c) = &mut slot.source {
+            ui.add(Slider::new(c, 0..=11).text("pc"));
         }
         ui.add(Slider::new(&mut slot.amount, -1.0..=1.0).text("amt"));
         ComboBox::from_id_salt("curve").width(70.0).selected_text(slot.curve.label()).show_ui(ui, |ui| {
@@ -464,6 +551,94 @@ fn mod_slot_row(ui: &mut Ui, slot: &mut ModSlot) -> bool {
         }
     });
     remove
+}
+
+impl Panel {
+    fn video_matte_section(&mut self, ui: &mut Ui, engine: &mut Engine, preview: Option<&(u32, u32, Vec<u8>)>) {
+        section(ui, "Video matte", |ui| {
+            {
+                let key_on = engine.source_comp_settings.key_enabled;
+                ui.checkbox(&mut engine.source_comp_settings.key_enabled, "Chroma key");
+                ui.add_enabled_ui(key_on, |ui| {
+                    let sc = &mut engine.source_comp_settings;
+                    let mut rgb = Color32::from_rgb(
+                        (sc.key_color[0] * 255.0) as u8,
+                        (sc.key_color[1] * 255.0) as u8,
+                        (sc.key_color[2] * 255.0) as u8,
+                    );
+                    ui.horizontal(|ui| {
+                        if ui.color_edit_button_srgba(&mut rgb).changed() {
+                            sc.key_color = [rgb.r() as f32 / 255.0, rgb.g() as f32 / 255.0, rgb.b() as f32 / 255.0];
+                        }
+                        ui.label(theme::label("key colour"));
+                    });
+                    ui.add(Slider::new(&mut sc.key_range, 0.0..=1.0).text("range"));
+                    ui.add(Slider::new(&mut sc.key_soft, 0.0..=0.5).text("soft"));
+                });
+                ui.checkbox(&mut engine.source_comp_settings.mask_enabled, "Exclude mask");
+            }
+            ui.horizontal(|ui| {
+                ui.selectable_value(&mut self.brush_erase, false, "PAINT");
+                ui.selectable_value(&mut self.brush_erase, true, "ERASE");
+                ui.checkbox(&mut self.eyedropper, "Eyedropper");
+            });
+            ui.add(Slider::new(&mut self.brush_radius, 0.01..=0.15).text("brush"));
+            ui.horizontal(|ui| {
+                if ui.button("CLEAR MASK").clicked() {
+                    engine.exclude_mask.clear();
+                    engine.sync_exclude_mask();
+                    engine.source_comp_settings.mask_enabled = true;
+                }
+                if ui.button("INVERT").clicked() {
+                    engine.exclude_mask.invert();
+                    engine.sync_exclude_mask();
+                    engine.source_comp_settings.mask_enabled = true;
+                }
+            });
+
+            if let Some((w, h, rgba)) = preview {
+                let color = egui::ColorImage::from_rgba_unmultiplied([*w as usize, *h as usize], rgba);
+                match &mut self.preview_tex {
+                    Some(tex) => tex.set(color, Default::default()),
+                    None => self.preview_tex = Some(ui.ctx().load_texture("video-matte-preview", color, Default::default())),
+                }
+                let brush = self.brush_radius;
+                let erase = self.brush_erase;
+                let eyedrop = self.eyedropper;
+                if let Some(tex) = &self.preview_tex {
+                    let max_w = ui.available_width().min(420.0);
+                    let aspect = *w as f32 / (*h as f32).max(1.0);
+                    let size = vec2(max_w, max_w / aspect);
+                    let (rect, response) = ui.allocate_exact_size(size, Sense::click_and_drag());
+                    ui.painter().image(tex.id(), rect, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+                    ui.painter().rect_stroke(rect, 0.0, theme::line(), egui::StrokeKind::Inside);
+
+                    if let Some(pos) = response.interact_pointer_pos() {
+                        let uv = [(pos.x - rect.left()) / rect.width(), (pos.y - rect.top()) / rect.height()];
+                        if uv[0] >= 0.0 && uv[0] <= 1.0 && uv[1] >= 0.0 && uv[1] <= 1.0 {
+                            if eyedrop && response.clicked() {
+                                let px = ((uv[0] * *w as f32) as u32).min(w - 1);
+                                let py = ((uv[1] * *h as f32) as u32).min(h - 1);
+                                let i = ((py * *w + px) * 4) as usize;
+                                if i + 2 < rgba.len() {
+                                    engine.source_comp_settings.key_color =
+                                        [rgba[i] as f32 / 255.0, rgba[i + 1] as f32 / 255.0, rgba[i + 2] as f32 / 255.0];
+                                    engine.source_comp_settings.key_enabled = true;
+                                    self.eyedropper = false;
+                                }
+                            } else if !eyedrop && (response.dragged() || response.clicked()) {
+                                engine.exclude_mask.paint_disk([uv[0], uv[1]], brush, erase);
+                                engine.sync_exclude_mask();
+                                engine.source_comp_settings.mask_enabled = true;
+                            }
+                        }
+                    }
+                }
+            } else {
+                ui.label(theme::label("No video frame yet — start Performance/Studio with a camera or file."));
+            }
+        });
+    }
 }
 
 fn post_section(ui: &mut Ui, engine: &mut Engine) {
@@ -486,6 +661,18 @@ fn post_section(ui: &mut Ui, engine: &mut Engine) {
             ui.add(Slider::new(&mut p.grain, 0.0..=1.5).text("grain"));
             ui.end_row();
             ui.add(Slider::new(&mut p.beat_flash, 0.0..=1.0).text("beat flash"));
+            ui.add(Slider::new(&mut p.glitch, 0.0..=1.0).text("glitch"));
+            ui.end_row();
+            ui.add(Slider::new(&mut p.scanlines, 0.0..=1.0).text("scanlines"));
+            ui.add(Slider::new(&mut p.posterize, 0.0..=1.0).text("posterize"));
+            ui.end_row();
+            ui.add(Slider::new(&mut p.rgb_split, 0.0..=1.0).text("rgb split"));
+            ui.add(Slider::new(&mut p.kaleidoscope, 0.0..=1.0).text("kaleidoscope"));
+            ui.end_row();
+            ui.add(Slider::new(&mut p.edge_ink, 0.0..=1.0).text("edge ink"));
+            ui.add(Slider::new(&mut p.swirl, 0.0..=1.0).text("swirl"));
+            ui.end_row();
+            ui.add(Slider::new(&mut p.frost, 0.0..=1.0).text("frost"));
             ui.end_row();
         });
     });
@@ -543,6 +730,24 @@ fn spectrum(ui: &mut Ui, f: &AudioFeatures) {
     // Waveform overlay
     let pts: Vec<_> = f.wave.iter().enumerate().map(|(i, &s)| pos2(rect.left() + rect.width() * i as f32 / (f.wave.len() - 1) as f32, rect.center().y - s.clamp(-1.0, 1.0) * rect.height() * 0.45)).collect();
     p.add(egui::Shape::line(pts, Stroke::new(1.0, theme::ice(0.5))));
+}
+
+fn chroma_meter(ui: &mut Ui, f: &AudioFeatures) {
+    let width = ui.available_width();
+    let (rect, _) = ui.allocate_exact_size(vec2(width, 28.0), Sense::hover());
+    let p = ui.painter();
+    p.rect_filled(rect, 0.0, BG_1);
+    p.rect_stroke(rect, 0.0, theme::line(), egui::StrokeKind::Inside);
+    let n = f.chroma.len();
+    let bw = rect.width() / n as f32;
+    let key_i = (f.key * 12.0).round() as usize % 12;
+    for (i, &v) in f.chroma.iter().enumerate() {
+        let h = (rect.height() - 2.0) * v.clamp(0.0, 1.0);
+        let x = rect.left() + i as f32 * bw;
+        let bar = Rect::from_min_max(pos2(x + 0.5, rect.bottom() - 1.0 - h), pos2(x + bw - 0.5, rect.bottom() - 1.0));
+        let color = if i == key_i { ACCENT } else { theme::ice(0.45 + 0.4 * v.clamp(0.0, 1.0)) };
+        p.rect_filled(bar, 0.0, color);
+    }
 }
 
 fn live_bar(ui: &mut Ui, v: f32) {

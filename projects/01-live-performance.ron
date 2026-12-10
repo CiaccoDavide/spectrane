@@ -1,0 +1,18 @@
+(
+    name: "live-performance",
+    mode: Performance,
+    audio: Device(name: None, mode: MixAll),
+    video: None,
+    source_comp: (style: Opacity, amount: 0.4, order: VideoOverGen, param_a: 0.35, param_b: 0.5),
+    timeline: (
+        looks: [
+            (preset: "01-nebula-silk", start: 0.0, duration: 32.0, transition: (duration: 3.0, style: Dissolve, on_beat: true)),
+            (preset: "02-mandelbox-pulse", start: 32.0, duration: 32.0, transition: (duration: 2.0, style: Radial, on_beat: true)),
+            (preset: "04-kaleido-ink", start: 64.0, duration: 32.0, transition: (duration: 2.5, style: Crossfade, on_beat: true)),
+        ],
+        auto_advance: false,
+    ),
+    theme: "default",
+    analysis: (),
+    export: (out: "export.mp4", size: (1920, 1080), fps: 30, codec: H264, crf: 18),
+)
