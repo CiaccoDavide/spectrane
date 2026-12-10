@@ -16,24 +16,59 @@ Mic or file → hop STFT analyzer → `AudioFeatures` → GPU `AudioUniform` →
 | Spectral flux | Frame-to-frame change |
 | Pitch (YIN F0) | Fundamental estimate |
 | Chroma / key | 12-bin chroma + key hint |
-| Presence | Mid “forward” energy |
+| Presence | Absolute-level presence gate (silence → dark) |
 
 Meters in Control mirror these values live.
 
-## ModSource
+## ModSource (Control labels)
 
-Params can bind to modulation sources (level, bands, beat subdivisions, transient, sustain, flatness, flux, pitch, chroma aggregates, presence, etc.). Amount + curve live on the binding.
+Params bind to these sources with amount, curve, and optional smoothing. Labels match the Control modulation picker.
+
+| Source | Control label | Role |
+|--------|---------------|------|
+| `Rms` | RMS | Overall loudness |
+| `Bass` | Bass | Low-band energy |
+| `Mid` | Mid | Mid-band energy |
+| `High` | High | High-band energy |
+| `Centroid` | Brightness | Spectral centroid (dark ↔ bright) |
+| `Flux` | Flux | Frame-to-frame spectral change |
+| `Onset` | Onset | Transient / note-onset impulse |
+| `Beat` | Beat | Tracked beat impulse |
+| `BeatPhase` | Beat phase | Sawtooth 0..1 across each beat |
+| `BeatSine` | Beat sine | Smooth sine locked to the beat |
+| `BarPhase` | Bar phase | Sawtooth across a 4-beat bar |
+| `BeatRandom` | Beat random | New random 0..1 each beat |
+| `BeatConfidence` | Beat conf | Tempo tracker confidence |
+| `HalfPhase` | Half phase | Sawtooth across a half beat |
+| `EighthPhase` | Eighth phase | Sawtooth across an eighth note |
+| `HalfBeat` | Half beat | Impulse on every half beat |
+| `EighthBeat` | Eighth beat | Impulse on every eighth |
+| `Transient` | Transient | Attack / hit energy |
+| `Sustain` | Sustain | Pad / drone energy when flux is low |
+| `Flatness` | Flatness | 0 = tonal, 1 = noise-like |
+| `Pitch` | Pitch | Log-mapped F0 (gate with Voiced) |
+| `Voiced` | Voiced | Pitch periodicity confidence |
+| `Key` | Key | Dominant pitch class 0..1 |
+| `LfoSlow` | LFO slow | Slow sine ~0.05 Hz |
+| `LfoFast` | LFO fast | Faster sine ~0.5 Hz |
+| `Presence` | Presence | Absolute-level presence gate |
+| `Band(n)` | Band N | A single analysis band (0..63) |
+| `Chroma(n)` | Chroma X | A single chroma bin (C..B) |
+
+Curves: Linear, Squared, Sqrt, Smooth, Invert, Gate.
 
 Use cases:
 
-- Kick → particle size / bloom (`beat`, `transient`)
-- Pad → soft bloom / fog (`sustain`, `presence`)
-- Glitch looks → `flatness`, `flux`
-- Pitch-aware colour → `pitch` / chroma
+- Kick → particle size / bloom (`Beat`, `Transient`)
+- Pad → soft bloom / fog (`Sustain`, `Presence`)
+- Glitch looks → `Flatness`, `Flux`
+- Pitch-aware colour → `Pitch` / `Chroma`
+
+Per-scene default bindings are listed on each [scene manual](scenes.md) page.
 
 ## Silence
 
-Near-silence drives the look toward dark / idle so empty rooms do not sparkle.
+Near-silence drives the look toward dark / idle so empty rooms do not sparkle. `Presence` is the primary gate for that behaviour.
 
 ## Offline
 

@@ -19,6 +19,26 @@ More clips on the [Showcase](showcase.md) page.
 3. [Scenes](scenes.md) — all twenty-six look engines  
 4. [Audio & modulation](audio-and-modulation.md) — music-aware analysis  
 
+## Product manual
+
+| Chapter | Contents |
+|---------|----------|
+| [Scene catalog](scenes.md) | All 26 looks — still, settings card, parameter tables |
+| [Post FX](transitions-and-post.md#post-fx) | 19 grade & effect knobs |
+| [Transitions](transitions-and-post.md#transitions) | 16 `TransitionStyle` variants |
+| [ModSource reference](audio-and-modulation.md#modsource-control-labels) | Full Control label list |
+| [Presets & themes](presets-and-themes.md) | 30 presets × scene, 12 themes |
+
+Regenerate catalog pages after scene edits:
+
+```bash
+python3 scripts/dump_manual_catalog.py
+python3 scripts/render_settings_cards.py
+python3 scripts/render_manual_scene_shots.py
+python3 scripts/build_manual_pages.py
+python3 scripts/build_docs_site.py
+```
+
 ## Product map
 
 | Area | Docs |
@@ -36,6 +56,7 @@ More clips on the [Showcase](showcase.md) page.
 ```bash
 python3 scripts/gen_showcase_audio.py
 ./scripts/build_docs_media.sh
+python3 scripts/build_manual_pages.py
 python3 scripts/build_docs_site.py
 ```
 

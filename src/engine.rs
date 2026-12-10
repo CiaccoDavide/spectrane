@@ -37,6 +37,8 @@ pub struct Engine {
     pub post_settings: PostSettings,
     pub theme: Theme,
     pub source_comp_settings: SourceCompSettings,
+    /// Set for offline/export renders so scenes never drop to reduced resolution.
+    pub full_res: bool,
     post: Post,
     mixer: Mixer,
     source_comp: SourceCompositor,
@@ -77,7 +79,7 @@ impl Engine {
         let mut source_comp = SourceCompositor::new(&device, &globals, &shaders)?;
         source_comp.bind(&device, &hdr_scene.view, &video_black.view, exclude_mask.view());
         let mut scenes = {
-            let ctx = FrameCtx { device: &device, queue: &queue, globals: &globals, shaders: &shaders, time: 0.0, dt: 0.0, frame: 0, size };
+            let ctx = FrameCtx { device: &device, queue: &queue, globals: &globals, shaders: &shaders, time: 0.0, dt: 0.0, frame: 0, size, full_res: false };
             create_scenes(&ctx)?
         };
         let defaults = scenes.iter_mut().map(|s| s.params().state()).collect();
@@ -97,6 +99,7 @@ impl Engine {
             post_settings: PostSettings::default(),
             theme,
             source_comp_settings: SourceCompSettings::default(),
+            full_res: false,
             post,
             mixer,
             source_comp,
@@ -179,7 +182,7 @@ impl Engine {
         // Rebind compositor against the new scene target; caller should re-bind video if needed.
         self.exclude_mask.upload(&self.queue);
         self.source_comp.bind(d, &self.hdr_scene.view, &self.video_black.view, self.exclude_mask.view());
-        let ctx = FrameCtx { device: d, queue: &self.queue, globals: &self.globals, shaders: &self.shaders, time: self.time as f32, dt: 0.0, frame: self.frame, size };
+        let ctx = FrameCtx { device: d, queue: &self.queue, globals: &self.globals, shaders: &self.shaders, time: self.time as f32, dt: 0.0, frame: self.frame, size, full_res: self.full_res };
         for s in &mut self.scenes {
             s.resize(&ctx);
         }
@@ -275,6 +278,7 @@ impl Engine {
             dt,
             frame: self.frame,
             size: self.size,
+            full_res: self.full_res,
         };
         let scene_target = if self.source_comp.enabled { &self.hdr_scene.view } else { &self.hdr_final.view };
         match &self.transition {
@@ -308,6 +312,7 @@ impl Engine {
             dt: 0.0,
             frame: self.frame,
             size: self.size,
+            full_res: self.full_res,
         };
         for s in &mut self.scenes {
             if let Err(e) = s.reload(&ctx) {
@@ -412,6 +417,73 @@ mod tests {
         engine.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
         let errors = errors.lock().unwrap();
         assert!(errors.is_empty(), "GPU errors: {errors:#?}");
+    }
+
+    /// GPU cost per scene and per transition (scene + post), GPU-bound at 2560x1440.
+    /// Run with: cargo test --release bench_scenes -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn bench_scenes() {
+        let Ok(gpu) = Gpu::new(None) else {
+            eprintln!("skipping: no GPU available");
+            return;
+        };
+        let (w, h) = std::env::var("SPECTRANE_BENCH_SIZE")
+            .ok()
+            .and_then(|s| s.split_once('x').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))))
+            .unwrap_or((2560u32, 1440u32));
+        let frames: usize = std::env::var("SPECTRANE_BENCH_FRAMES").ok().and_then(|s| s.parse().ok()).unwrap_or(90);
+        let mut engine = Engine::new(&gpu, (w, h), false).expect("engine");
+        let mut f = AudioFeatures::default();
+        f.presence = 1.0;
+        f.bands = [0.4; 64];
+        f.spectrum = [0.4; 128];
+
+        let mut run = |engine: &mut Engine, n: usize| -> f64 {
+            let t0 = std::time::Instant::now();
+            for i in 0..n {
+                let ph = i as f32 / 30.0;
+                f.rms = 0.5 + 0.3 * (ph * 3.0).sin();
+                f.bass = 0.5 + 0.4 * (ph * 5.0).sin();
+                f.onset = if i % 15 == 0 { 1.0 } else { 0.0 };
+                f.beat = f.onset;
+                f.beat_count = (i / 15) as u64;
+                f.onset_count = (i / 15) as u64;
+                let mut enc = engine.device.create_command_encoder(&Default::default());
+                engine.render(&f, 1.0 / 60.0, &mut enc);
+                engine.queue.submit([enc.finish()]);
+                if i % 8 == 7 {
+                    engine.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+                }
+            }
+            engine.device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+            t0.elapsed().as_secs_f64() * 1000.0 / n as f64
+        };
+
+        engine.transition_settings.on_beat = false;
+        engine.transition_settings.auto_switch = false;
+        println!("bench {w}x{h}, {frames} frames each (ms/frame, scene + post)");
+        let names: Vec<_> = engine.scene_names().iter().map(|s| s.to_string()).collect();
+        let mut total = 0.0;
+        for (i, name) in names.iter().enumerate() {
+            engine.select_immediate(i);
+            run(&mut engine, 10);
+            let ms = run(&mut engine, frames);
+            total += ms;
+            println!("  scene {i:2} {name:16} {ms:7.3}");
+        }
+        println!("  scenes mean          {:7.3}", total / names.len() as f64);
+
+        engine.select_immediate(0);
+        engine.transition_settings.duration = 1000.0;
+        for style in TransitionStyle::ALL {
+            engine.transition_settings.style = style;
+            engine.select_immediate(20);
+            engine.select(21);
+            run(&mut engine, 5);
+            let ms = run(&mut engine, frames / 2);
+            println!("  transition {:16} {ms:7.3}", format!("{style:?}"));
+        }
     }
 
     #[test]

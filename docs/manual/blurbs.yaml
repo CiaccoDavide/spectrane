@@ -1,0 +1,292 @@
+# Hand-authored overviews + tips for the product manual.
+# Keys: scene slugs, "post", and transition names. Missing keys get catalog defaults.
+
+scenes:
+  particles:
+    overview: >
+      Curl-noise particle field with soft trails and onset-driven bursts. The classic
+      Spectrane “nebula” look — dense enough for stage backdrops, still readable in
+      studio close-ups when density is dialed down.
+    tips:
+      - Pair Onset / Beat with burst size for kick-synced fireworks.
+      - Presence keeps empty rooms from sparkling when the PA is quiet.
+      - High trail + heavy bloom post can wash midtones — back off one of them.
+
+  raymarch:
+    overview: >
+      Signed-distance fractal worlds (KIFS, Mandelbox, Menger) raymarched in HDR.
+      Deep spatial motion for long pads; fold and scale react strongly to bass and flux.
+    tips:
+      - Use Bass on fold / scale for club-floor weight.
+      - Lower step budget visuals come from softer camera speed, not more bloom.
+      - Flashy transitions (GlitchSlice, Pixelate) cut through dense SDF detail.
+
+  geometry:
+    overview: >
+      Displaced icosphere mesh with spectrogram-driven normals. More “object on stage”
+      than full-field wash — good when you want a sculptural hero in the frame.
+    tips:
+      - Mid / Centroid push surface detail without blowing overall scale.
+      - Autopilot preset is a solid starting point for Geometry rehearsals.
+      - Soft frost post softens hard facets for more organic lighting.
+
+  feedback:
+    overview: >
+      Ping-pong HDR feedback with warp, kaleidoscope, and spectrum paint. Builds
+      history over time — ideal for long builds and ambient sets.
+    tips:
+      - Flux and Onset keep the buffer from freezing into a still.
+      - Clear / decay params matter more than flashy post here.
+      - Stacking kaleidoscope post on top of Feedback can over-fold — pick one.
+
+  glitch-field:
+    overview: >
+      Block scramble, RGB split, and datamosh energy. Digital-corruption language that
+      reads instantly on LED walls and in short-form video cuts.
+    tips:
+      - Onset scramble + Flux RGB split is the default punchy pairing.
+      - Keep post glitch low when the scene is already tearing hard.
+      - Noise / industrial audio makes the look feel intentional, not random.
+
+  synth-horizon:
+    overview: >
+      Retro-futurist perspective grid, sun disc, and chrome hills. Sunset / Miami
+      energy for pads and arps — strong silhouette even at distance.
+    tips:
+      - Sustain and LFO slow keep the horizon breathing between phrases.
+      - Theme miami-night locks the palette without rewriting params.
+      - Beat flash post adds kick hits without changing the scene.
+
+  liminal-rooms:
+    overview: >
+      Empty fluorescent corridors that collapse toward dark when Presence falls.
+      Mood piece for sparse arrangements and spoken-word beds.
+    tips:
+      - Presence is the main narrative knob — treat silence as design.
+      - Soft grain + vignette post sells the surveillance-camera feel.
+      - Avoid busy transitions; Crossfade or Iris keep the uncanny calm.
+
+  pigment-wash:
+    overview: >
+      Watercolour bleed and paper tooth. Soft edges and organic pooling — gallery /
+      documentary pacing rather than hard club flashes.
+    tips:
+      - Sustain and Mid feed pigment flow without hard onsets.
+      - Paper-ink theme reinforces the illustration look.
+      - Edge ink post can turn washes into inked illustrations.
+
+  cel-mesh:
+    overview: >
+      Soft metaball blobs with cel shading bands and ink outlines. Graphic, readable
+      shapes that hold up on bright outdoor LED.
+    tips:
+      - Onset on band / ink thickness for cartoon punch.
+      - Sunset-triad theme matches the cel-sunset preset story.
+      - Posterize post stacks with cel bands — use lightly.
+
+  phosphor-crt:
+    overview: >
+      CRT waveform / spectrum with scan roll and barrel distortion. Amber-terminal
+      nostalgia for bass drones and modular sequences.
+    tips:
+      - Bass / RMS drive beam brightness; High feeds noise snow.
+      - Amber-terminal theme + scanlines post = full CRT stack.
+      - GlitchSlice transitions feel like channel changes.
+
+  sparse-lines:
+    overview: >
+      Minimal stroke field where RMS scales density. Negative space is the point —
+      elegant for techno and modern classical.
+    tips:
+      - Keep post grain low so lines stay surgical.
+      - Mono-steel theme preserves the industrial palette.
+      - Half / eighth beat mods add rhythmic tick without filling the frame.
+
+  hyper-fold:
+    overview: >
+      4D-projected non-Euclidean folds. Psychedelic depth for arps and harmonic
+      motion — dense but still structured.
+    tips:
+      - Flux and Beat phase keep folds alive between drops.
+      - Violet-jade theme matches the hyper-violet preset.
+      - ZoomBlur transitions echo the spatial warp.
+
+  topograph:
+    overview: >
+      Spectrum heightfield drawn as contour ridges. Readable “terrain from music”
+      metaphor for analytical or ambient sets.
+    tips:
+      - Mid / Centroid carve ridge detail; Bass lifts overall relief.
+      - Topo-mist theme softens the cartographic look.
+      - DiamondTile transitions rhyme with contour geometry.
+
+  stained-shatter:
+    overview: >
+      Voronoi stained glass that cracks on onset. Liturgical / nocturnal colour with
+      sudden fracture events on hits.
+    tips:
+      - Onset crack amount is the hero mapping — protect it.
+      - Stained-nocturne theme completes the window story.
+      - BurnAway transitions feel like melting glass.
+
+  helix-weave:
+    overview: >
+      Double helix strands twisted by flux. Biological / DNA silhouette for mid-tempo
+      grooves and science-forward branding.
+    tips:
+      - Flux twist + Beat pulse is the default living helix.
+      - Capillary / Mitosis sit nearby for organic set continuity.
+      - Soft bloom keeps strands luminous without clipping.
+
+  rain-glass:
+    overview: >
+      Refractive rain streaks driven by highs. Wet-window atmosphere for pads, vocals,
+      and quiet intros.
+    tips:
+      - High / Flatness feed droplet density and sparkle.
+      - Frost post doubles the wet-glass illusion.
+      - Avoid heavy RGB split — refraction already warps colour.
+
+  constellation:
+    overview: >
+      Star field with mid-energy link lines. Night-sky calm that still reacts when
+      harmony thickens.
+    tips:
+      - Mid / Chroma for link density; Presence for overall fade.
+      - Slow LFO on drift avoids a frozen sky.
+      - Crossfade or WaveRipple keep transitions celestial.
+
+  origami-fold:
+    overview: >
+      Paper crease planes that fold on the beat. Graphic origami geometry for
+      percussive arrangements and design-forward shows.
+    tips:
+      - Beat / Bar phase drive crease timing.
+      - Paper-ink theme sells the folded-stock material.
+      - MirrorFlip transitions echo hinged paper.
+
+  plasma-ribbon:
+    overview: >
+      Flowing plasma ribbons with luminous edges. High-energy wash for drops and
+      synthesis solos.
+    tips:
+      - Bass thickness + High edge sparkle is a strong split.
+      - Ember theme warms the ribbons for fire-side looks.
+      - LightLeak transitions match the energy.
+
+  mirror-abyss:
+    overview: >
+      Recursive mirror tunnel pulling into depth. Hypnotic corridor for drones and
+      long builds — easy to overdo with busy post.
+    tips:
+      - Presence / Sustain keep the abyss from blinking out.
+      - Swirl post stacks recursion — use sparingly.
+      - Iris or ZoomBlur transitions continue the tunnel motion.
+
+  corrosion:
+    overview: >
+      Rust pits and acid veins eating a metal plate. Organic decay for industrial,
+      doom, and dark ambient.
+    tips:
+      - Flux and Flatness feed vein growth; Onset digs fresh pits.
+      - Ember / signal-corrupt themes push chemical colour.
+      - Grain + vignette post sell oxidized metal.
+
+  mitosis:
+    overview: >
+      Soft cells that pinch and split on onset. Biological pulse for techno and
+      experimental sets — readable as “life reacting to hits.”
+    tips:
+      - Onset / Transient on split amount is essential.
+      - Pair with Capillary or TissueVeil for an organic suite.
+      - Soft bloom keeps membranes luminous.
+
+  mycelium:
+    overview: >
+      Branching hyphae across a dark field. Slow network growth that rewards sustained
+      drones and low-frequency beds.
+    tips:
+      - Sustain / Bass grow branches; Flux sprouts new tips.
+      - Keep post frost low so filaments stay sharp.
+      - Dissolve transitions feel fungal, not cinematic wipe.
+
+  capillary:
+    overview: >
+      Vein tree with beat-pulsed flow. Circulatory metaphor — pulse on kick, settle on
+      sustain.
+    tips:
+      - Beat / Half beat on flow pulse; Bass on trunk thickness.
+      - Mitosis-adjacent looks share the same body vocabulary.
+      - Edge ink can turn veins into anatomical plates.
+
+  spore-field:
+    overview: >
+      Floating spores with soft trails and burst events. Airborne organic particles —
+      lighter than Particles nebula, more biological.
+    tips:
+      - Onset bursts + High sparkle keep the air alive.
+      - Presence fades spores in quiet rooms.
+      - SpiralWipe transitions suit drifting fields.
+
+  tissue-veil:
+    overview: >
+      Translucent membrane with subsurface scatter. Soft organic curtain for vocals
+      and pads — intimate rather than stadium-scale.
+    tips:
+      - Sustain / Mid feed thickness and scatter.
+      - Frost + soft bloom sell subsurface flesh without gore.
+      - Crossfade keeps the veil unbroken between scenes.
+
+post:
+  overview: >
+    Post FX run after scene mix in `shaders/post.wgsl`. Nineteen knobs cover grade
+    (exposure, contrast, saturation), bloom, optical effects, and stylistic overlays
+    (glitch, scanlines, kaleidoscope, frost). Defaults favour luminous HDR looks;
+    stylistic knobs start at zero so scenes read clean until you push them.
+  tips:
+    - Dial bloom threshold / knee before raising bloom amount — avoids milky midtones.
+    - Scene glitch + post glitch stack; prefer one source of tear.
+    - Themes adjust post saturation/contrast lightly without rewriting these knobs.
+
+transitions:
+  overview: >
+    Sixteen `TransitionStyle` variants in `shaders/mix.wgsl`. Cue duration, style, and
+    optional on-beat trigger from Timeline / project settings. Prefer styles that echo
+    the leaving or entering look (warp → ZoomBlur, CRT → GlitchSlice).
+  tips:
+    - On-beat transitions land cleaner when Beat confidence is high.
+    - Short durations (0.4–0.8s) for club cuts; 1.5–3s for ambient morphs.
+    - SpiralWipe / DiamondTile are busy — avoid stacking with heavy post kaleidoscope.
+
+  Crossfade:
+    overview: Smooth linear blend — the neutral default between any two looks.
+  Dissolve:
+    overview: FBM noise edge with spectral glow; organic and forgiving.
+  Radial:
+    overview: Spectral radial wipe — energy expands from centre.
+  LumaKey:
+    overview: Bright parts of A reveal B; great when A has hot highlights.
+  GlitchSlice:
+    overview: Horizontal band offsets and RGB tear — digital cut language.
+  LightLeak:
+    overview: Warm side wipe with flare; cinematic / sunset friendly.
+  Pixelate:
+    overview: Resolution crush then reveal; game / VHS adjacent.
+  ZoomBlur:
+    overview: Radial zoom-blur dissolve; continues tunnel / warp motion.
+  Iris:
+    overview: Circular iris wipe; classic and calm.
+  ChromaSwipe:
+    overview: Staggered R/G/B channel wipe; soft chromatic drama.
+  SpiralWipe:
+    overview: Angle + radius spiral reveal; busy but distinctive.
+  MirrorFlip:
+    overview: Hinged horizontal mirror flip; origami / symmetry rhyme.
+  BurnAway:
+    overview: Ember noise eats A into B; fire and corrosion adjacent.
+  WaveRipple:
+    overview: Concentric wave dissolve; water and rain rhyme.
+  DiamondTile:
+    overview: Delayed diamond grid flip; geometric / topo adjacent.
+  FilmStrip:
+    overview: Vertical frame slide with film bars; editorial / trailer cuts.

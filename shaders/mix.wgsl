@@ -12,6 +12,19 @@ struct Mix {
 @group(1) @binding(1) var tex_b: texture_2d<f32>;
 @group(1) @binding(2) var<uniform> mixu: Mix;
 
+// Transition masks only need 2D noise; the seed just offsets the domain.
+fn fbm2(p: vec2<f32>) -> f32 {
+    var sum = 0.0;
+    var amp = 0.5;
+    var q = p;
+    for (var i = 0; i < 4; i = i + 1) {
+        sum = sum + amp * noise2(q);
+        q = q * 2.03 + vec2<f32>(1.7, 9.2);
+        amp = amp * 0.5;
+    }
+    return sum;
+}
+
 @fragment
 fn fs_mix(in: FsOut) -> @location(0) vec4<f32> {
     let uv = in.uv;
@@ -25,7 +38,7 @@ fn fs_mix(in: FsOut) -> @location(0) vec4<f32> {
         c = mix(a, b, smoothstep(0.0, 1.0, t));
     } else if (style == 1u) {
         let p = vec2<f32>(uv.x * audio.aspect, uv.y) * 3.0;
-        let n = fbm3(vec3<f32>(p, mixu.seed), 4) * 0.5 + 0.5;
+        let n = fbm2(p + mixu.seed * 7.3) * 0.5 + 0.5;
         let edge = t * 1.3 - 0.15;
         let m = smoothstep(edge - 0.06, edge + 0.06, n);
         let glow = (1.0 - abs(n - edge) / 0.06) * (1.0 + 4.0 * audio.bass);
@@ -114,7 +127,7 @@ fn fs_mix(in: FsOut) -> @location(0) vec4<f32> {
         c = select(src_a, src_b, uv.x > hinge);
     } else if (style == 12u) {
         // Burn away: ember noise eats A into B.
-        let n = fbm3(vec3<f32>(uv * 4.0, mixu.seed), 4) * 0.5 + 0.5;
+        let n = fbm2(vec2<f32>(uv.x * audio.aspect, uv.y) * 4.0 + mixu.seed * 7.3) * 0.5 + 0.5;
         let edge = t * 1.25;
         let m = smoothstep(edge - 0.08, edge + 0.02, n);
         let ember = theme_color(0.05 + n * 0.1) * (1.0 - abs(n - edge) / 0.1) * (1.0 + audio.onset);

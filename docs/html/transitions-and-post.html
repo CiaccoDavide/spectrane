@@ -14,58 +14,131 @@
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="search-index.json" />
       </div>
       <ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
-<li><a href="scenes.html">Scenes</a></li>
-<li><a href="transitions-and-post.html" class="active">Transitions &amp; post</a></li>
-<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
-<li><a href="video-matte.html">Video matte</a></li>
-<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
-<li><a href="recording-and-export.html">Recording &amp; export</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="shortcuts.html">Shortcuts</a></li>
-<li><a href="showcase.html">Showcase</a></li>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="getting-started.html">Getting started</a>
+</li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="scenes.html">Scenes</a>
+<ul class="sub">
+<li><a href="scenes/capillary.html">Capillary</a></li>
+<li><a href="scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="scenes/constellation.html">Constellation</a></li>
+<li><a href="scenes/corrosion.html">Corrosion</a></li>
+<li><a href="scenes/feedback.html">Feedback</a></li>
+<li><a href="scenes/geometry.html">Geometry</a></li>
+<li><a href="scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="scenes/mitosis.html">Mitosis</a></li>
+<li><a href="scenes/mycelium.html">Mycelium</a></li>
+<li><a href="scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="scenes/particles.html">Particles</a></li>
+<li><a href="scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="scenes/pigment-wash.html">PigmentWash</a></li>
+<li><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="scenes/raymarch.html">Raymarch</a></li>
+<li><a href="scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="scenes/spore-field.html">SporeField</a></li>
+<li><a href="scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="transitions-and-post.html" class="active">Transitions &amp; post</a>
+</li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a>
+</li>
+<li><a href="video-matte.html">Video matte</a>
+</li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="architecture.html">Architecture</a>
+</li>
+<li><a href="shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="showcase.html">Showcase</a>
+</li>
       </ul>
     </aside>
     <main class="main">
       <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
       <article class="content">
 <h1 id="transitions-post">Transitions &amp; post</h1>
-<h2 id="transitions-16">Transitions (16)</h2>
-<p>Crossfades between scenes use <code>TransitionStyle</code> and <code>shaders/mix.wgsl</code>.</p>
+<h2 id="post-fx">Post FX</h2>
+<p>Post FX run after scene mix in <code>shaders/post.wgsl</code>. Nineteen knobs cover grade (exposure, contrast, saturation), bloom, optical effects, and stylistic overlays (glitch, scanlines, kaleidoscope, frost). Defaults favour luminous HDR looks; stylistic knobs start at zero so scenes read clean until you push them.</p>
+<p><img src="../media/shots/settings/post.png" alt="Post FX settings" loading="lazy" /></p>
 <div class="table-wrap"><table>
-<tr><th>Style</th><th>Character</th></tr>
-<tr><td>Crossfade</td><td>Linear blend</td></tr>
-<tr><td>WipeLeft / WipeRight</td><td>Hard directional wipe</td></tr>
-<tr><td>WipeUp / WipeDown</td><td>Vertical wipe</td></tr>
-<tr><td>CircleIn / CircleOut</td><td>Radial iris</td></tr>
-<tr><td>Pixelate</td><td>Block dissolve</td></tr>
-<tr><td>GlitchCut</td><td>Tear / RGB offset cut</td></tr>
-<tr><td>ZoomBlur</td><td>Motion zoom mix</td></tr>
-<tr><td>FlashWhite / FlashBlack</td><td>Strobe flash</td></tr>
-<tr><td>SlideLeft / SlideRight</td><td>Sliding panels</td></tr>
-<tr><td>MorphNoise</td><td>Noise-driven morph</td></tr>
-<tr><td>SoftLight</td><td>Soft-light composite mix</td></tr>
+<tr><th>Control</th><th>Default</th><th>Min</th><th>Max</th><th>What it does</th></tr>
+<tr><td>exposure</td><td>1</td><td>0.1</td><td>4</td><td>Overall output exposure after tonemap.</td></tr>
+<tr><td>contrast</td><td>0.25</td><td>0</td><td>1</td><td>Midtone contrast pivot.</td></tr>
+<tr><td>bloom</td><td>0.9</td><td>0</td><td>3</td><td>HDR bloom mix after the mip pyramid.</td></tr>
+<tr><td>saturation</td><td>1.1</td><td>0</td><td>2</td><td>Colour saturation after grade.</td></tr>
+<tr><td>bloom threshold</td><td>0.8</td><td>0</td><td>4</td><td>Luma threshold that feeds bloom.</td></tr>
+<tr><td>chromatic</td><td>0.6</td><td>0</td><td>3</td><td>Beat-linked chromatic aberration.</td></tr>
+<tr><td>bloom knee</td><td>0.6</td><td>0</td><td>1</td><td>Soft knee around the bloom threshold.</td></tr>
+<tr><td>vignette</td><td>0.5</td><td>0</td><td>1.5</td><td>Edge darkening.</td></tr>
+<tr><td>bloom radius</td><td>1</td><td>0.2</td><td>2</td><td>Bloom filter spread.</td></tr>
+<tr><td>grain</td><td>0.2</td><td>0</td><td>1.5</td><td>Film grain overlay.</td></tr>
+<tr><td>beat flash</td><td>0.15</td><td>0</td><td>1</td><td>Exposure kick on tracked beats.</td></tr>
+<tr><td>glitch</td><td>0</td><td>0</td><td>1</td><td>Block RGB offsets and row tear (also reacts to flux).</td></tr>
+<tr><td>scanlines</td><td>0</td><td>0</td><td>1</td><td>CRT horizontal scanlines.</td></tr>
+<tr><td>posterize</td><td>0</td><td>0</td><td>1</td><td>Colour banding amount.</td></tr>
+<tr><td>rgb split</td><td>0</td><td>0</td><td>1</td><td>Static RGB channel separation.</td></tr>
+<tr><td>kaleidoscope</td><td>0</td><td>0</td><td>1</td><td>Segmented kaleidoscope fold.</td></tr>
+<tr><td>edge ink</td><td>0</td><td>0</td><td>1</td><td>Sobel ink outline mix.</td></tr>
+<tr><td>swirl</td><td>0</td><td>0</td><td>1</td><td>Radial swirl warp around centre.</td></tr>
+<tr><td>frost</td><td>0</td><td>0</td><td>1</td><td>Soft frost / diffusion haze.</td></tr>
 </table></div>
-<p>Drive from the <strong>Timeline</strong> panel or project cues. Duration and style are per cue.</p>
-<h2 id="post-fx-bank">Post FX bank</h2>
-<p><code>PostSettings</code> → <code>shaders/post.wgsl</code> after mix:</p>
+<h3 id="post-tips">Post tips</h3>
 <ul>
-<li>Bloom / threshold / intensity</li>
-<li>Grain / vignette</li>
-<li>Chromatic aberration</li>
-<li>Glitch strip (block, tear, RGB split) — shares language with GlitchField</li>
-<li>Colour grade / lift-gamma-gain style knobs where exposed</li>
+<li>Dial bloom threshold / knee before raising bloom amount — avoids milky midtones.</li>
+<li>Scene glitch + post glitch stack; prefer one source of tear.</li>
+<li>Themes adjust post saturation/contrast lightly without rewriting these knobs.</li>
 </ul>
-<p>Post is a <strong>layer on top of any scene</strong>, independent of preset colours (themes layer similarly — see <a href="presets-and-themes.html">Presets &amp; themes</a>).</p>
+<h2 id="transitions">Transitions</h2>
+<p>Sixteen <code>TransitionStyle</code> variants in <code>shaders/mix.wgsl</code>. Cue duration, style, and optional on-beat trigger from Timeline / project settings. Prefer styles that echo the leaving or entering look (warp → ZoomBlur, CRT → GlitchSlice).</p>
+<p><img src="../media/shots/settings/transitions.png" alt="Transition styles" loading="lazy" /></p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Style</th><th>Control label</th><th>Character</th></tr>
+<tr><td>0</td><td><code>Crossfade</code></td><td>Crossfade</td><td>Smooth linear blend — the neutral default between any two looks.</td></tr>
+<tr><td>1</td><td><code>Dissolve</code></td><td>Noise dissolve</td><td>FBM noise edge with spectral glow; organic and forgiving.</td></tr>
+<tr><td>2</td><td><code>Radial</code></td><td>Spectral radial</td><td>Spectral radial wipe — energy expands from centre.</td></tr>
+<tr><td>3</td><td><code>LumaKey</code></td><td>Luma key</td><td>Bright parts of A reveal B; great when A has hot highlights.</td></tr>
+<tr><td>4</td><td><code>GlitchSlice</code></td><td>Glitch slice</td><td>Horizontal band offsets and RGB tear — digital cut language.</td></tr>
+<tr><td>5</td><td><code>LightLeak</code></td><td>Light leak</td><td>Warm side wipe with flare; cinematic / sunset friendly.</td></tr>
+<tr><td>6</td><td><code>Pixelate</code></td><td>Pixelate</td><td>Resolution crush then reveal; game / VHS adjacent.</td></tr>
+<tr><td>7</td><td><code>ZoomBlur</code></td><td>Zoom blur</td><td>Radial zoom-blur dissolve; continues tunnel / warp motion.</td></tr>
+<tr><td>8</td><td><code>Iris</code></td><td>Iris</td><td>Circular iris wipe; classic and calm.</td></tr>
+<tr><td>9</td><td><code>ChromaSwipe</code></td><td>Chroma swipe</td><td>Staggered R/G/B channel wipe; soft chromatic drama.</td></tr>
+<tr><td>10</td><td><code>SpiralWipe</code></td><td>Spiral wipe</td><td>Angle + radius spiral reveal; busy but distinctive.</td></tr>
+<tr><td>11</td><td><code>MirrorFlip</code></td><td>Mirror flip</td><td>Hinged horizontal mirror flip; origami / symmetry rhyme.</td></tr>
+<tr><td>12</td><td><code>BurnAway</code></td><td>Burn away</td><td>Ember noise eats A into B; fire and corrosion adjacent.</td></tr>
+<tr><td>13</td><td><code>WaveRipple</code></td><td>Wave ripple</td><td>Concentric wave dissolve; water and rain rhyme.</td></tr>
+<tr><td>14</td><td><code>DiamondTile</code></td><td>Diamond tile</td><td>Delayed diamond grid flip; geometric / topo adjacent.</td></tr>
+<tr><td>15</td><td><code>FilmStrip</code></td><td>Film strip</td><td>Vertical frame slide with film bars; editorial / trailer cuts.</td></tr>
+</table></div>
+<h3 id="transition-tips">Transition tips</h3>
+<ul>
+<li>On-beat transitions land cleaner when Beat confidence is high.</li>
+<li>Short durations (0.4–0.8s) for club cuts; 1.5–3s for ambient morphs.</li>
+<li>SpiralWipe / DiamondTile are busy — avoid stacking with heavy post kaleidoscope.</li>
+</ul>
 <h2 id="tips">Tips</h2>
 <ul>
 <li>Heavy glitch post + GlitchField scene = stacked digital look; dial one down for clarity.</li>
-<li>Flash transitions pair well with kick-driven cues (beat / transient sources).</li>
+<li>Drive cues from the <strong>Timeline</strong> panel; duration and style are per cue.</li>
+<li>Themes layer colour without rewriting post knobs — see <a href="presets-and-themes.html">Presets &amp; themes</a>.</li>
 </ul>
       </article>
     </main>

@@ -14,21 +14,61 @@
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="search-index.json" />
       </div>
       <ul>
-<li><a href="index.html" class="active">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
-<li><a href="scenes.html">Scenes</a></li>
-<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
-<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
-<li><a href="video-matte.html">Video matte</a></li>
-<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
-<li><a href="recording-and-export.html">Recording &amp; export</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="shortcuts.html">Shortcuts</a></li>
-<li><a href="showcase.html">Showcase</a></li>
+<li><a href="index.html" class="active">Overview</a>
+</li>
+<li><a href="getting-started.html">Getting started</a>
+</li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="scenes.html">Scenes</a>
+<ul class="sub">
+<li><a href="scenes/capillary.html">Capillary</a></li>
+<li><a href="scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="scenes/constellation.html">Constellation</a></li>
+<li><a href="scenes/corrosion.html">Corrosion</a></li>
+<li><a href="scenes/feedback.html">Feedback</a></li>
+<li><a href="scenes/geometry.html">Geometry</a></li>
+<li><a href="scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="scenes/mitosis.html">Mitosis</a></li>
+<li><a href="scenes/mycelium.html">Mycelium</a></li>
+<li><a href="scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="scenes/particles.html">Particles</a></li>
+<li><a href="scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="scenes/pigment-wash.html">PigmentWash</a></li>
+<li><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="scenes/raymarch.html">Raymarch</a></li>
+<li><a href="scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="scenes/spore-field.html">SporeField</a></li>
+<li><a href="scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a>
+</li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a>
+</li>
+<li><a href="video-matte.html">Video matte</a>
+</li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="architecture.html">Architecture</a>
+</li>
+<li><a href="shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="showcase.html">Showcase</a>
+</li>
       </ul>
     </aside>
     <main class="main">
@@ -48,6 +88,21 @@
 <li><a href="scenes.html">Scenes</a> — all twenty-six look engines  </li>
 <li><a href="audio-and-modulation.html">Audio &amp; modulation</a> — music-aware analysis  </li>
 </ol>
+<h2 id="product-manual">Product manual</h2>
+<div class="table-wrap"><table>
+<tr><th>Chapter</th><th>Contents</th></tr>
+<tr><td><a href="scenes.html">Scene catalog</a></td><td>All 26 looks — still, settings card, parameter tables</td></tr>
+<tr><td><a href="transitions-and-post.md#post-fx">Post FX</a></td><td>19 grade &amp; effect knobs</td></tr>
+<tr><td><a href="transitions-and-post.md#transitions">Transitions</a></td><td>16 <code>TransitionStyle</code> variants</td></tr>
+<tr><td><a href="audio-and-modulation.md#modsource-control-labels">ModSource reference</a></td><td>Full Control label list</td></tr>
+<tr><td><a href="presets-and-themes.html">Presets &amp; themes</a></td><td>30 presets × scene, 12 themes</td></tr>
+</table></div>
+<p>Regenerate catalog pages after scene edits:</p>
+<pre><code class="language-bash">python3 scripts/dump_manual_catalog.py
+python3 scripts/render_settings_cards.py
+python3 scripts/render_manual_scene_shots.py
+python3 scripts/build_manual_pages.py
+python3 scripts/build_docs_site.py</code></pre>
 <h2 id="product-map">Product map</h2>
 <div class="table-wrap"><table>
 <tr><th>Area</th><th>Docs</th></tr>
@@ -62,6 +117,7 @@
 <h2 id="build-docs-media">Build docs media</h2>
 <pre><code class="language-bash">python3 scripts/gen_showcase_audio.py
 ./scripts/build_docs_media.sh
+python3 scripts/build_manual_pages.py
 python3 scripts/build_docs_site.py</code></pre>
 <p>Open <a href="../html/index.html"><code>../html/index.html</code></a> for the searchable HTML site.</p>
       </article>

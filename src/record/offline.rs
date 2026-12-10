@@ -42,6 +42,7 @@ pub fn run(args: RenderArgs) -> Result<()> {
 
     let gpu = Gpu::new(None)?;
     let mut engine = Engine::new(&gpu, (w, h), false)?;
+    engine.full_res = true;
     let mut analysis = AnalysisSettings::default();
     let mut player = None;
     if let Some(path) = &args.session {

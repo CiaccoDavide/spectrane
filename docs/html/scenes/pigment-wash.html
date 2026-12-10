@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PigmentWash · Spectrane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">Spectrane<span>Documentation</span></div>
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="../search-index.json" />
+      </div>
+      <ul>
+<li><a href="../index.html">Overview</a>
+</li>
+<li><a href="../getting-started.html">Getting started</a>
+</li>
+<li><a href="../wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="../scenes.html" class="active">Scenes</a>
+<ul class="sub">
+<li><a href="../scenes/capillary.html">Capillary</a></li>
+<li><a href="../scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="../scenes/constellation.html">Constellation</a></li>
+<li><a href="../scenes/corrosion.html">Corrosion</a></li>
+<li><a href="../scenes/feedback.html">Feedback</a></li>
+<li><a href="../scenes/geometry.html">Geometry</a></li>
+<li><a href="../scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="../scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="../scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="../scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="../scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="../scenes/mitosis.html">Mitosis</a></li>
+<li><a href="../scenes/mycelium.html">Mycelium</a></li>
+<li><a href="../scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="../scenes/particles.html">Particles</a></li>
+<li><a href="../scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="../scenes/pigment-wash.html" class="active">PigmentWash</a></li>
+<li><a href="../scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="../scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="../scenes/raymarch.html">Raymarch</a></li>
+<li><a href="../scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="../scenes/spore-field.html">SporeField</a></li>
+<li><a href="../scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="../scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="../scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="../scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="../transitions-and-post.html">Transitions &amp; post</a>
+</li>
+<li><a href="../audio-and-modulation.html">Audio &amp; modulation</a>
+</li>
+<li><a href="../video-matte.html">Video matte</a>
+</li>
+<li><a href="../presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="../recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="../architecture.html">Architecture</a>
+</li>
+<li><a href="../shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="../showcase.html">Showcase</a>
+</li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
+      <article class="content">
+<h1 id="pigmentwash">PigmentWash</h1>
+<p>Scene <strong>7</strong> · <code>pigment_wash.rs</code></p>
+<h2 id="overview">Overview</h2>
+<p>Watercolour bleed and paper tooth. Soft edges and organic pooling — gallery / documentary pacing rather than hard club flashes.</p>
+<h2 id="visual">Visual</h2>
+<p>Demo clip (audio above the silence / presence gate) and a still from the same pass:</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../../media/shots/scenes/pigment-wash.png" src="../../media/videos/scenes/pigment-wash.mp4"></video></div>
+<p><img src="../../media/shots/scenes/pigment-wash.png" alt="PigmentWash" loading="lazy" /></p>
+<h2 id="settings">Settings</h2>
+<p><img src="../../media/shots/settings/pigment-wash.png" alt="Settings · PigmentWash" loading="lazy" /></p>
+<h2 id="parameters">Parameters</h2>
+<div class="table-wrap"><table>
+<tr><th>Parameter</th><th>Default</th><th>Min</th><th>Max</th><th>Default modulation</th></tr>
+<tr><td>bleed</td><td>0.65</td><td>0</td><td>2</td><td>Mid ×0.15, 120 ms</td></tr>
+<tr><td>paper tooth</td><td>0.45</td><td>0</td><td>1.5</td><td>—</td></tr>
+<tr><td>splatter</td><td>0.8</td><td>0</td><td>2</td><td>Onset ×0.5</td></tr>
+<tr><td>dry speed</td><td>0.35</td><td>0.05</td><td>2</td><td>—</td></tr>
+<tr><td>flow</td><td>0.5</td><td>0</td><td>2</td><td>Bass ×0.1 (Squared)</td></tr>
+<tr><td>brightness</td><td>1</td><td>0</td><td>3</td><td>—</td></tr>
+<tr><td>hue</td><td>0.08</td><td>0</td><td>1</td><td>—</td></tr>
+<tr><td>layers</td><td>3</td><td>1</td><td>6</td><td>—</td></tr>
+</table></div>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Sustain and Mid feed pigment flow without hard onsets.</li>
+<li>Paper-ink theme reinforces the illustration look.</li>
+<li>Edge ink post can turn washes into inked illustrations.</li>
+</ul>
+<p>---</p>
+<p><a href="../scenes.html">← Scene catalog</a> · <a href="../transitions-and-post.html">Transitions &amp; post</a></p>
+      </article>
+    </main>
+  </div>
+  <script src="../site.js"></script>
+</body>
+</html>

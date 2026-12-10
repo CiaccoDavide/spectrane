@@ -12,11 +12,11 @@ MD_DIR = ROOT / "docs" / "md"
 HTML_DIR = ROOT / "docs" / "html"
 MEDIA_DIR = ROOT / "docs" / "media"
 
-NAV = [
+NAV_TOP = [
     ("index.html", "Overview"),
     ("getting-started.html", "Getting started"),
     ("wizard-and-projects.html", "Wizard & projects"),
-    ("scenes.html", "Scenes"),
+    ("scenes.html", "Scenes"),  # expanded with scene catalog children
     ("transitions-and-post.html", "Transitions & post"),
     ("audio-and-modulation.html", "Audio & modulation"),
     ("video-matte.html", "Video matte"),
@@ -116,7 +116,7 @@ def md_to_html(text: str) -> str:
                 i += 1
                 chunk += "\n" + lines[i]
             chunk = re.sub(
-                r'(src|poster)="(\.\./media/[^"]+)"',
+                r'(src|poster)="((?:\.\./)+media/[^"]+)"',
                 lambda m: f'{m.group(1)}="{media_href(m.group(2))}"',
                 chunk,
             )
@@ -194,21 +194,17 @@ def slugify(title: str) -> str:
 
 
 def md_href(href: str) -> str:
-    if href.startswith("../media/"):
+    if "/media/" in href or href.startswith("media/"):
         return media_href(href)
     if href.endswith(".md"):
         return href[:-3] + ".html"
-    if href.startswith("./") and href.endswith(".md"):
-        return href[2:-3] + ".html"
     return href
 
 
 def media_href(href: str) -> str:
-    # From docs/html/ → ../media/...
-    if href.startswith("../media/"):
+    # Keep relative depth as authored (../media or ../../media).
+    if "/media/" in href or href.startswith("media/"):
         return href
-    if href.startswith("media/"):
-        return "../" + href
     return href
 
 
@@ -284,6 +280,9 @@ a:hover { color: #b8e4f4; text-decoration: underline; }
 }
 .nav a:hover, .nav a.active { color: var(--text); background: var(--bg2); text-decoration: none; }
 .nav a.active { border-left: 2px solid var(--ice); padding-left: calc(0.5rem - 2px); }
+.nav .sub { list-style: none; padding: 0.15rem 0 0.5rem 0.65rem; margin: 0 0 0.35rem; border-left: 1px solid var(--line); }
+.nav .sub a { font-size: 0.78rem; padding: 0.2rem 0.45rem; color: var(--muted); }
+.nav .sub a.active { color: var(--text); background: var(--bg2); }
 .main { padding: 2rem 2.5rem 4rem; max-width: 920px; }
 .content h1 { font-family: var(--font-display); font-weight: 600; font-size: 2rem;
   letter-spacing: -0.02em; margin: 0 0 1rem; color: #e8eef5; }
@@ -332,7 +331,9 @@ LAYOUT_JS = """
   const list = document.getElementById("result-list");
   if (!q || !results || !list) return;
   let index = [];
-  fetch("search-index.json").then(r => r.json()).then(data => { index = data; }).catch(() => {});
+  const indexUrl = q.getAttribute("data-index") || "search-index.json";
+  const base = indexUrl.replace(/search-index\\.json$/, "");
+  fetch(indexUrl).then(r => r.json()).then(data => { index = data; }).catch(() => {});
   function run() {
     const term = (q.value || "").trim().toLowerCase();
     if (term.length < 2) {
@@ -352,7 +353,7 @@ LAYOUT_JS = """
     }
     list.innerHTML = hits.map(h => {
       const snip = (h.headings.find(x => x.toLowerCase().includes(term)) || h.title);
-      return "<li><a href=\\"" + h.file + "\\"><strong>" + escapeHtml(h.title) + "</strong></a> — " + escapeHtml(snip) + "</li>";
+      return "<li><a href=\\"" + base + h.file + "\\"><strong>" + escapeHtml(h.title) + "</strong></a> — " + escapeHtml(snip) + "</li>";
     }).join("");
   }
   function escapeHtml(s) {
@@ -364,12 +365,47 @@ LAYOUT_JS = """
 """
 
 
-def page_shell(title: str, active: str, body: str) -> str:
+def scene_nav_entries() -> list[tuple[str, str]]:
+    """(href from html root, label) for each scene page."""
+    scenes_md = MD_DIR / "scenes"
+    if not scenes_md.is_dir():
+        return []
+    entries = []
+    for p in sorted(scenes_md.glob("*.md")):
+        title = p.stem
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.startswith("# "):
+                title = line[2:].strip()
+                break
+        entries.append((f"scenes/{p.stem}.html", title))
+    return entries
+
+
+def page_shell(title: str, active: str, body: str, asset_prefix: str = "") -> str:
+    """asset_prefix is '' at html root, '../' for nested pages."""
+    scene_pages = scene_nav_entries()
     nav_items = []
-    for file, label in NAV:
-        cls = ' class="active"' if file == active else ""
-        nav_items.append(f'<li><a href="{file}"{cls}>{html.escape(label)}</a></li>')
+    for file, label in NAV_TOP:
+        href = asset_prefix + file
+        is_scenes = file == "scenes.html"
+        cls = ""
+        if active == file or (is_scenes and active.startswith("scenes/")):
+            cls = ' class="active"'
+        nav_items.append(f'<li><a href="{href}"{cls}>{html.escape(label)}</a>')
+        if is_scenes and scene_pages:
+            nav_items.append('<ul class="sub">')
+            for shref, slabel in scene_pages:
+                scls = ' class="active"' if active == shref else ""
+                nav_items.append(
+                    f'<li><a href="{asset_prefix}{shref}"{scls}>{html.escape(slabel)}</a></li>'
+                )
+            nav_items.append("</ul>")
+        nav_items.append("</li>")
     nav = "\n".join(nav_items)
+    css = f"{asset_prefix}site.css"
+    js = f"{asset_prefix}site.js"
+    # Search index is always at html root; nested pages fetch via ../
+    search_fix = f'{asset_prefix}search-index.json'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -379,14 +415,14 @@ def page_shell(title: str, active: str, body: str) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="{css}" />
 </head>
 <body>
   <div class="shell">
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="{search_fix}" />
       </div>
       <ul>
 {nav}
@@ -399,26 +435,19 @@ def page_shell(title: str, active: str, body: str) -> str:
       </article>
     </main>
   </div>
-  <script src="site.js"></script>
+  <script src="{js}"></script>
 </body>
 </html>
 """
 
 
 def missing_media_note(md: str) -> str:
-    refs = re.findall(r"\.\./media/(?:videos|shots)/([A-Za-z0-9._-]+)", md)
+    refs = re.findall(r"(?:\.\./)+media/((?:videos|shots)/[A-Za-z0-9._/-]+)", md)
     missing = []
-    for name in refs:
-        path = MEDIA_DIR / ("videos" if name.endswith(".mp4") else "shots") / name
-        # Also try when ref includes extension already handled
-        if name.endswith(".mp4"):
-            path = MEDIA_DIR / "videos" / name
-        elif name.endswith(".png"):
-            path = MEDIA_DIR / "shots" / name
-        else:
-            continue
+    for rel in refs:
+        path = MEDIA_DIR / rel
         if not path.exists():
-            missing.append(name)
+            missing.append(rel)
     if not missing:
         return md
     note = (
@@ -426,7 +455,6 @@ def missing_media_note(md: str) -> str:
         + ", ".join(sorted(set(missing)))
         + ". Run `./scripts/build_docs_media.sh`.\n"
     )
-    # Insert after first heading
     parts = md.split("\n", 1)
     if len(parts) == 2 and parts[0].startswith("#"):
         return parts[0] + "\n" + note + parts[1]
@@ -439,18 +467,25 @@ def main() -> None:
     (HTML_DIR / "site.js").write_text(LAYOUT_JS, encoding="utf-8")
 
     index_data = []
-    md_files = sorted(MD_DIR.glob("*.md"))
+    md_files = sorted(MD_DIR.rglob("*.md"))
     if not md_files:
         raise SystemExit(f"no markdown in {MD_DIR}")
 
     for md_path in md_files:
+        rel = md_path.relative_to(MD_DIR)
+        out_rel = rel.with_suffix(".html")
+        out_path = HTML_DIR / out_rel
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        depth = len(out_rel.parts) - 1
+        asset_prefix = "../" * depth
+        out_name = out_rel.as_posix()
+
         raw = md_path.read_text(encoding="utf-8")
         raw = missing_media_note(raw)
         title, blobs = extract_plain(raw)
         body = md_to_html(raw)
-        out_name = md_path.stem + ".html"
-        page = page_shell(title, out_name, body)
-        (HTML_DIR / out_name).write_text(page, encoding="utf-8")
+        page = page_shell(title, out_name, body, asset_prefix=asset_prefix)
+        out_path.write_text(page, encoding="utf-8")
         index_data.append({
             "file": out_name,
             "title": title,
@@ -463,7 +498,6 @@ def main() -> None:
         json.dumps(index_data, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Entry redirect at docs/index.html
     redirect = """<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8" />

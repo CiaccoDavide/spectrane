@@ -8,7 +8,7 @@ struct Sim {
     cam_up: vec4<f32>,
     // x: field time, y: burst impulse, z: particle count, w: frame seed
     misc: vec4<f32>,
-    // x: projection y scale
+    // x: projection y scale, y: energy scale for the fraction of particles drawn
     misc2: vec4<f32>,
 };
 
@@ -117,15 +117,21 @@ struct VOut {
 
 @vertex
 fn vs_sprite(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VOut {
-    var corners = array<vec2<f32>, 6>(
-        vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, -1.0), vec2<f32>(1.0, 1.0),
-        vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, 1.0), vec2<f32>(-1.0, 1.0),
-    );
-    let corner = corners[vi];
+    // Triangle-strip quad: 4 vertices per instance instead of 6.
+    let corner = vec2<f32>(f32(vi & 1u) * 2.0 - 1.0, f32(vi >> 1u) * 2.0 - 1.0);
     let pt = particles_ro[ii];
     let center = sim.view_proj * vec4<f32>(pt.pos.xyz, 1.0);
 
     let pr = presence();
+    let fade = smoothstep(0.0, 0.15, pt.pos.w) * smoothstep(1.0, 0.9, pt.pos.w);
+    var o: VOut;
+    // Invisible or behind-camera particles collapse to a zero-area quad and cost no fragments.
+    if (fade * pr < 1e-3 || center.w < 0.05) {
+        o.clip = vec4<f32>(-2.0, -2.0, 0.0, 1.0);
+        o.corner = corner;
+        o.color = vec3<f32>(0.0);
+        return o;
+    }
     // Keep sprites at least ~1.2 px wide; shrink brightness to conserve energy instead.
     var size = P(SIZE) * mix(0.25, 1.0, pr);
     let px = size * sim.misc2.x / max(center.w, 1e-3) * audio.resolution.y * 0.5;
@@ -147,22 +153,22 @@ fn vs_sprite(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -
     let stretch = 1.0 + v2len * P(STREAK) * pr * 0.06 / max(size, 1e-5);
     let world = pt.pos.xyz + along * (corner.x * size * stretch) + across * (corner.y * size);
 
-    let fade = smoothstep(0.0, 0.15, pt.pos.w) * smoothstep(1.0, 0.9, pt.pos.w);
     var color = spectral(P(HUE) + speed * P(COLOR_SPREAD) * 0.15 + pt.pos.w * 0.15, 0.0);
     color = color * (0.3 + speed * 0.45);
     let sparkle = step(0.996, hash11(ii * 31u + 7u)) * audio.high * 2.5 * pr;
 
-    var o: VOut;
     o.clip = sim.view_proj * vec4<f32>(world, 1.0);
     o.corner = corner;
-    o.color = color * (P(BRIGHTNESS) + sparkle) * fade * energy / stretch * pr;
+    o.color = color * (P(BRIGHTNESS) + sparkle) * fade * energy / stretch * pr * sim.misc2.y;
     return o;
 }
 
 @fragment
 fn fs_sprite(in: VOut) -> @location(0) vec4<f32> {
     let r2 = dot(in.corner, in.corner);
-    let a = exp(-r2 * 4.0) * step(r2, 1.0);
+    // Polynomial falloff, close to exp(-4 r^2) but cheaper and exactly zero at the quad edge.
+    let k = max(1.0 - r2, 0.0);
+    let a = k * k * k;
     return vec4<f32>(in.color * a, 1.0);
 }
 

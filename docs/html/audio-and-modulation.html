@@ -14,21 +14,61 @@
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="search-index.json" />
       </div>
       <ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
-<li><a href="scenes.html">Scenes</a></li>
-<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
-<li><a href="audio-and-modulation.html" class="active">Audio &amp; modulation</a></li>
-<li><a href="video-matte.html">Video matte</a></li>
-<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
-<li><a href="recording-and-export.html">Recording &amp; export</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="shortcuts.html">Shortcuts</a></li>
-<li><a href="showcase.html">Showcase</a></li>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="getting-started.html">Getting started</a>
+</li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="scenes.html">Scenes</a>
+<ul class="sub">
+<li><a href="scenes/capillary.html">Capillary</a></li>
+<li><a href="scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="scenes/constellation.html">Constellation</a></li>
+<li><a href="scenes/corrosion.html">Corrosion</a></li>
+<li><a href="scenes/feedback.html">Feedback</a></li>
+<li><a href="scenes/geometry.html">Geometry</a></li>
+<li><a href="scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="scenes/mitosis.html">Mitosis</a></li>
+<li><a href="scenes/mycelium.html">Mycelium</a></li>
+<li><a href="scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="scenes/particles.html">Particles</a></li>
+<li><a href="scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="scenes/pigment-wash.html">PigmentWash</a></li>
+<li><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="scenes/raymarch.html">Raymarch</a></li>
+<li><a href="scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="scenes/spore-field.html">SporeField</a></li>
+<li><a href="scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a>
+</li>
+<li><a href="audio-and-modulation.html" class="active">Audio &amp; modulation</a>
+</li>
+<li><a href="video-matte.html">Video matte</a>
+</li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="architecture.html">Architecture</a>
+</li>
+<li><a href="shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="showcase.html">Showcase</a>
+</li>
       </ul>
     </aside>
     <main class="main">
@@ -48,20 +88,53 @@
 <tr><td>Spectral flux</td><td>Frame-to-frame change</td></tr>
 <tr><td>Pitch (YIN F0)</td><td>Fundamental estimate</td></tr>
 <tr><td>Chroma / key</td><td>12-bin chroma + key hint</td></tr>
-<tr><td>Presence</td><td>Mid “forward” energy</td></tr>
+<tr><td>Presence</td><td>Absolute-level presence gate (silence → dark)</td></tr>
 </table></div>
 <p>Meters in Control mirror these values live.</p>
-<h2 id="modsource">ModSource</h2>
-<p>Params can bind to modulation sources (level, bands, beat subdivisions, transient, sustain, flatness, flux, pitch, chroma aggregates, presence, etc.). Amount + curve live on the binding.</p>
+<h2 id="modsource-control-labels">ModSource (Control labels)</h2>
+<p>Params bind to these sources with amount, curve, and optional smoothing. Labels match the Control modulation picker.</p>
+<div class="table-wrap"><table>
+<tr><th>Source</th><th>Control label</th><th>Role</th></tr>
+<tr><td><code>Rms</code></td><td>RMS</td><td>Overall loudness</td></tr>
+<tr><td><code>Bass</code></td><td>Bass</td><td>Low-band energy</td></tr>
+<tr><td><code>Mid</code></td><td>Mid</td><td>Mid-band energy</td></tr>
+<tr><td><code>High</code></td><td>High</td><td>High-band energy</td></tr>
+<tr><td><code>Centroid</code></td><td>Brightness</td><td>Spectral centroid (dark ↔ bright)</td></tr>
+<tr><td><code>Flux</code></td><td>Flux</td><td>Frame-to-frame spectral change</td></tr>
+<tr><td><code>Onset</code></td><td>Onset</td><td>Transient / note-onset impulse</td></tr>
+<tr><td><code>Beat</code></td><td>Beat</td><td>Tracked beat impulse</td></tr>
+<tr><td><code>BeatPhase</code></td><td>Beat phase</td><td>Sawtooth 0..1 across each beat</td></tr>
+<tr><td><code>BeatSine</code></td><td>Beat sine</td><td>Smooth sine locked to the beat</td></tr>
+<tr><td><code>BarPhase</code></td><td>Bar phase</td><td>Sawtooth across a 4-beat bar</td></tr>
+<tr><td><code>BeatRandom</code></td><td>Beat random</td><td>New random 0..1 each beat</td></tr>
+<tr><td><code>BeatConfidence</code></td><td>Beat conf</td><td>Tempo tracker confidence</td></tr>
+<tr><td><code>HalfPhase</code></td><td>Half phase</td><td>Sawtooth across a half beat</td></tr>
+<tr><td><code>EighthPhase</code></td><td>Eighth phase</td><td>Sawtooth across an eighth note</td></tr>
+<tr><td><code>HalfBeat</code></td><td>Half beat</td><td>Impulse on every half beat</td></tr>
+<tr><td><code>EighthBeat</code></td><td>Eighth beat</td><td>Impulse on every eighth</td></tr>
+<tr><td><code>Transient</code></td><td>Transient</td><td>Attack / hit energy</td></tr>
+<tr><td><code>Sustain</code></td><td>Sustain</td><td>Pad / drone energy when flux is low</td></tr>
+<tr><td><code>Flatness</code></td><td>Flatness</td><td>0 = tonal, 1 = noise-like</td></tr>
+<tr><td><code>Pitch</code></td><td>Pitch</td><td>Log-mapped F0 (gate with Voiced)</td></tr>
+<tr><td><code>Voiced</code></td><td>Voiced</td><td>Pitch periodicity confidence</td></tr>
+<tr><td><code>Key</code></td><td>Key</td><td>Dominant pitch class 0..1</td></tr>
+<tr><td><code>LfoSlow</code></td><td>LFO slow</td><td>Slow sine ~0.05 Hz</td></tr>
+<tr><td><code>LfoFast</code></td><td>LFO fast</td><td>Faster sine ~0.5 Hz</td></tr>
+<tr><td><code>Presence</code></td><td>Presence</td><td>Absolute-level presence gate</td></tr>
+<tr><td><code>Band(n)</code></td><td>Band N</td><td>A single analysis band (0..63)</td></tr>
+<tr><td><code>Chroma(n)</code></td><td>Chroma X</td><td>A single chroma bin (C..B)</td></tr>
+</table></div>
+<p>Curves: Linear, Squared, Sqrt, Smooth, Invert, Gate.</p>
 <p>Use cases:</p>
 <ul>
-<li>Kick → particle size / bloom (<code>beat</code>, <code>transient</code>)</li>
-<li>Pad → soft bloom / fog (<code>sustain</code>, <code>presence</code>)</li>
-<li>Glitch looks → <code>flatness</code>, <code>flux</code></li>
-<li>Pitch-aware colour → <code>pitch</code> / chroma</li>
+<li>Kick → particle size / bloom (<code>Beat</code>, <code>Transient</code>)</li>
+<li>Pad → soft bloom / fog (<code>Sustain</code>, <code>Presence</code>)</li>
+<li>Glitch looks → <code>Flatness</code>, <code>Flux</code></li>
+<li>Pitch-aware colour → <code>Pitch</code> / <code>Chroma</code></li>
 </ul>
+<p>Per-scene default bindings are listed on each <a href="scenes.html">scene manual</a> page.</p>
 <h2 id="silence">Silence</h2>
-<p>Near-silence drives the look toward dark / idle so empty rooms do not sparkle.</p>
+<p>Near-silence drives the look toward dark / idle so empty rooms do not sparkle. <code>Presence</code> is the primary gate for that behaviour.</p>
 <h2 id="offline">Offline</h2>
 <p><code>spectrane render</code> feeds the same analyzer from decoded audio frames — features match live paths for the same file.</p>
       </article>

@@ -33,7 +33,7 @@ impl Mitosis {
             .add("brightness", 1.05, 0.0, 3.0)
             .add("hue", 0.42, 0.0, 1.0)
             .add("soft", 0.65, 0.1, 1.5);
-        let core = FsCore::new(ctx, "mitosis.wgsl", "mitosis", std::mem::size_of::<U>() as u64)?;
+        let core = FsCore::new(ctx, "mitosis.wgsl", "mitosis", std::mem::size_of::<U>() as u64)?.with_scale(ctx, 0.75)?;
         Ok(Self { params, core })
     }
 }

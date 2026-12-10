@@ -40,7 +40,7 @@ impl HyperFold {
             .add("hue", 0.7, 0.0, 1.0)
             .add("iters", 8.0, 3.0, 14.0)
             .add("steps", 80.0, 24.0, 160.0);
-        let core = FsCore::new(ctx, "hyper_fold.wgsl", "hyper-fold", std::mem::size_of::<U>() as u64)?;
+        let core = FsCore::new(ctx, "hyper_fold.wgsl", "hyper-fold", std::mem::size_of::<U>() as u64)?.with_scale(ctx, 0.7)?;
         Ok(Self { params, core, angle: 0.0 })
     }
 }
@@ -61,7 +61,7 @@ impl Scene for HyperFold {
     fn update(&mut self, ctx: &FrameCtx, f: &AudioFeatures) {
         let values = self.params.resolve(f, ctx.time, ctx.dt);
         self.angle += ctx.dt * values[5] * (1.0 + f.flux);
-        let dist = 2.8;
+        let dist = 3.6;
         let pos = Vec3::new(self.angle.sin() * dist, 0.35 + (self.angle * 0.6).sin() * 0.4, self.angle.cos() * dist);
         let fwd = (-pos).normalize();
         let right = fwd.cross(Vec3::Y).normalize();

@@ -84,6 +84,7 @@ pub fn export_project(project: &Project) -> Result<()> {
 
     let gpu = Gpu::new(None)?;
     let mut engine = Engine::new(&gpu, (w, h), false)?;
+    engine.full_res = true;
     engine.source_comp_settings = project.source_comp.clone();
     if let Some(path) = &project.source_comp.mask_path {
         if path.exists() {

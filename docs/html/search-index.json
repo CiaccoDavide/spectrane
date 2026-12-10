@@ -18,11 +18,11 @@
       "Audio & modulation",
       "Pipeline",
       "Feature set",
-      "ModSource",
+      "ModSource (Control labels)",
       "Silence",
       "Offline"
     ],
-    "body": "Audio & modulation Pipeline Mic or file → hop STFT analyzer → AudioFeatures → GPU AudioUniform → scene shaders + ModSource bindings. Feature set Feature Role Level / bands Broadband + low/mid/high energy Beat / eighth / sixteenth Subdivision envelopes Beat confidence Stability of tempo estimate Transient / sustain Attack vs body Spectral flatness Tonal vs noise Spectral flux Frame to frame change Pitch YIN F0 Fundamental estimate Chroma / key 12 bin chroma + key hint Presence Mid “forward” energy Meters in Control mirror these values live. ModSource Params can bind to modulation sources level, bands, beat subdivisions, transient, sustain, flatness, flux, pitch, chroma aggregates, presence, etc. . Amount + curve live on the binding. Use cases: Kick → particle size / bloom beat , transient Pad → soft bloom / fog sustain , presence Glitch looks → flatness , flux Pitch aware colour → pitch / chroma Silence Near silence drives the look toward dark / idle so empty rooms do not sparkle. Offline spectrane render feeds the same analyzer from decoded audio frames — features match live paths for the same file."
+    "body": "Audio & modulation Pipeline Mic or file → hop STFT analyzer → AudioFeatures → GPU AudioUniform → scene shaders + ModSource bindings. Feature set Feature Role Level / bands Broadband + low/mid/high energy Beat / eighth / sixteenth Subdivision envelopes Beat confidence Stability of tempo estimate Transient / sustain Attack vs body Spectral flatness Tonal vs noise Spectral flux Frame to frame change Pitch YIN F0 Fundamental estimate Chroma / key 12 bin chroma + key hint Presence Absolute level presence gate silence → dark Meters in Control mirror these values live. ModSource Control labels Params bind to these sources with amount, curve, and optional smoothing. Labels match the Control modulation picker. Source Control label Role Rms RMS Overall loudness Bass Bass Low band energy Mid Mid Mid band energy High High High band energy Centroid Brightness Spectral centroid dark ↔ bright Flux Flux Frame to frame spectral change Onset Onset Transient / note onset impulse Beat Beat Tracked beat impulse BeatPhase Beat phase Sawtooth 0..1 across each beat BeatSine Beat sine Smooth sine locked to the beat BarPhase Bar phase Sawtooth across a 4 beat bar BeatRandom Beat random New random 0..1 each beat BeatConfidence Beat conf Tempo tracker confidence HalfPhase Half phase Sawtooth across a half beat EighthPhase Eighth phase Sawtooth across an eighth note HalfBeat Half beat Impulse on every half beat EighthBeat Eighth beat Impulse on every eighth Transient Transient Attack / hit energy Sustain Sustain Pad / drone energy when flux is low Flatness Flatness 0 = tonal, 1 = noise like Pitch Pitch Log mapped F0 gate with Voiced Voiced Voiced Pitch periodicity confidence Key Key Dominant pitch class 0..1 LfoSlow LFO slow Slow sine ~0.05 Hz LfoFast LFO fast Faster sine ~0.5 Hz Presence Presence Absolute level presence gate Band n Band N A single analysis band 0..63 Chroma n Chroma X A single chroma bin C..B Curves: Linear, Squared, Sqrt, Smooth, Invert, Gate. Use cases: Kick → particle size / bloom Beat , Transient Pad → soft bloom / fog Sustain , Presence Glitch looks → Flatness , Flux Pitch aware colour → Pitch / Chroma Per scene default bindings are listed on each scene manual scenes.md page. Silence Near silence drives the look toward dark / idle so empty rooms do not sparkle. Presence is the primary gate for that behaviour. Offline spectrane render feeds the same analyzer from decoded audio frames — features match live paths for the same file."
   },
   {
     "file": "getting-started.html",
@@ -44,21 +44,22 @@
       "Spectrane Documentation",
       "Watch",
       "Start here",
+      "Product manual",
       "Product map",
       "Build docs media"
     ],
-    "body": "Spectrane Documentation Spectrane is a native audio reactive visual engine: live performance, studio timelines, and frame perfect offline video — built in Rust on wgpu Metal . Watch Hero trailer Particles · nebula silk · full synth mix : Particles trailer ../media/shots/particles trailer.png More clips on the Showcase showcase.md page. Start here 1. Getting started getting started.md — install, first live session, first offline render 2. Wizard & projects wizard and projects.md — Performance vs Studio 3. Scenes scenes.md — all twenty six look engines 4. Audio & modulation audio and modulation.md — music aware analysis Product map Area Docs Visual engines Scenes scenes.md , Transitions & post transitions and post.md Sound → motion Audio & modulation audio and modulation.md Camera / file video Video matte video matte.md Looks library Presets & themes presets and themes.md Capture Recording & export recording and export.md Internals Architecture architecture.md Keys Shortcuts shortcuts.md Build docs media Open ../html/index.html ../html/index.html for the searchable HTML site."
+    "body": "Spectrane Documentation Spectrane is a native audio reactive visual engine: live performance, studio timelines, and frame perfect offline video — built in Rust on wgpu Metal . Watch Hero trailer Particles · nebula silk · full synth mix : Particles trailer ../media/shots/particles trailer.png More clips on the Showcase showcase.md page. Start here 1. Getting started getting started.md — install, first live session, first offline render 2. Wizard & projects wizard and projects.md — Performance vs Studio 3. Scenes scenes.md — all twenty six look engines 4. Audio & modulation audio and modulation.md — music aware analysis Product manual Chapter Contents Scene catalog scenes.md All 26 looks — still, settings card, parameter tables Post FX transitions and post.md post fx 19 grade & effect knobs Transitions transitions and post.md transitions 16 TransitionStyle variants ModSource reference audio and modulation.md modsource control labels Full Control label list Presets & themes presets and themes.md 30 presets × scene, 12 themes Regenerate catalog pages after scene edits: Product map Area Docs Visual engines Scenes scenes.md , Transitions & post transitions and post.md Sound → motion Audio & modulation audio and modulation.md Camera / file video Video matte video matte.md Looks library Presets & themes presets and themes.md Capture Recording & export recording and export.md Internals Architecture architecture.md Keys Shortcuts shortcuts.md Build docs media Open ../html/index.html ../html/index.html for the searchable HTML site."
   },
   {
     "file": "presets-and-themes.html",
     "title": "Presets & themes",
     "headings": [
       "Presets & themes",
-      "Presets",
-      "Themes",
+      "Presets (30)",
+      "Themes (12)",
       "Layering mental model"
     ],
-    "body": "Presets & themes Presets RON files under presets/ encode scene choice, param values, modulation, and often a colour story. Examples: 01 nebula silk.ron — Particles, soft nebula 09 glitch signal.ron — GlitchField 10 miami horizon.ron — SynthHorizon 14 amber crt.ron — PhosphorCRT 15 sparse steel.ron — SparseLines 16 hyper violet.ron — HyperFold Load live: Cycle with keyboard P next preset when bound in the live window. Themes Themes are a colour / grade layer on top of presets , not a full preset replace. Swap theme with T without losing param/mod bindings. This keeps “look library” presets separate from “palette shift” themes . Layering mental model 1. Scene graph + params preset 2. Theme colours / grade 3. Post FX bank 4. Video matte if any See Transitions & post transitions and post.md ."
+    "body": "Presets & themes Presets 30 RON files under presets/ encode scene choice, param values, modulation, and often a colour story. Preset Scene 01 nebula silk.ron Particles 02 mandelbox pulse.ron Raymarch 03 menger cathedral.ron Raymarch 04 kaleido ink.ron Feedback 05 autopilot set.ron Geometry 06 nebula ember.ron Particles 07 nebula sunset.ron Particles 08 silk presence.ron Particles 09 glitch signal.ron GlitchField 10 miami horizon.ron SynthHorizon 11 liminal mono.ron LiminalRooms 12 pigment paper.ron PigmentWash 13 cel sunset.ron CelMesh 14 amber crt.ron PhosphorCRT 15 sparse steel.ron SparseLines 16 hyper violet.ron HyperFold 17 topo ridge.ron Topograph 18 stained pulse.ron StainedShatter 19 helix weave.ron HelixWeave 20 rain glass.ron RainGlass 21 constellation night.ron Constellation 22 origami open.ron OrigamiFold 23 plasma flow.ron PlasmaRibbon 24 mirror abyss.ron MirrorAbyss 25 corrosion oxide.ron Corrosion 26 mitosis pulse.ron Mitosis 27 mycelium dark.ron Mycelium 28 capillary flow.ron Capillary 29 spore drift.ron SporeField 30 tissue veil.ron TissueVeil Load live: Cycle with keyboard P next preset when bound in the live window. Scene manuals link the hero preset for each look — see Scenes scenes.md . Themes 12 Themes are a colour / grade layer on top of presets , not a full preset replace. Swap theme with T without losing param/mod bindings. Theme file Name themes/default.ron default themes/amber terminal.ron amber terminal themes/ember.ron ember themes/ink lime.ron ink lime themes/miami night.ron miami night themes/mono steel.ron mono steel themes/paper ink.ron paper ink themes/signal corrupt.ron signal corrupt themes/stained nocturne.ron stained nocturne themes/sunset triad.ron sunset triad themes/topo mist.ron topo mist themes/violet jade.ron violet jade Harmony modes Analogous, Complementary, Triadic, Split complementary, Monochrome derive secondary / accent hues from the primary. Layering mental model 1. Scene graph + params preset 2. Theme colours / grade 3. Post FX bank 4. Video matte if any See Transitions & post transitions and post.md ."
   },
   {
     "file": "recording-and-export.html",
@@ -73,14 +74,379 @@
     "body": "Recording & export Live record From a running live session, start/stop recording see Shortcuts shortcuts.md . Output is an H.264 or configured video via ffmpeg, capturing the composited frame. Requires ffmpeg on PATH . Offline render Deterministic path — same engine, file audio, no window: Optional: start seconds into audio , project for project driven settings. Docs media uses this path: Export project Save Control state / wizard fields back to a .ron project for reload with spectrane live project … . Formats Audio in: wav, flac, mp3, m4a, ogg via decoding stack Video out: mp4 ffmpeg Stills: extract with ffmpeg from renders docs pipeline"
   },
   {
+    "file": "scenes/capillary.html",
+    "title": "Capillary",
+    "headings": [
+      "Capillary",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Capillary Scene 23 · capillary.rs Overview Vein tree with beat pulsed flow. Circulatory metaphor — pulse on kick, settle on sustain. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Capillary ../../media/shots/scenes/capillary.png Settings Settings · Capillary ../../media/shots/settings/capillary.png Parameters Parameter Default Min Max Default modulation dilate 0.5 0.1 1.5 Bass ×0.35, 50 ms pulse 0.6 0 1.5 EighthBeat ×0.55, 25 ms branch 0.55 0.1 1.5 — flow 0.45 0 2 BeatPhase ×0.4 depth 0.7 0.2 2 — brightness 1.1 0 3 — hue 0.02 0 1 — spread 0.5 0.15 1.5 — Tips Beat / Half beat on flow pulse; Bass on trunk thickness. Mitosis adjacent looks share the same body vocabulary. Edge ink can turn veins into anatomical plates. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/cel-mesh.html",
+    "title": "CelMesh",
+    "headings": [
+      "CelMesh",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "CelMesh Scene 8 · cel mesh.rs Overview Soft metaball blobs with cel shading bands and ink outlines. Graphic, readable shapes that hold up on bright outdoor LED. Visual Demo clip audio above the silence / presence gate and a still from the same pass: CelMesh ../../media/shots/scenes/cel mesh.png Settings Settings · CelMesh ../../media/shots/settings/cel mesh.png Parameters Parameter Default Min Max Default modulation displace 0.35 0 1.5 Bass ×0.25 Squared bands 4 2 8 — ink width 1.2 0.3 4 — fill 1 0 2 — orbit 0.4 2 2 BeatSine ×0.05 brightness 1.1 0 3 — hue 0.08 0 1 — blob count 3 1 5 — steps 72 24 140 — Tips Onset on band / ink thickness for cartoon punch. Sunset triad theme matches the cel sunset preset story. Posterize post stacks with cel bands — use lightly. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/constellation.html",
+    "title": "Constellation",
+    "headings": [
+      "Constellation",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Constellation Scene 16 · constellation.rs Overview Star field with mid energy link lines. Night sky calm that still reacts when harmony thickens. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Constellation ../../media/shots/scenes/constellation.png Settings Settings · Constellation ../../media/shots/settings/constellation.png Parameters Parameter Default Min Max Default modulation stars 0.6 0.1 1.5 Rms ×0.35, 90 ms link distance 0.35 0.1 0.9 Mid ×0.2, 80 ms twinkle 0.5 0 2 High ×0.2 drift 0.2 0 1.5 — line weight 0.8 0.2 3 — brightness 1.1 0 3 — hue 0.72 0 1 Centroid ×0.15, 500 ms parallax 0.4 0 2 — Tips Mid / Chroma for link density; Presence for overall fade. Slow LFO on drift avoids a frozen sky. Crossfade or WaveRipple keep transitions celestial. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/corrosion.html",
+    "title": "Corrosion",
+    "headings": [
+      "Corrosion",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Corrosion Scene 20 · corrosion.rs Overview Rust pits and acid veins eating a metal plate. Organic decay for industrial, doom, and dark ambient. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Corrosion ../../media/shots/scenes/corrosion.png Settings Settings · Corrosion ../../media/shots/settings/corrosion.png Parameters Parameter Default Min Max Default modulation pits 0.55 0.1 1.5 Transient ×0.45, 30 ms spread 0.4 0 1.2 Sustain ×0.35, 120 ms rough 0.5 0 1.5 Flatness ×0.5, 80 ms veins 0.65 0 1.5 Flux ×0.25, 50 ms oxide 0.7 0 2 — brightness 1 0 3 — hue 0.08 0 1 — scale 0.55 0.15 1.5 — Tips Flux and Flatness feed vein growth; Onset digs fresh pits. Ember / signal corrupt themes push chemical colour. Grain + vignette post sell oxidized metal. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/feedback.html",
+    "title": "Feedback",
+    "headings": [
+      "Feedback",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Feedback Scene 3 · feedback.rs Overview Ping pong HDR feedback with warp, kaleidoscope, and spectrum paint. Builds history over time — ideal for long builds and ambient sets. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Feedback ../../media/shots/scenes/feedback.png Settings Settings · Feedback ../../media/shots/settings/feedback.png Parameters Parameter Default Min Max Default modulation zoom 0.8 3 4 Bass ×0.12 Squared rotate 0.35 3 3 BeatSine ×0.04 flow 1 0 6 Mid ×0.1, 80 ms flow scale 3 0.5 12 — decay 0.955 0.8 0.995 — hue drift 0.4 3 3 — ring radius 0.22 0.03 0.6 Bass ×0.03, 30 ms ring amount 1 0 4 — wave amount 0.6 0 4 — kaleido segments 6 0 16 — onset kick 1 0 4 — brightness 1 0 4 — saturation 1.1 0 2 — invert flash 0 0 1 — hue 0 0 1 Centroid ×0.3, 500 ms ink width 1 0.3 5 — Tips Flux and Onset keep the buffer from freezing into a still. Clear / decay params matter more than flashy post here. Stacking kaleidoscope post on top of Feedback can over fold — pick one. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/geometry.html",
+    "title": "Geometry",
+    "headings": [
+      "Geometry",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Geometry Scene 2 · geometry.rs Overview Displaced icosphere mesh with spectrogram driven normals. More “object on stage” than full field wash — good when you want a sculptural hero in the frame. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Geometry ../../media/shots/scenes/geometry.png Settings Settings · Geometry ../../media/shots/settings/geometry.png Parameters Parameter Default Min Max Default modulation rotation speed 0.15 0 2 — noise amount 0.12 0 1 Bass ×0.25 Squared , 60 ms noise frequency 1.6 0.3 6 — noise speed 0.25 0 2 Rms ×0.3 spectrum amount 0.28 0 1 — scale 1 0.4 2 Beat ×0.04, 40 ms hue 0.55 0 1 Centroid ×0.25, 400 ms iridescence 0.8 0 2 — emission 1 0 4 Onset ×0.2 fresnel power 2.5 0.5 8 — aura 0.8 0 3 High ×0.25, 80 ms camera distance 4.2 2 9 — beat kick 0.5 0 3 — facets 0 0 1 — twist 0.3 0 3 — background glow 0.6 0 2 — Tips Mid / Centroid push surface detail without blowing overall scale. Autopilot preset is a solid starting point for Geometry rehearsals. Soft frost post softens hard facets for more organic lighting. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/glitch-field.html",
+    "title": "GlitchField",
+    "headings": [
+      "GlitchField",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "GlitchField Scene 4 · glitch field.rs Overview Block scramble, RGB split, and datamosh energy. Digital corruption language that reads instantly on LED walls and in short form video cuts. Visual Demo clip audio above the silence / presence gate and a still from the same pass: GlitchField ../../media/shots/scenes/glitch field.png Settings Settings · GlitchField ../../media/shots/settings/glitch field.png Parameters Parameter Default Min Max Default modulation block size 0.45 0.05 1 Bass ×0.2 Squared rgb split 0.55 0 2 Flux ×0.25, 40 ms scramble 0.7 0 2 Onset ×0.4 trail 0.55 0 1 — noise 0.35 0 1.5 — brightness 1.1 0 3 — hue 0.1 0 1 Centroid ×0.2, 300 ms density 1 0 2 — Tips Onset scramble + Flux RGB split is the default punchy pairing. Keep post glitch low when the scene is already tearing hard. Noise / industrial audio makes the look feel intentional, not random. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/helix-weave.html",
+    "title": "HelixWeave",
+    "headings": [
+      "HelixWeave",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "HelixWeave Scene 14 · helix weave.rs Overview Double helix strands twisted by flux. Biological / DNA silhouette for mid tempo grooves and science forward branding. Visual Demo clip audio above the silence / presence gate and a still from the same pass: HelixWeave ../../media/shots/scenes/helix weave.png Settings Settings · HelixWeave ../../media/shots/settings/helix weave.png Parameters Parameter Default Min Max Default modulation radius 0.35 0.1 1 Bass ×0.12, 60 ms twist 1.2 0.2 4 Flux ×0.3, 40 ms strand gap 0.22 0.05 0.8 — rungs 0.7 0 2 Mid ×0.15 spin 0.45 2 2 BeatSine ×0.05 brightness 1.1 0 3 — hue 0.62 0 1 — thickness 1 0.3 3 — Tips Flux twist + Beat pulse is the default living helix. Capillary / Mitosis sit nearby for organic set continuity. Soft bloom keeps strands luminous without clipping. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/hyper-fold.html",
+    "title": "HyperFold",
+    "headings": [
+      "HyperFold",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "HyperFold Scene 11 · hyper fold.rs Overview 4D projected non Euclidean folds. Psychedelic depth for arps and harmonic motion — dense but still structured. Visual Demo clip audio above the silence / presence gate and a still from the same pass: HyperFold ../../media/shots/scenes/hyper fold.png Settings Settings · HyperFold ../../media/shots/settings/hyper fold.png Parameters Parameter Default Min Max Default modulation fold 1.1 0.2 2.5 Flux ×0.2, 60 ms twist 0.7 0 3 Mid ×0.15, 80 ms w4 0.55 0 2 Bass ×0.18 Squared glow 1.3 0 4 — fog 0.4 0 2 — orbit 0.25 1 1 — brightness 1.1 0 3 — hue 0.7 0 1 — iters 8 3 14 — steps 80 24 160 — Tips Flux and Beat phase keep folds alive between drops. Violet jade theme matches the hyper violet preset. ZoomBlur transitions echo the spatial warp. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/liminal-rooms.html",
+    "title": "LiminalRooms",
+    "headings": [
+      "LiminalRooms",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "LiminalRooms Scene 6 · liminal rooms.rs Overview Empty fluorescent corridors that collapse toward dark when Presence falls. Mood piece for sparse arrangements and spoken word beds. Visual Demo clip audio above the silence / presence gate and a still from the same pass: LiminalRooms ../../media/shots/scenes/liminal rooms.png Settings Settings · LiminalRooms ../../media/shots/settings/liminal rooms.png Parameters Parameter Default Min Max Default modulation corridor width 1.4 0.6 3 — walk speed 0.55 0 2 Bass ×0.15 Squared light flicker 0.45 0 2 Flux ×0.2, 50 ms fog 0.55 0 2 — door density 0.5 0 1.5 — brightness 1 0 3 — hue 0.55 0 1 — ceiling height 1.2 0.6 2.5 — steps 64 24 120 — Tips Presence is the main narrative knob — treat silence as design. Soft grain + vignette post sells the surveillance camera feel. Avoid busy transitions; Crossfade or Iris keep the uncanny calm. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/mirror-abyss.html",
+    "title": "MirrorAbyss",
+    "headings": [
+      "MirrorAbyss",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "MirrorAbyss Scene 19 · mirror abyss.rs Overview Recursive mirror tunnel pulling into depth. Hypnotic corridor for drones and long builds — easy to overdo with busy post. Visual Demo clip audio above the silence / presence gate and a still from the same pass: MirrorAbyss ../../media/shots/scenes/mirror abyss.png Settings Settings · MirrorAbyss ../../media/shots/settings/mirror abyss.png Parameters Parameter Default Min Max Default modulation depth 0.7 0.2 1.5 — tilt 0.25 0 1 Flux ×0.2, 50 ms pulse 0.5 0 2 Bass ×0.2 Squared fog 0.45 0 2 — walk 0.4 0 2 Rms ×0.15 brightness 1 0 3 — hue 0.68 0 1 — reflections 8 3 14 — Tips Presence / Sustain keep the abyss from blinking out. Swirl post stacks recursion — use sparingly. Iris or ZoomBlur transitions continue the tunnel motion. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/mitosis.html",
+    "title": "Mitosis",
+    "headings": [
+      "Mitosis",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Mitosis Scene 21 · mitosis.rs Overview Soft cells that pinch and split on onset. Biological pulse for techno and experimental sets — readable as “life reacting to hits.” Visual Demo clip audio above the silence / presence gate and a still from the same pass: Mitosis ../../media/shots/scenes/mitosis.png Settings Settings · Mitosis ../../media/shots/settings/mitosis.png Parameters Parameter Default Min Max Default modulation cells 0.45 0.15 1.2 Bass ×0.2, 80 ms split 0.5 0 1.5 Onset ×0.7, 20 ms membrane 0.7 0.1 2 — nucleus 0.55 0.1 1.5 Beat ×0.25, 40 ms drift 0.35 0 1.5 BeatSine ×0.15 brightness 1.05 0 3 — hue 0.42 0 1 — soft 0.65 0.1 1.5 — Tips Onset / Transient on split amount is essential. Pair with Capillary or TissueVeil for an organic suite. Soft bloom keeps membranes luminous. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/mycelium.html",
+    "title": "Mycelium",
+    "headings": [
+      "Mycelium",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Mycelium Scene 22 · mycelium.rs Overview Branching hyphae across a dark field. Slow network growth that rewards sustained drones and low frequency beds. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Mycelium ../../media/shots/scenes/mycelium.png Settings Settings · Mycelium ../../media/shots/settings/mycelium.png Parameters Parameter Default Min Max Default modulation growth 0.55 0.05 1.5 Flux ×0.4, 60 ms density 0.5 0.1 1.5 Mid ×0.3, 80 ms branch 0.6 0.1 1.5 — thickness 0.7 0.2 2 — glow 0.45 0 2 High ×0.2 brightness 1 0 3 — hue 0.28 0 1 — wander 0.4 0 1.5 LfoSlow ×0.2 Tips Sustain / Bass grow branches; Flux sprouts new tips. Keep post frost low so filaments stay sharp. Dissolve transitions feel fungal, not cinematic wipe. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/origami-fold.html",
+    "title": "OrigamiFold",
+    "headings": [
+      "OrigamiFold",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "OrigamiFold Scene 17 · origami fold.rs Overview Paper crease planes that fold on the beat. Graphic origami geometry for percussive arrangements and design forward shows. Visual Demo clip audio above the silence / presence gate and a still from the same pass: OrigamiFold ../../media/shots/scenes/origami fold.png Settings Settings · OrigamiFold ../../media/shots/settings/origami fold.png Parameters Parameter Default Min Max Default modulation folds 5 2 10 — open 0.45 0 1.5 BeatSine ×0.25 crease 0.7 0.1 2 — shade 0.8 0 2 Bass ×0.15 Squared spin 0.15 1 1 — brightness 1 0 3 — hue 0.08 0 1 — paper grain 0.35 0 1.5 — Tips Beat / Bar phase drive crease timing. Paper ink theme sells the folded stock material. MirrorFlip transitions echo hinged paper. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/particles.html",
+    "title": "Particles",
+    "headings": [
+      "Particles",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Particles Scene 0 · particles.rs Overview Curl noise particle field with soft trails and onset driven bursts. The classic Spectrane “nebula” look — dense enough for stage backdrops, still readable in studio close ups when density is dialed down. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Particles ../../media/shots/scenes/particles.png Settings Settings · Particles ../../media/shots/settings/particles.png Parameters Parameter Default Min Max Default modulation field strength 3.2 0 10 Bass ×0.3 Squared , 50 ms field scale 0.8 0.1 2 — field speed 0.35 0 3 Mid ×0.15, 120 ms drag 0.8 0 6 — burst 2.5 0 10 — attractor radius 1.6 0.2 5 Bass ×0.04, 30 ms attractor strength 0.8 0 5 — spin 0.25 2 2 — particle size 0.006 0.001 0.05 — brightness 0.5 0 4 Rms ×0.08 hue 0.6 0 1 Centroid ×0.25, 400 ms color spread 0.8 0 3 — orbit speed 0.06 1 1 — camera distance 5.5 2 14 — respawn rate 0.12 0 2 — streak 1 0 4 Flux ×0.15, 60 ms Tips Pair Onset / Beat with burst size for kick synced fireworks. Presence keeps empty rooms from sparkling when the PA is quiet. High trail + heavy bloom post can wash midtones — back off one of them. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/phosphor-crt.html",
+    "title": "PhosphorCRT",
+    "headings": [
+      "PhosphorCRT",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "PhosphorCRT Scene 9 · phosphor crt.rs Overview CRT waveform / spectrum with scan roll and barrel distortion. Amber terminal nostalgia for bass drones and modular sequences. Visual Demo clip audio above the silence / presence gate and a still from the same pass: PhosphorCRT ../../media/shots/scenes/phosphor crt.png Settings Settings · PhosphorCRT ../../media/shots/settings/phosphor crt.png Parameters Parameter Default Min Max Default modulation wave amp 0.35 0 1.5 Bass ×0.2 Squared spectrum height 0.55 0 2 Mid ×0.15, 60 ms bloom 1.1 0 3 — barrel 0.18 0 0.6 — roll speed 0.25 0 2 — brightness 1 0 3 — hue 0.12 0 1 — scan weight 0.55 0 1.5 — Tips Bass / RMS drive beam brightness; High feeds noise snow. Amber terminal theme + scanlines post = full CRT stack. GlitchSlice transitions feel like channel changes. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/pigment-wash.html",
+    "title": "PigmentWash",
+    "headings": [
+      "PigmentWash",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "PigmentWash Scene 7 · pigment wash.rs Overview Watercolour bleed and paper tooth. Soft edges and organic pooling — gallery / documentary pacing rather than hard club flashes. Visual Demo clip audio above the silence / presence gate and a still from the same pass: PigmentWash ../../media/shots/scenes/pigment wash.png Settings Settings · PigmentWash ../../media/shots/settings/pigment wash.png Parameters Parameter Default Min Max Default modulation bleed 0.65 0 2 Mid ×0.15, 120 ms paper tooth 0.45 0 1.5 — splatter 0.8 0 2 Onset ×0.5 dry speed 0.35 0.05 2 — flow 0.5 0 2 Bass ×0.1 Squared brightness 1 0 3 — hue 0.08 0 1 — layers 3 1 6 — Tips Sustain and Mid feed pigment flow without hard onsets. Paper ink theme reinforces the illustration look. Edge ink post can turn washes into inked illustrations. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/plasma-ribbon.html",
+    "title": "PlasmaRibbon",
+    "headings": [
+      "PlasmaRibbon",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "PlasmaRibbon Scene 18 · plasma ribbon.rs Overview Flowing plasma ribbons with luminous edges. High energy wash for drops and synthesis solos. Visual Demo clip audio above the silence / presence gate and a still from the same pass: PlasmaRibbon ../../media/shots/scenes/plasma ribbon.png Settings Settings · PlasmaRibbon ../../media/shots/settings/plasma ribbon.png Parameters Parameter Default Min Max Default modulation ribbons 4 1 8 — amp 0.45 0.1 1.5 Bass ×0.25 Squared freq 2.2 0.5 6 Mid ×0.2, 60 ms thickness 0.7 0.2 2 — speed 0.6 0 3 Flux ×0.15 brightness 1.15 0 3 — hue 0.78 0 1 Centroid ×0.2, 300 ms glow 1.2 0 3 Onset ×0.2 Tips Bass thickness + High edge sparkle is a strong split. Ember theme warms the ribbons for fire side looks. LightLeak transitions match the energy. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/rain-glass.html",
+    "title": "RainGlass",
+    "headings": [
+      "RainGlass",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "RainGlass Scene 15 · rain glass.rs Overview Refractive rain streaks driven by highs. Wet window atmosphere for pads, vocals, and quiet intros. Visual Demo clip audio above the silence / presence gate and a still from the same pass: RainGlass ../../media/shots/scenes/rain glass.png Settings Settings · RainGlass ../../media/shots/settings/rain glass.png Parameters Parameter Default Min Max Default modulation density 0.55 0 1.5 High ×0.4, 70 ms speed 0.8 0.1 3 — refraction 0.45 0 1.5 Flux ×0.15 ripple 0.5 0 2 Onset ×0.3 blur glass 0.35 0 1 — brightness 1 0 3 — hue 0.55 0 1 — streak 1 0.3 3 — Tips High / Flatness feed droplet density and sparkle. Frost post doubles the wet glass illusion. Avoid heavy RGB split — refraction already warps colour. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/raymarch.html",
+    "title": "Raymarch",
+    "headings": [
+      "Raymarch",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Raymarch Scene 1 · raymarch.rs Overview Signed distance fractal worlds KIFS, Mandelbox, Menger raymarched in HDR. Deep spatial motion for long pads; fold and scale react strongly to bass and flux. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Raymarch ../../media/shots/scenes/raymarch.png Settings Settings · Raymarch ../../media/shots/settings/raymarch.png Parameters Parameter Default Min Max Default modulation fold angle A 0.62 0 3.14 Mid ×0.04, 150 ms fold angle B 1.1 0 3.14 BeatSine ×0.015 scale 2 1.2 3.2 Bass ×0.04 Squared , 60 ms offset 1 0.2 2 — iterations 8 2 14 — steps 96 24 200 — glow 1 0 4 Onset ×0.12 fog 0.35 0 2 — camera speed 0.15 1 1 — camera distance 2.5 1 9 — hue 0.5 0 1 Centroid ×0.25, 400 ms color spread 1 0 4 — band morph 0.35 0 1 — variant 0 0 2 — twist 0.15 0 2 — brightness 1 0 4 — Tips Use Bass on fold / scale for club floor weight. Lower step budget visuals come from softer camera speed, not more bloom. Flashy transitions GlitchSlice, Pixelate cut through dense SDF detail. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/sparse-lines.html",
+    "title": "SparseLines",
+    "headings": [
+      "SparseLines",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "SparseLines Scene 10 · sparse lines.rs Overview Minimal stroke field where RMS scales density. Negative space is the point — elegant for techno and modern classical. Visual Demo clip audio above the silence / presence gate and a still from the same pass: SparseLines ../../media/shots/scenes/sparse lines.png Settings Settings · SparseLines ../../media/shots/settings/sparse lines.png Parameters Parameter Default Min Max Default modulation density 0.45 0 1.5 Rms ×0.55 Squared , 80 ms length 0.55 0.1 2 — weight 0.8 0.1 3 — jitter 0.2 0 1 Flux ×0.15, 40 ms drift 0.25 0 2 — brightness 1 0 3 — hue 0.5 0 1 — angle 0.15 1 1 BeatSine ×0.05 Tips Keep post grain low so lines stay surgical. Mono steel theme preserves the industrial palette. Half / eighth beat mods add rhythmic tick without filling the frame. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/spore-field.html",
+    "title": "SporeField",
+    "headings": [
+      "SporeField",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "SporeField Scene 24 · spore field.rs Overview Floating spores with soft trails and burst events. Airborne organic particles — lighter than Particles nebula, more biological. Visual Demo clip audio above the silence / presence gate and a still from the same pass: SporeField ../../media/shots/scenes/spore field.png Settings Settings · SporeField ../../media/shots/settings/spore field.png Parameters Parameter Default Min Max Default modulation count 0.55 0.15 1.5 High ×0.3, 70 ms size 0.45 0.1 1.5 Bass ×0.15, 90 ms drift 0.5 0 2 Flux ×0.35, 50 ms burst 0.4 0 1.5 Beat ×0.55, 30 ms trail 0.5 0 2 — brightness 1.05 0 3 — hue 0.55 0 1 — spread 0.6 0.2 1.5 — Tips Onset bursts + High sparkle keep the air alive. Presence fades spores in quiet rooms. SpiralWipe transitions suit drifting fields. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/stained-shatter.html",
+    "title": "StainedShatter",
+    "headings": [
+      "StainedShatter",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "StainedShatter Scene 13 · stained shatter.rs Overview Voronoi stained glass that cracks on onset. Liturgical / nocturnal colour with sudden fracture events on hits. Visual Demo clip audio above the silence / presence gate and a still from the same pass: StainedShatter ../../media/shots/scenes/stained shatter.png Settings Settings · StainedShatter ../../media/shots/settings/stained shatter.png Parameters Parameter Default Min Max Default modulation cells 0.55 0.15 1.5 — crack 0.4 0 2 Onset ×0.55 glow 1 0 3 Bass ×0.15 Squared edge 1.1 0.2 3 — jitter 0.2 0 1 Flux ×0.1 brightness 1.05 0 3 — hue 0.15 0 1 — saturation 1.2 0 2 — Tips Onset crack amount is the hero mapping — protect it. Stained nocturne theme completes the window story. BurnAway transitions feel like melting glass. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/synth-horizon.html",
+    "title": "SynthHorizon",
+    "headings": [
+      "SynthHorizon",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "SynthHorizon Scene 5 · synth horizon.rs Overview Retro futurist perspective grid, sun disc, and chrome hills. Sunset / Miami energy for pads and arps — strong silhouette even at distance. Visual Demo clip audio above the silence / presence gate and a still from the same pass: SynthHorizon ../../media/shots/scenes/synth horizon.png Settings Settings · SynthHorizon ../../media/shots/settings/synth horizon.png Parameters Parameter Default Min Max Default modulation sun size 0.22 0.05 0.5 Bass ×0.12 Squared , 50 ms grid speed 0.55 0 3 BeatSine ×0.08 hill height 0.35 0 1 Mid ×0.15, 100 ms glow 1.2 0 3 — perspective 1.4 0.6 3 — brightness 1 0 3 — hue 0.85 0 1 — line weight 1 0.3 3 — Tips Sustain and LFO slow keep the horizon breathing between phrases. Theme miami night locks the palette without rewriting params. Beat flash post adds kick hits without changing the scene. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/tissue-veil.html",
+    "title": "TissueVeil",
+    "headings": [
+      "TissueVeil",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "TissueVeil Scene 25 · tissue veil.rs Overview Translucent membrane with subsurface scatter. Soft organic curtain for vocals and pads — intimate rather than stadium scale. Visual Demo clip audio above the silence / presence gate and a still from the same pass: TissueVeil ../../media/shots/scenes/tissue veil.png Settings Settings · TissueVeil ../../media/shots/settings/tissue veil.png Parameters Parameter Default Min Max Default modulation thickness 0.55 0.1 1.5 Sustain ×0.4, 100 ms undulate 0.5 0 1.5 LfoSlow ×0.25 scatter 0.6 0 2 Mid ×0.2, 80 ms veins 0.35 0 1.5 Flux ×0.2 opacity 0.7 0.1 1.5 Rms ×0.15, 60 ms brightness 1 0 3 — hue 0.18 0 1 Centroid ×0.2, 150 ms folds 0.45 0.1 1.5 — Tips Sustain / Mid feed thickness and scatter. Frost + soft bloom sell subsurface flesh without gore. Crossfade keeps the veil unbroken between scenes. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
+    "file": "scenes/topograph.html",
+    "title": "Topograph",
+    "headings": [
+      "Topograph",
+      "Overview",
+      "Visual",
+      "Settings",
+      "Parameters",
+      "Tips"
+    ],
+    "body": "Topograph Scene 12 · topograph.rs Overview Spectrum heightfield drawn as contour ridges. Readable “terrain from music” metaphor for analytical or ambient sets. Visual Demo clip audio above the silence / presence gate and a still from the same pass: Topograph ../../media/shots/scenes/topograph.png Settings Settings · Topograph ../../media/shots/settings/topograph.png Parameters Parameter Default Min Max Default modulation ridge density 0.7 0.1 2 Mid ×0.2, 80 ms height 0.55 0 2 Bass ×0.25 Squared levels 8 3 16 — warp 0.35 0 1.5 Flux ×0.15, 50 ms line weight 1 0.3 3 — brightness 1 0 3 — hue 0.42 0 1 Centroid ×0.2, 400 ms flow 0.3 0 2 — Tips Mid / Centroid carve ridge detail; Bass lifts overall relief. Topo mist theme softens the cartographic look. DiamondTile transitions rhyme with contour geometry. ← Scene catalog ../scenes.md · Transitions & post ../transitions and post.md"
+  },
+  {
     "file": "scenes.html",
     "title": "Scenes",
     "headings": [
       "Scenes",
-      "Usage",
-      "Shots"
+      "Catalog",
+      "Gallery",
+      "[Particles](scenes/particles.md)",
+      "[Raymarch](scenes/raymarch.md)",
+      "[Geometry](scenes/geometry.md)",
+      "[Feedback](scenes/feedback.md)",
+      "[GlitchField](scenes/glitch-field.md)",
+      "[SynthHorizon](scenes/synth-horizon.md)",
+      "[LiminalRooms](scenes/liminal-rooms.md)",
+      "[PigmentWash](scenes/pigment-wash.md)",
+      "[CelMesh](scenes/cel-mesh.md)",
+      "[PhosphorCRT](scenes/phosphor-crt.md)",
+      "[SparseLines](scenes/sparse-lines.md)",
+      "[HyperFold](scenes/hyper-fold.md)",
+      "[Topograph](scenes/topograph.md)",
+      "[StainedShatter](scenes/stained-shatter.md)",
+      "[HelixWeave](scenes/helix-weave.md)",
+      "[RainGlass](scenes/rain-glass.md)",
+      "[Constellation](scenes/constellation.md)",
+      "[OrigamiFold](scenes/origami-fold.md)",
+      "[PlasmaRibbon](scenes/plasma-ribbon.md)",
+      "[MirrorAbyss](scenes/mirror-abyss.md)",
+      "[Corrosion](scenes/corrosion.md)",
+      "[Mitosis](scenes/mitosis.md)",
+      "[Mycelium](scenes/mycelium.md)",
+      "[Capillary](scenes/capillary.md)",
+      "[SporeField](scenes/spore-field.md)",
+      "[TissueVeil](scenes/tissue-veil.md)",
+      "Usage"
     ],
-    "body": "Scenes Twenty six GPU scenes. Each implements the shared Scene trait and reads AudioUniform + time. Name Feel 0 Particles Curl noise particles + onset bursts 1 Raymarch KIFS / Mandelbox / Menger SDF worlds 2 Geometry Displaced icosphere + spectrogram normals 3 Feedback Ping pong HDR warp / kaleido / spectrum paint 4 GlitchField Block scramble, RGB split, datamosh 5 SynthHorizon Perspective grid, sun disc, chrome hills 6 LiminalRooms Empty fluorescent corridors presence → dark 7 PigmentWash Watercolour bleed / paper tooth 8 CelMesh Soft blobs with cel bands + ink 9 PhosphorCRT CRT wave/spectrum, scan roll, barrel 10 SparseLines Minimal stroke field; RMS scales density 11 HyperFold 4D projected non Euclidean folds 12 Topograph Spectrum heightfield contour ridges 13 StainedShatter Voronoi glass that cracks on onset 14 HelixWeave Double helix twisted by flux 15 RainGlass Refractive rain from highs 16 Constellation Star field with mid energy links 17 OrigamiFold Paper crease planes on beat 18 PlasmaRibbon Flowing plasma ribbons 19 MirrorAbyss Recursive mirror tunnel 20 Corrosion Rust pits / acid veins eating a metal plate 21 Mitosis Soft cells pinching and splitting on onset 22 Mycelium Branching hyphae network across dark field 23 Capillary Vein tree with beat pulsed flow 24 SporeField Floating spores with soft trails / bursts 25 TissueVeil Translucent membrane, subsurface scatter Usage Live: cycle scenes from Control, keys, or timeline cues. Offline: pick a look via preset RON, or scene 20 … 25 . Transitions: see Transitions & post transitions and post.md . Shots Screenshots after scripts/build docs media.sh : Particles / nebula ../media/shots/particles nebula.png SynthHorizon ../media/shots/synth horizon.png GlitchField ../media/shots/glitch field.png HyperFold ../media/shots/hyperfold.png PhosphorCRT ../media/shots/phosphor crt.png SparseLines ../media/shots/sparse lines.png Full motion clips: Showcase showcase.md ."
+    "body": "Scenes Twenty six GPU scenes. Each implements the shared Scene trait and reads AudioUniform + time. Open a page for the demo video, hero still grabbed while audio is above the silence / presence gate , settings card, and full parameter table. Catalog Scene Feel Manual 0 Particles scenes/particles.md Curl noise particles + onset bursts Open scenes/particles.md 1 Raymarch scenes/raymarch.md KIFS / Mandelbox / Menger SDF worlds Open scenes/raymarch.md 2 Geometry scenes/geometry.md Displaced icosphere + spectrogram normals Open scenes/geometry.md 3 Feedback scenes/feedback.md Ping pong HDR warp / kaleido / spectrum paint Open scenes/feedback.md 4 GlitchField scenes/glitch field.md Block scramble, RGB split, datamosh Open scenes/glitch field.md 5 SynthHorizon scenes/synth horizon.md Perspective grid, sun disc, chrome hills Open scenes/synth horizon.md 6 LiminalRooms scenes/liminal rooms.md Empty fluorescent corridors presence → dark Open scenes/liminal rooms.md 7 PigmentWash scenes/pigment wash.md Watercolour bleed / paper tooth Open scenes/pigment wash.md 8 CelMesh scenes/cel mesh.md Soft blobs with cel bands + ink Open scenes/cel mesh.md 9 PhosphorCRT scenes/phosphor crt.md CRT wave/spectrum, scan roll, barrel Open scenes/phosphor crt.md 10 SparseLines scenes/sparse lines.md Minimal stroke field; RMS scales density Open scenes/sparse lines.md 11 HyperFold scenes/hyper fold.md 4D projected non Euclidean folds Open scenes/hyper fold.md 12 Topograph scenes/topograph.md Spectrum heightfield contour ridges Open scenes/topograph.md 13 StainedShatter scenes/stained shatter.md Voronoi glass that cracks on onset Open scenes/stained shatter.md 14 HelixWeave scenes/helix weave.md Double helix twisted by flux Open scenes/helix weave.md 15 RainGlass scenes/rain glass.md Refractive rain from highs Open scenes/rain glass.md 16 Constellation scenes/constellation.md Star field with mid energy links Open scenes/constellation.md 17 OrigamiFold scenes/origami fold.md Paper crease planes on beat Open scenes/origami fold.md 18 PlasmaRibbon scenes/plasma ribbon.md Flowing plasma ribbons Open scenes/plasma ribbon.md 19 MirrorAbyss scenes/mirror abyss.md Recursive mirror tunnel Open scenes/mirror abyss.md 20 Corrosion scenes/corrosion.md Rust pits / acid veins eating a metal plate Open scenes/corrosion.md 21 Mitosis scenes/mitosis.md Soft cells pinching and splitting on onset Open scenes/mitosis.md 22 Mycelium scenes/mycelium.md Branching hyphae network across dark field Open scenes/mycelium.md 23 Capillary scenes/capillary.md Vein tree with beat pulsed flow Open scenes/capillary.md 24 SporeField scenes/spore field.md Floating spores with soft trails / bursts Open scenes/spore field.md 25 TissueVeil scenes/tissue veil.md Translucent membrane, subsurface scatter Open scenes/tissue veil.md Gallery Particles scenes/particles.md Curl noise particles + onset bursts Particles ../media/shots/scenes/particles.png Raymarch scenes/raymarch.md KIFS / Mandelbox / Menger SDF worlds Raymarch ../media/shots/scenes/raymarch.png Geometry scenes/geometry.md Displaced icosphere + spectrogram normals Geometry ../media/shots/scenes/geometry.png Feedback scenes/feedback.md Ping pong HDR warp / kaleido / spectrum paint Feedback ../media/shots/scenes/feedback.png GlitchField scenes/glitch field.md Block scramble, RGB split, datamosh GlitchField ../media/shots/scenes/glitch field.png SynthHorizon scenes/synth horizon.md Perspective grid, sun disc, chrome hills SynthHorizon ../media/shots/scenes/synth horizon.png LiminalRooms scenes/liminal rooms.md Empty fluorescent corridors presence → dark LiminalRooms ../media/shots/scenes/liminal rooms.png PigmentWash scenes/pigment wash.md Watercolour bleed / paper tooth PigmentWash ../media/shots/scenes/pigment wash.png CelMesh scenes/cel mesh.md Soft blobs with cel bands + ink CelMesh ../media/shots/scenes/cel mesh.png PhosphorCRT scenes/phosphor crt.md CRT wave/spectrum, scan roll, barrel PhosphorCRT ../media/shots/scenes/phosphor crt.png SparseLines scenes/sparse lines.md Minimal stroke field; RMS scales density SparseLines ../media/shots/scenes/sparse lines.png HyperFold scenes/hyper fold.md 4D projected non Euclidean folds HyperFold ../media/shots/scenes/hyper fold.png Topograph scenes/topograph.md Spectrum heightfield contour ridges Topograph ../media/shots/scenes/topograph.png StainedShatter scenes/stained shatter.md Voronoi glass that cracks on onset StainedShatter ../media/shots/scenes/stained shatter.png HelixWeave scenes/helix weave.md Double helix twisted by flux HelixWeave ../media/shots/scenes/helix weave.png RainGlass scenes/rain glass.md Refractive rain from highs RainGlass ../media/shots/scenes/rain glass.png Constellation scenes/constellation.md Star field with mid energy links Constellation ../media/shots/scenes/constellation.png OrigamiFold scenes/origami fold.md Paper crease planes on beat OrigamiFold ../media/shots/scenes/origami fold.png PlasmaRibbon scenes/plasma ribbon.md Flowing plasma ribbons PlasmaRibbon ../media/shots/scenes/plasma ribbon.png MirrorAbyss scenes/mirror abyss.md Recursive mirror tunnel MirrorAbyss ../media/shots/scenes/mirror abyss.png Corrosion scenes/corrosion.md Rust pits / acid veins eating a metal plate Corrosion ../media/shots/scenes/corrosion.png Mitosis scenes/mitosis.md Soft cells pinching and splitting on onset Mitosis ../media/shots/scenes/mitosis.png Mycelium scenes/mycelium.md Branching hyphae network across dark field Mycelium ../media/shots/scenes/mycelium.png Capillary scenes/capillary.md Vein tree with beat pulsed flow Capillary ../media/shots/scenes/capillary.png SporeField scenes/spore field.md Floating spores with soft trails / bursts SporeField ../media/shots/scenes/spore field.png TissueVeil scenes/tissue veil.md Translucent membrane, subsurface scatter TissueVeil ../media/shots/scenes/tissue veil.png Usage Live: cycle scenes from Control, keys, or timeline cues. Offline: pick a look via preset RON, or scene 0 … 25 . Transitions & grade: Transitions & post transitions and post.md . Curated longer clips: Showcase showcase.md ."
   },
   {
     "file": "shortcuts.html",
@@ -101,20 +467,25 @@
       "HyperFold — violet",
       "PhosphorCRT — amber",
       "SparseLines — steel",
+      "LiminalRooms — mono",
+      "PigmentWash — paper",
+      "CelMesh — sunset",
       "Synth audio cast"
     ],
-    "body": "Showcase Clips below are offline rendered with synthesized audio scripts/gen showcase audio.py and spectrane render . Regenerate with ./scripts/build docs media.sh . Particles — nebula silk Audio: full mix.wav / kick pulse.wav · Preset: 01 nebula silk SynthHorizon — Miami Audio: pad swell.wav · Preset: 10 miami horizon GlitchField — signal Audio: noise glitch.wav · Preset: 09 glitch signal HyperFold — violet Audio: melody arp.wav · Preset: 16 hyper violet PhosphorCRT — amber Audio: bass drone.wav · Preset: 14 amber crt SparseLines — steel Audio: bass drone.wav · Preset: 15 sparse steel Synth audio cast File Character kick pulse.wav 4 on floor + hats bass drone.wav Low sine + AM melody arp.wav A minor arp noise glitch.wav Filtered bursts pad swell.wav Soft chord swell full mix.wav Layered hero bed All under docs/media/audio/ ."
+    "body": "Showcase Clips below are offline rendered with synthesized audio scripts/gen showcase audio.py and spectrane render . Regenerate with ./scripts/build docs media.sh . Every scene also has a shorter demo clip on its manual page scenes.md and in the gallery there , with a still grabbed while the demo audio is above the silence / presence gate. Particles — nebula silk Audio: full mix.wav / kick pulse.wav · Preset: 01 nebula silk SynthHorizon — Miami Audio: pad swell.wav · Preset: 10 miami horizon GlitchField — signal Audio: noise glitch.wav · Preset: 09 glitch signal HyperFold — violet Audio: melody arp.wav · Preset: 16 hyper violet PhosphorCRT — amber Audio: bass drone.wav · Preset: 14 amber crt SparseLines — steel Audio: bass drone.wav · Preset: 15 sparse steel LiminalRooms — mono Audio: pad swell.wav · Preset: 11 liminal mono PigmentWash — paper Audio: pad swell.wav · Preset: 12 pigment paper CelMesh — sunset Audio: kick pulse.wav · Preset: 13 cel sunset Synth audio cast File Character kick pulse.wav 4 on floor + hats bass drone.wav Low sine + AM melody arp.wav A minor arp noise glitch.wav Filtered bursts pad swell.wav Soft chord swell full mix.wav Layered hero bed All under docs/media/audio/ ."
   },
   {
     "file": "transitions-and-post.html",
     "title": "Transitions & post",
     "headings": [
       "Transitions & post",
-      "Transitions (16)",
-      "Post FX bank",
+      "Post FX",
+      "Post tips",
+      "Transitions",
+      "Transition tips",
       "Tips"
     ],
-    "body": "Transitions & post Transitions 16 Crossfades between scenes use TransitionStyle and shaders/mix.wgsl . Style Character Crossfade Linear blend WipeLeft / WipeRight Hard directional wipe WipeUp / WipeDown Vertical wipe CircleIn / CircleOut Radial iris Pixelate Block dissolve GlitchCut Tear / RGB offset cut ZoomBlur Motion zoom mix FlashWhite / FlashBlack Strobe flash SlideLeft / SlideRight Sliding panels MorphNoise Noise driven morph SoftLight Soft light composite mix Drive from the Timeline panel or project cues. Duration and style are per cue. Post FX bank PostSettings → shaders/post.wgsl after mix: Bloom / threshold / intensity Grain / vignette Chromatic aberration Glitch strip block, tear, RGB split — shares language with GlitchField Colour grade / lift gamma gain style knobs where exposed Post is a layer on top of any scene , independent of preset colours themes layer similarly — see Presets & themes presets and themes.md . Tips Heavy glitch post + GlitchField scene = stacked digital look; dial one down for clarity. Flash transitions pair well with kick driven cues beat / transient sources ."
+    "body": "Transitions & post Post FX Post FX run after scene mix in shaders/post.wgsl . Nineteen knobs cover grade exposure, contrast, saturation , bloom, optical effects, and stylistic overlays glitch, scanlines, kaleidoscope, frost . Defaults favour luminous HDR looks; stylistic knobs start at zero so scenes read clean until you push them. Post FX settings ../media/shots/settings/post.png Control Default Min Max What it does exposure 1 0.1 4 Overall output exposure after tonemap. contrast 0.25 0 1 Midtone contrast pivot. bloom 0.9 0 3 HDR bloom mix after the mip pyramid. saturation 1.1 0 2 Colour saturation after grade. bloom threshold 0.8 0 4 Luma threshold that feeds bloom. chromatic 0.6 0 3 Beat linked chromatic aberration. bloom knee 0.6 0 1 Soft knee around the bloom threshold. vignette 0.5 0 1.5 Edge darkening. bloom radius 1 0.2 2 Bloom filter spread. grain 0.2 0 1.5 Film grain overlay. beat flash 0.15 0 1 Exposure kick on tracked beats. glitch 0 0 1 Block RGB offsets and row tear also reacts to flux . scanlines 0 0 1 CRT horizontal scanlines. posterize 0 0 1 Colour banding amount. rgb split 0 0 1 Static RGB channel separation. kaleidoscope 0 0 1 Segmented kaleidoscope fold. edge ink 0 0 1 Sobel ink outline mix. swirl 0 0 1 Radial swirl warp around centre. frost 0 0 1 Soft frost / diffusion haze. Post tips Dial bloom threshold / knee before raising bloom amount — avoids milky midtones. Scene glitch + post glitch stack; prefer one source of tear. Themes adjust post saturation/contrast lightly without rewriting these knobs. Transitions Sixteen TransitionStyle variants in shaders/mix.wgsl . Cue duration, style, and optional on beat trigger from Timeline / project settings. Prefer styles that echo the leaving or entering look warp → ZoomBlur, CRT → GlitchSlice . Transition styles ../media/shots/settings/transitions.png Style Control label Character 0 Crossfade Crossfade Smooth linear blend — the neutral default between any two looks. 1 Dissolve Noise dissolve FBM noise edge with spectral glow; organic and forgiving. 2 Radial Spectral radial Spectral radial wipe — energy expands from centre. 3 LumaKey Luma key Bright parts of A reveal B; great when A has hot highlights. 4 GlitchSlice Glitch slice Horizontal band offsets and RGB tear — digital cut language. 5 LightLeak Light leak Warm side wipe with flare; cinematic / sunset friendly. 6 Pixelate Pixelate Resolution crush then reveal; game / VHS adjacent. 7 ZoomBlur Zoom blur Radial zoom blur dissolve; continues tunnel / warp motion. 8 Iris Iris Circular iris wipe; classic and calm. 9 ChromaSwipe Chroma swipe Staggered R/G/B channel wipe; soft chromatic drama. 10 SpiralWipe Spiral wipe Angle + radius spiral reveal; busy but distinctive. 11 MirrorFlip Mirror flip Hinged horizontal mirror flip; origami / symmetry rhyme. 12 BurnAway Burn away Ember noise eats A into B; fire and corrosion adjacent. 13 WaveRipple Wave ripple Concentric wave dissolve; water and rain rhyme. 14 DiamondTile Diamond tile Delayed diamond grid flip; geometric / topo adjacent. 15 FilmStrip Film strip Vertical frame slide with film bars; editorial / trailer cuts. Transition tips On beat transitions land cleaner when Beat confidence is high. Short durations 0.4–0.8s for club cuts; 1.5–3s for ambient morphs. SpiralWipe / DiamondTile are busy — avoid stacking with heavy post kaleidoscope. Tips Heavy glitch post + GlitchField scene = stacked digital look; dial one down for clarity. Drive cues from the Timeline panel; duration and style are per cue. Themes layer colour without rewriting post knobs — see Presets & themes presets and themes.md ."
   },
   {
     "file": "video-matte.html",

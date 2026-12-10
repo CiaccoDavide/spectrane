@@ -128,6 +128,13 @@ fn hash21(p: vec2<f32>) -> f32 {
     return hash11(q.x * 1597334677u ^ pcg(q.y));
 }
 
+/// Two independent hashes of a cell for three PCG rounds (vs four via hash21 twice).
+fn hash22(p: vec2<f32>) -> vec2<f32> {
+    let q = vec2<u32>(vec2<i32>(floor(p)));
+    let a = pcg(q.x * 1597334677u ^ pcg(q.y));
+    return vec2<f32>(f32(a), f32(pcg(a))) / 4294967295.0;
+}
+
 fn hash3(p: vec3<f32>) -> f32 {
     let q = vec3<u32>(vec3<i32>(floor(p)));
     return hash11(pcg(q.x) ^ pcg(q.y * 1597334677u) ^ pcg(q.z * 3812015801u));

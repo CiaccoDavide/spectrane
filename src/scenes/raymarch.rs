@@ -2,12 +2,10 @@ use anyhow::Result;
 use bytemuck::{Pod, Zeroable};
 use glam::Vec3;
 
+use super::fs_core::FsCore;
 use super::{FrameCtx, Scene, pack_params};
 use crate::audio::AudioFeatures;
 use crate::modulation::{Curve, ModSlot, ModSource, ParamSet};
-use crate::render::pipeline;
-use crate::render::shaders::validated;
-use crate::render::targets::HDR_FORMAT;
 
 const CAMERA_SPEED: usize = 8;
 const CAMERA_DIST: usize = 9;
@@ -25,10 +23,7 @@ struct RayUniform {
 
 pub struct Raymarch {
     params: ParamSet,
-    layout: wgpu::BindGroupLayout,
-    bind_group: wgpu::BindGroup,
-    uniform: wgpu::Buffer,
-    pipeline: wgpu::RenderPipeline,
+    core: FsCore,
     cam_angle: f32,
     morph_time: f32,
     zoom_kick: f32,
@@ -59,25 +54,8 @@ impl Raymarch {
             .add("twist", 0.15, 0.0, 2.0)
             .add("brightness", 1.0, 0.0, 4.0);
 
-        let layout = ctx.device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-            label: Some("raymarch"),
-            entries: &[pipeline::uniform_entry(0, wgpu::ShaderStages::FRAGMENT)],
-        });
-        let uniform = pipeline::uniform_buffer(ctx.device, "raymarch", std::mem::size_of::<RayUniform>() as u64);
-        let bind_group = ctx.device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some("raymarch"),
-            layout: &layout,
-            entries: &[wgpu::BindGroupEntry { binding: 0, resource: uniform.as_entire_binding() }],
-        });
-        let pipeline = Self::build(ctx, &layout, false)?;
-        Ok(Self { params, layout, bind_group, uniform, pipeline, cam_angle: 0.0, morph_time: 0.0, zoom_kick: 0.0 })
-    }
-
-    fn build(ctx: &FrameCtx, layout: &wgpu::BindGroupLayout, strict: bool) -> Result<wgpu::RenderPipeline> {
-        let d = ctx.device;
-        let module = if strict { ctx.shaders.module_strict(d, "raymarch.wgsl")? } else { ctx.shaders.module(d, "raymarch.wgsl")? };
-        let pl = pipeline::layout(d, "raymarch", &[&ctx.globals.layout, layout]);
-        validated(d, || pipeline::fullscreen(d, "raymarch", &module, "fs_main", &pl, HDR_FORMAT, None))
+        let core = FsCore::new(ctx, "raymarch.wgsl", "raymarch", std::mem::size_of::<RayUniform>() as u64)?.with_scale(ctx, 0.7)?;
+        Ok(Self { params, core, cam_angle: 0.0, morph_time: 0.0, zoom_kick: 0.0 })
     }
 }
 
@@ -91,8 +69,7 @@ impl Scene for Raymarch {
     }
 
     fn reload(&mut self, ctx: &FrameCtx) -> Result<()> {
-        self.pipeline = Self::build(ctx, &self.layout, true)?;
-        Ok(())
+        self.core.reload(ctx)
     }
 
     fn update(&mut self, ctx: &FrameCtx, f: &AudioFeatures) {
@@ -116,14 +93,10 @@ impl Scene for Raymarch {
             cam_up: [up.x, up.y, up.z, 0.0],
             misc: [self.morph_time, 1.8, 0.0, 0.0],
         };
-        ctx.queue.write_buffer(&self.uniform, 0, bytemuck::bytes_of(&u));
+        self.core.write(ctx.queue, bytemuck::bytes_of(&u));
     }
 
     fn render(&mut self, ctx: &FrameCtx, enc: &mut wgpu::CommandEncoder, target: &wgpu::TextureView) {
-        let mut pass = pipeline::pass(enc, "raymarch", target, Some(wgpu::Color::BLACK));
-        pass.set_pipeline(&self.pipeline);
-        pass.set_bind_group(0, &ctx.globals.bind_group, &[]);
-        pass.set_bind_group(1, &self.bind_group, &[]);
-        pass.draw(0..3, 0..1);
+        self.core.draw(ctx, enc, target);
     }
 }

@@ -5,7 +5,9 @@
   const list = document.getElementById("result-list");
   if (!q || !results || !list) return;
   let index = [];
-  fetch("search-index.json").then(r => r.json()).then(data => { index = data; }).catch(() => {});
+  const indexUrl = q.getAttribute("data-index") || "search-index.json";
+  const base = indexUrl.replace(/search-index\.json$/, "");
+  fetch(indexUrl).then(r => r.json()).then(data => { index = data; }).catch(() => {});
   function run() {
     const term = (q.value || "").trim().toLowerCase();
     if (term.length < 2) {
@@ -25,7 +27,7 @@
     }
     list.innerHTML = hits.map(h => {
       const snip = (h.headings.find(x => x.toLowerCase().includes(term)) || h.title);
-      return "<li><a href=\"" + h.file + "\"><strong>" + escapeHtml(h.title) + "</strong></a> — " + escapeHtml(snip) + "</li>";
+      return "<li><a href=\"" + base + h.file + "\"><strong>" + escapeHtml(h.title) + "</strong></a> — " + escapeHtml(snip) + "</li>";
     }).join("");
   }
   function escapeHtml(s) {

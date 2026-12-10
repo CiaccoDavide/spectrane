@@ -6,6 +6,7 @@ pub mod feedback;
 pub mod fs_core;
 pub mod geometry;
 pub mod glitch_field;
+pub mod glow;
 pub mod helix_weave;
 pub mod hyper_fold;
 pub mod liminal_rooms;
@@ -49,6 +50,8 @@ pub struct FrameCtx<'a> {
     pub dt: f32,
     pub frame: u64,
     pub size: (u32, u32),
+    /// Offline/export renders: scenes must not trade resolution for speed.
+    pub full_res: bool,
 }
 
 impl FrameCtx<'_> {

@@ -1,0 +1,3386 @@
+{
+  "scenes": [
+    {
+      "id": 0,
+      "module": "particles",
+      "name": "Particles",
+      "slug": "particles",
+      "feel": "Curl-noise particles + onset bursts",
+      "preset": "01-nebula-silk.ron",
+      "params": [
+        {
+          "name": "field strength",
+          "default": 3.2,
+          "min": 0.0,
+          "max": 10.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Squared",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "field scale",
+          "default": 0.8,
+          "min": 0.1,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "field speed",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 120.0
+            }
+          ]
+        },
+        {
+          "name": "drag",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 6.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "burst",
+          "default": 2.5,
+          "min": 0.0,
+          "max": 10.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "attractor radius",
+          "default": 1.6,
+          "min": 0.2,
+          "max": 5.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.04,
+              "curve": "Linear",
+              "smooth_ms": 30.0
+            }
+          ]
+        },
+        {
+          "name": "attractor strength",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 5.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "spin",
+          "default": 0.25,
+          "min": -2.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "particle size",
+          "default": 0.006,
+          "min": 0.001,
+          "max": 0.05,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.08,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "hue",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 400.0
+            }
+          ]
+        },
+        {
+          "name": "color spread",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "orbit speed",
+          "default": 0.06,
+          "min": -1.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "camera distance",
+          "default": 5.5,
+          "min": 2.0,
+          "max": 14.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "respawn rate",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "streak",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "module": "raymarch",
+      "name": "Raymarch",
+      "slug": "raymarch",
+      "feel": "KIFS / Mandelbox / Menger SDF worlds",
+      "preset": "02-mandelbox-pulse.ron",
+      "params": [
+        {
+          "name": "fold angle A",
+          "default": 0.62,
+          "min": 0.0,
+          "max": 3.14,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.04,
+              "curve": "Linear",
+              "smooth_ms": 150.0
+            }
+          ]
+        },
+        {
+          "name": "fold angle B",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.14,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.015,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "scale",
+          "default": 2.0,
+          "min": 1.2,
+          "max": 3.2,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.04,
+              "curve": "Squared",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "offset",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "iterations",
+          "default": 8.0,
+          "min": 2.0,
+          "max": 14.0,
+          "integer": true,
+          "mods": []
+        },
+        {
+          "name": "steps",
+          "default": 96.0,
+          "min": 24.0,
+          "max": 200.0,
+          "integer": true,
+          "mods": []
+        },
+        {
+          "name": "glow",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.12,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "fog",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "camera speed",
+          "default": 0.15,
+          "min": -1.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "camera distance",
+          "default": 2.5,
+          "min": 1.0,
+          "max": 9.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 400.0
+            }
+          ]
+        },
+        {
+          "name": "color spread",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "band morph",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "variant",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": true,
+          "mods": []
+        },
+        {
+          "name": "twist",
+          "default": 0.15,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "module": "geometry",
+      "name": "Geometry",
+      "slug": "geometry",
+      "feel": "Displaced icosphere + spectrogram normals",
+      "preset": "05-autopilot-set.ron",
+      "params": [
+        {
+          "name": "rotation speed",
+          "default": 0.15,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "noise amount",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Squared",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "noise frequency",
+          "default": 1.6,
+          "min": 0.3,
+          "max": 6.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "noise speed",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "spectrum amount",
+          "default": 0.28,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "scale",
+          "default": 1.0,
+          "min": 0.4,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Beat",
+              "source_arg": null,
+              "amount": 0.04,
+              "curve": "Linear",
+              "smooth_ms": 40.0
+            }
+          ]
+        },
+        {
+          "name": "hue",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 400.0
+            }
+          ]
+        },
+        {
+          "name": "iridescence",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "emission",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "fresnel power",
+          "default": 2.5,
+          "min": 0.5,
+          "max": 8.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "aura",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "High",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "camera distance",
+          "default": 4.2,
+          "min": 2.0,
+          "max": 9.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "beat kick",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "facets",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "twist",
+          "default": 0.3,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "background glow",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "module": "feedback",
+      "name": "Feedback",
+      "slug": "feedback",
+      "feel": "Ping-pong HDR warp / kaleido / spectrum paint",
+      "preset": "04-kaleido-ink.ron",
+      "params": [
+        {
+          "name": "zoom",
+          "default": 0.8,
+          "min": -3.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.12,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "rotate",
+          "default": 0.35,
+          "min": -3.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.04,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "flow",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 6.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.1,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "flow scale",
+          "default": 3.0,
+          "min": 0.5,
+          "max": 12.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "decay",
+          "default": 0.955,
+          "min": 0.8,
+          "max": 0.995,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue drift",
+          "default": 0.4,
+          "min": -3.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "ring radius",
+          "default": 0.22,
+          "min": 0.03,
+          "max": 0.6,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.03,
+              "curve": "Linear",
+              "smooth_ms": 30.0
+            }
+          ]
+        },
+        {
+          "name": "ring amount",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "wave amount",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "kaleido segments",
+          "default": 6.0,
+          "min": 0.0,
+          "max": 16.0,
+          "integer": true,
+          "mods": []
+        },
+        {
+          "name": "onset kick",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "saturation",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "invert flash",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 500.0
+            }
+          ]
+        },
+        {
+          "name": "ink width",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 5.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "module": "glitch_field",
+      "name": "GlitchField",
+      "slug": "glitch-field",
+      "feel": "Block scramble, RGB split, datamosh",
+      "preset": "09-glitch-signal.ron",
+      "params": [
+        {
+          "name": "block size",
+          "default": 0.45,
+          "min": 0.05,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "rgb split",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 40.0
+            }
+          ]
+        },
+        {
+          "name": "scramble",
+          "default": 0.7,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.4,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "trail",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "noise",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.1,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 300.0
+            }
+          ]
+        },
+        {
+          "name": "density",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "module": "synth_horizon",
+      "name": "SynthHorizon",
+      "slug": "synth-horizon",
+      "feel": "Perspective grid, sun disc, chrome hills",
+      "preset": "10-miami-horizon.ron",
+      "params": [
+        {
+          "name": "sun size",
+          "default": 0.22,
+          "min": 0.05,
+          "max": 0.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.12,
+              "curve": "Squared",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "grid speed",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.08,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "hill height",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 100.0
+            }
+          ]
+        },
+        {
+          "name": "glow",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "perspective",
+          "default": 1.4,
+          "min": 0.6,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.85,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "line weight",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "module": "liminal_rooms",
+      "name": "LiminalRooms",
+      "slug": "liminal-rooms",
+      "feel": "Empty fluorescent corridors (presence \u2192 dark)",
+      "preset": "11-liminal-mono.ron",
+      "params": [
+        {
+          "name": "corridor width",
+          "default": 1.4,
+          "min": 0.6,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "walk speed",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "light flicker",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "fog",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "door density",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "ceiling height",
+          "default": 1.2,
+          "min": 0.6,
+          "max": 2.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "steps",
+          "default": 64.0,
+          "min": 24.0,
+          "max": 120.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "module": "pigment_wash",
+      "name": "PigmentWash",
+      "slug": "pigment-wash",
+      "feel": "Watercolour bleed / paper tooth",
+      "preset": "12-pigment-paper.ron",
+      "params": [
+        {
+          "name": "bleed",
+          "default": 0.65,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 120.0
+            }
+          ]
+        },
+        {
+          "name": "paper tooth",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "splatter",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.5,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "dry speed",
+          "default": 0.35,
+          "min": 0.05,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "flow",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.1,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.08,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "layers",
+          "default": 3.0,
+          "min": 1.0,
+          "max": 6.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "module": "cel_mesh",
+      "name": "CelMesh",
+      "slug": "cel-mesh",
+      "feel": "Soft blobs with cel bands + ink",
+      "preset": "13-cel-sunset.ron",
+      "params": [
+        {
+          "name": "displace",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "bands",
+          "default": 4.0,
+          "min": 2.0,
+          "max": 8.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "ink width",
+          "default": 1.2,
+          "min": 0.3,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "fill",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "orbit",
+          "default": 0.4,
+          "min": -2.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.05,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.08,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "blob count",
+          "default": 3.0,
+          "min": 1.0,
+          "max": 5.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "steps",
+          "default": 72.0,
+          "min": 24.0,
+          "max": 140.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "module": "phosphor_crt",
+      "name": "PhosphorCRT",
+      "slug": "phosphor-crt",
+      "feel": "CRT wave/spectrum, scan roll, barrel",
+      "preset": "14-amber-crt.ron",
+      "params": [
+        {
+          "name": "wave amp",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "spectrum height",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "bloom",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "barrel",
+          "default": 0.18,
+          "min": 0.0,
+          "max": 0.6,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "roll speed",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.12,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "scan weight",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "module": "sparse_lines",
+      "name": "SparseLines",
+      "slug": "sparse-lines",
+      "feel": "Minimal stroke field; RMS scales density",
+      "preset": "15-sparse-steel.ron",
+      "params": [
+        {
+          "name": "density",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.55,
+              "curve": "Squared",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "weight",
+          "default": 0.8,
+          "min": 0.1,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "jitter",
+          "default": 0.2,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 40.0
+            }
+          ]
+        },
+        {
+          "name": "drift",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "angle",
+          "default": 0.15,
+          "min": -1.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.05,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "module": "hyper_fold",
+      "name": "HyperFold",
+      "slug": "hyper-fold",
+      "feel": "4D-projected non-Euclidean folds",
+      "preset": "16-hyper-violet.ron",
+      "params": [
+        {
+          "name": "fold",
+          "default": 1.1,
+          "min": 0.2,
+          "max": 2.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "twist",
+          "default": 0.7,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "w4",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.18,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "glow",
+          "default": 1.3,
+          "min": 0.0,
+          "max": 4.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "fog",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "orbit",
+          "default": 0.25,
+          "min": -1.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.7,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "iters",
+          "default": 8.0,
+          "min": 3.0,
+          "max": 14.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "steps",
+          "default": 80.0,
+          "min": 24.0,
+          "max": 160.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "module": "topograph",
+      "name": "Topograph",
+      "slug": "topograph",
+      "feel": "Spectrum heightfield contour ridges",
+      "preset": "17-topo-ridge.ron",
+      "params": [
+        {
+          "name": "ridge density",
+          "default": 0.7,
+          "min": 0.1,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "height",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "levels",
+          "default": 8.0,
+          "min": 3.0,
+          "max": 16.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "warp",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "line weight",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.42,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 400.0
+            }
+          ]
+        },
+        {
+          "name": "flow",
+          "default": 0.3,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "module": "stained_shatter",
+      "name": "StainedShatter",
+      "slug": "stained-shatter",
+      "feel": "Voronoi glass that cracks on onset",
+      "preset": "18-stained-pulse.ron",
+      "params": [
+        {
+          "name": "cells",
+          "default": 0.55,
+          "min": 0.15,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "crack",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.55,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "glow",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "edge",
+          "default": 1.1,
+          "min": 0.2,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "jitter",
+          "default": 0.2,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.1,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.05,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.15,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "saturation",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "module": "helix_weave",
+      "name": "HelixWeave",
+      "slug": "helix-weave",
+      "feel": "Double helix twisted by flux",
+      "preset": "19-helix-weave.ron",
+      "params": [
+        {
+          "name": "radius",
+          "default": 0.35,
+          "min": 0.1,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.12,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "twist",
+          "default": 1.2,
+          "min": 0.2,
+          "max": 4.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 40.0
+            }
+          ]
+        },
+        {
+          "name": "strand gap",
+          "default": 0.22,
+          "min": 0.05,
+          "max": 0.8,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "rungs",
+          "default": 0.7,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "spin",
+          "default": 0.45,
+          "min": -2.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.05,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.62,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "thickness",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "module": "rain_glass",
+      "name": "RainGlass",
+      "slug": "rain-glass",
+      "feel": "Refractive rain from highs",
+      "preset": "20-rain-glass.ron",
+      "params": [
+        {
+          "name": "density",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "High",
+              "source_arg": null,
+              "amount": 0.4,
+              "curve": "Linear",
+              "smooth_ms": 70.0
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "default": 0.8,
+          "min": 0.1,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "refraction",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "ripple",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "blur glass",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "streak",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "module": "constellation",
+      "name": "Constellation",
+      "slug": "constellation",
+      "feel": "Star field with mid-energy links",
+      "preset": "21-constellation-night.ron",
+      "params": [
+        {
+          "name": "stars",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.35,
+              "curve": "Linear",
+              "smooth_ms": 90.0
+            }
+          ]
+        },
+        {
+          "name": "link distance",
+          "default": 0.35,
+          "min": 0.1,
+          "max": 0.9,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "twinkle",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "High",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "drift",
+          "default": 0.2,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "line weight",
+          "default": 0.8,
+          "min": 0.2,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.72,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 500.0
+            }
+          ]
+        },
+        {
+          "name": "parallax",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "module": "origami_fold",
+      "name": "OrigamiFold",
+      "slug": "origami-fold",
+      "feel": "Paper crease planes on beat",
+      "preset": "22-origami-open.ron",
+      "params": [
+        {
+          "name": "folds",
+          "default": 5.0,
+          "min": 2.0,
+          "max": 10.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "open",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "crease",
+          "default": 0.7,
+          "min": 0.1,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "shade",
+          "default": 0.8,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "spin",
+          "default": 0.15,
+          "min": -1.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.08,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "paper grain",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "module": "plasma_ribbon",
+      "name": "PlasmaRibbon",
+      "slug": "plasma-ribbon",
+      "feel": "Flowing plasma ribbons",
+      "preset": "23-plasma-flow.ron",
+      "params": [
+        {
+          "name": "ribbons",
+          "default": 4.0,
+          "min": 1.0,
+          "max": 8.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "amp",
+          "default": 0.45,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "freq",
+          "default": 2.2,
+          "min": 0.5,
+          "max": 6.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "thickness",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "speed",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.15,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.78,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 300.0
+            }
+          ]
+        },
+        {
+          "name": "glow",
+          "default": 1.2,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "module": "mirror_abyss",
+      "name": "MirrorAbyss",
+      "slug": "mirror-abyss",
+      "feel": "Recursive mirror tunnel",
+      "preset": "24-mirror-abyss.ron",
+      "params": [
+        {
+          "name": "depth",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "tilt",
+          "default": 0.25,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "pulse",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Squared",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "fog",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "walk",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.68,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "reflections",
+          "default": 8.0,
+          "min": 3.0,
+          "max": 14.0,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "module": "corrosion",
+      "name": "Corrosion",
+      "slug": "corrosion",
+      "feel": "Rust pits / acid veins eating a metal plate",
+      "preset": "25-corrosion-oxide.ron",
+      "params": [
+        {
+          "name": "pits",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Transient",
+              "source_arg": null,
+              "amount": 0.45,
+              "curve": "Linear",
+              "smooth_ms": 30.0
+            }
+          ]
+        },
+        {
+          "name": "spread",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 1.2,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Sustain",
+              "source_arg": null,
+              "amount": 0.35,
+              "curve": "Linear",
+              "smooth_ms": 120.0
+            }
+          ]
+        },
+        {
+          "name": "rough",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flatness",
+              "source_arg": null,
+              "amount": 0.5,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "veins",
+          "default": 0.65,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "oxide",
+          "default": 0.7,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.08,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "scale",
+          "default": 0.55,
+          "min": 0.15,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "module": "mitosis",
+      "name": "Mitosis",
+      "slug": "mitosis",
+      "feel": "Soft cells pinching and splitting on onset",
+      "preset": "26-mitosis-pulse.ron",
+      "params": [
+        {
+          "name": "cells",
+          "default": 0.45,
+          "min": 0.15,
+          "max": 1.2,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "split",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Onset",
+              "source_arg": null,
+              "amount": 0.7,
+              "curve": "Linear",
+              "smooth_ms": 20.0
+            }
+          ]
+        },
+        {
+          "name": "membrane",
+          "default": 0.7,
+          "min": 0.1,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "nucleus",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Beat",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 40.0
+            }
+          ]
+        },
+        {
+          "name": "drift",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatSine",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.05,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.42,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "soft",
+          "default": 0.65,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "module": "mycelium",
+      "name": "Mycelium",
+      "slug": "mycelium",
+      "feel": "Branching hyphae network across dark field",
+      "preset": "27-mycelium-dark.ron",
+      "params": [
+        {
+          "name": "growth",
+          "default": 0.55,
+          "min": 0.05,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.4,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "density",
+          "default": 0.5,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "branch",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "thickness",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "glow",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "High",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.28,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "wander",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "LfoSlow",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "module": "capillary",
+      "name": "Capillary",
+      "slug": "capillary",
+      "feel": "Vein tree with beat-pulsed flow",
+      "preset": "28-capillary-flow.ron",
+      "params": [
+        {
+          "name": "dilate",
+          "default": 0.5,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.35,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "pulse",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "EighthBeat",
+              "source_arg": null,
+              "amount": 0.55,
+              "curve": "Linear",
+              "smooth_ms": 25.0
+            }
+          ]
+        },
+        {
+          "name": "branch",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "flow",
+          "default": 0.45,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "BeatPhase",
+              "source_arg": null,
+              "amount": 0.4,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "depth",
+          "default": 0.7,
+          "min": 0.2,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.1,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.02,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "spread",
+          "default": 0.5,
+          "min": 0.15,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "module": "spore_field",
+      "name": "SporeField",
+      "slug": "spore-field",
+      "feel": "Floating spores with soft trails / bursts",
+      "preset": "29-spore-drift.ron",
+      "params": [
+        {
+          "name": "count",
+          "default": 0.55,
+          "min": 0.15,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "High",
+              "source_arg": null,
+              "amount": 0.3,
+              "curve": "Linear",
+              "smooth_ms": 70.0
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "default": 0.45,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Bass",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 90.0
+            }
+          ]
+        },
+        {
+          "name": "drift",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.35,
+              "curve": "Linear",
+              "smooth_ms": 50.0
+            }
+          ]
+        },
+        {
+          "name": "burst",
+          "default": 0.4,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Beat",
+              "source_arg": null,
+              "amount": 0.55,
+              "curve": "Linear",
+              "smooth_ms": 30.0
+            }
+          ]
+        },
+        {
+          "name": "trail",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "brightness",
+          "default": 1.05,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.55,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "spread",
+          "default": 0.6,
+          "min": 0.2,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "module": "tissue_veil",
+      "name": "TissueVeil",
+      "slug": "tissue-veil",
+      "feel": "Translucent membrane, subsurface scatter",
+      "preset": "30-tissue-veil.ron",
+      "params": [
+        {
+          "name": "thickness",
+          "default": 0.55,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Sustain",
+              "source_arg": null,
+              "amount": 0.4,
+              "curve": "Linear",
+              "smooth_ms": 100.0
+            }
+          ]
+        },
+        {
+          "name": "undulate",
+          "default": 0.5,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "LfoSlow",
+              "source_arg": null,
+              "amount": 0.25,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "scatter",
+          "default": 0.6,
+          "min": 0.0,
+          "max": 2.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Mid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 80.0
+            }
+          ]
+        },
+        {
+          "name": "veins",
+          "default": 0.35,
+          "min": 0.0,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Flux",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 0.0
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "default": 0.7,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Rms",
+              "source_arg": null,
+              "amount": 0.15,
+              "curve": "Linear",
+              "smooth_ms": 60.0
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "integer": false,
+          "mods": []
+        },
+        {
+          "name": "hue",
+          "default": 0.18,
+          "min": 0.0,
+          "max": 1.0,
+          "integer": false,
+          "mods": [
+            {
+              "source": "Centroid",
+              "source_arg": null,
+              "amount": 0.2,
+              "curve": "Linear",
+              "smooth_ms": 150.0
+            }
+          ]
+        },
+        {
+          "name": "folds",
+          "default": 0.45,
+          "min": 0.1,
+          "max": 1.5,
+          "integer": false,
+          "mods": []
+        }
+      ]
+    }
+  ],
+  "post": [
+    {
+      "name": "exposure",
+      "label": "exposure",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 4.0,
+      "blurb": "Overall output exposure after tonemap."
+    },
+    {
+      "name": "contrast",
+      "label": "contrast",
+      "default": 0.25,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Midtone contrast pivot."
+    },
+    {
+      "name": "bloom",
+      "label": "bloom",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 3.0,
+      "blurb": "HDR bloom mix after the mip pyramid."
+    },
+    {
+      "name": "saturation",
+      "label": "saturation",
+      "default": 1.1,
+      "min": 0.0,
+      "max": 2.0,
+      "blurb": "Colour saturation after grade."
+    },
+    {
+      "name": "threshold",
+      "label": "bloom threshold",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 4.0,
+      "blurb": "Luma threshold that feeds bloom."
+    },
+    {
+      "name": "chroma",
+      "label": "chromatic",
+      "default": 0.6,
+      "min": 0.0,
+      "max": 3.0,
+      "blurb": "Beat-linked chromatic aberration."
+    },
+    {
+      "name": "knee",
+      "label": "bloom knee",
+      "default": 0.6,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Soft knee around the bloom threshold."
+    },
+    {
+      "name": "vignette",
+      "label": "vignette",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.5,
+      "blurb": "Edge darkening."
+    },
+    {
+      "name": "bloom_radius",
+      "label": "bloom radius",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 2.0,
+      "blurb": "Bloom filter spread."
+    },
+    {
+      "name": "grain",
+      "label": "grain",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 1.5,
+      "blurb": "Film grain overlay."
+    },
+    {
+      "name": "beat_flash",
+      "label": "beat flash",
+      "default": 0.15,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Exposure kick on tracked beats."
+    },
+    {
+      "name": "glitch",
+      "label": "glitch",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Block RGB offsets and row tear (also reacts to flux)."
+    },
+    {
+      "name": "scanlines",
+      "label": "scanlines",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "CRT horizontal scanlines."
+    },
+    {
+      "name": "posterize",
+      "label": "posterize",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Colour banding amount."
+    },
+    {
+      "name": "rgb_split",
+      "label": "rgb split",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Static RGB channel separation."
+    },
+    {
+      "name": "kaleidoscope",
+      "label": "kaleidoscope",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Segmented kaleidoscope fold."
+    },
+    {
+      "name": "edge_ink",
+      "label": "edge ink",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Sobel ink outline mix."
+    },
+    {
+      "name": "swirl",
+      "label": "swirl",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Radial swirl warp around centre."
+    },
+    {
+      "name": "frost",
+      "label": "frost",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "blurb": "Soft frost / diffusion haze."
+    }
+  ],
+  "transitions": [
+    {
+      "id": 0,
+      "name": "Crossfade",
+      "label": "Crossfade",
+      "blurb": "Smooth linear blend between scenes."
+    },
+    {
+      "id": 1,
+      "name": "Dissolve",
+      "label": "Noise dissolve",
+      "blurb": "FBM noise edge with spectral glow."
+    },
+    {
+      "id": 2,
+      "name": "Radial",
+      "label": "Spectral radial",
+      "blurb": "Radial wipe with spectrum ripple."
+    },
+    {
+      "id": 3,
+      "name": "LumaKey",
+      "label": "Luma key",
+      "blurb": "Luma of scene A reveals scene B."
+    },
+    {
+      "id": 4,
+      "name": "GlitchSlice",
+      "label": "Glitch slice",
+      "blurb": "Horizontal band offsets and RGB tear."
+    },
+    {
+      "id": 5,
+      "name": "LightLeak",
+      "label": "Light leak",
+      "blurb": "Warm side wipe with light-leak flare."
+    },
+    {
+      "id": 6,
+      "name": "Pixelate",
+      "label": "Pixelate",
+      "blurb": "Resolution crush then reveal."
+    },
+    {
+      "id": 7,
+      "name": "ZoomBlur",
+      "label": "Zoom blur",
+      "blurb": "Radial zoom-blur dissolve."
+    },
+    {
+      "id": 8,
+      "name": "Iris",
+      "label": "Iris",
+      "blurb": "Circular iris wipe."
+    },
+    {
+      "id": 9,
+      "name": "ChromaSwipe",
+      "label": "Chroma swipe",
+      "blurb": "Staggered R/G/B channel wipe."
+    },
+    {
+      "id": 10,
+      "name": "SpiralWipe",
+      "label": "Spiral wipe",
+      "blurb": "Angle + radius spiral reveal."
+    },
+    {
+      "id": 11,
+      "name": "MirrorFlip",
+      "label": "Mirror flip",
+      "blurb": "Hinged horizontal mirror flip."
+    },
+    {
+      "id": 12,
+      "name": "BurnAway",
+      "label": "Burn away",
+      "blurb": "Ember noise eats A into B."
+    },
+    {
+      "id": 13,
+      "name": "WaveRipple",
+      "label": "Wave ripple",
+      "blurb": "Concentric wave dissolve."
+    },
+    {
+      "id": 14,
+      "name": "DiamondTile",
+      "label": "Diamond tile",
+      "blurb": "Delayed diamond grid flip."
+    },
+    {
+      "id": 15,
+      "name": "FilmStrip",
+      "label": "Film strip",
+      "blurb": "Vertical frame slide with film bars."
+    }
+  ],
+  "mod_sources": [
+    {
+      "name": "Rms",
+      "label": "RMS",
+      "blurb": "Overall loudness."
+    },
+    {
+      "name": "Bass",
+      "label": "Bass",
+      "blurb": "Low-band energy."
+    },
+    {
+      "name": "Mid",
+      "label": "Mid",
+      "blurb": "Mid-band energy."
+    },
+    {
+      "name": "High",
+      "label": "High",
+      "blurb": "High-band energy."
+    },
+    {
+      "name": "Centroid",
+      "label": "Brightness",
+      "blurb": "Spectral centroid (dark \u2194 bright)."
+    },
+    {
+      "name": "Flux",
+      "label": "Flux",
+      "blurb": "Frame-to-frame spectral change."
+    },
+    {
+      "name": "Onset",
+      "label": "Onset",
+      "blurb": "Transient / note-onset impulse."
+    },
+    {
+      "name": "Beat",
+      "label": "Beat",
+      "blurb": "Tracked beat impulse."
+    },
+    {
+      "name": "BeatPhase",
+      "label": "Beat phase",
+      "blurb": "Sawtooth 0..1 across each beat."
+    },
+    {
+      "name": "BeatSine",
+      "label": "Beat sine",
+      "blurb": "Smooth sine locked to the beat."
+    },
+    {
+      "name": "BarPhase",
+      "label": "Bar phase",
+      "blurb": "Sawtooth across a 4-beat bar."
+    },
+    {
+      "name": "BeatRandom",
+      "label": "Beat random",
+      "blurb": "New random 0..1 each beat."
+    },
+    {
+      "name": "BeatConfidence",
+      "label": "Beat conf",
+      "blurb": "Tempo tracker confidence."
+    },
+    {
+      "name": "HalfPhase",
+      "label": "Half phase",
+      "blurb": "Sawtooth across a half beat."
+    },
+    {
+      "name": "EighthPhase",
+      "label": "Eighth phase",
+      "blurb": "Sawtooth across an eighth note."
+    },
+    {
+      "name": "HalfBeat",
+      "label": "Half beat",
+      "blurb": "Impulse on every half beat."
+    },
+    {
+      "name": "EighthBeat",
+      "label": "Eighth beat",
+      "blurb": "Impulse on every eighth."
+    },
+    {
+      "name": "Transient",
+      "label": "Transient",
+      "blurb": "Attack / hit energy."
+    },
+    {
+      "name": "Sustain",
+      "label": "Sustain",
+      "blurb": "Pad / drone energy when flux is low."
+    },
+    {
+      "name": "Flatness",
+      "label": "Flatness",
+      "blurb": "0 = tonal, 1 = noise-like."
+    },
+    {
+      "name": "Pitch",
+      "label": "Pitch",
+      "blurb": "Log-mapped F0 (gate with Voiced)."
+    },
+    {
+      "name": "Voiced",
+      "label": "Voiced",
+      "blurb": "Pitch periodicity confidence."
+    },
+    {
+      "name": "Key",
+      "label": "Key",
+      "blurb": "Dominant pitch class 0..1."
+    },
+    {
+      "name": "LfoSlow",
+      "label": "LFO slow",
+      "blurb": "Slow sine ~0.05 Hz."
+    },
+    {
+      "name": "LfoFast",
+      "label": "LFO fast",
+      "blurb": "Faster sine ~0.5 Hz."
+    },
+    {
+      "name": "Presence",
+      "label": "Presence",
+      "blurb": "Absolute-level presence gate (silence \u2192 dark)."
+    },
+    {
+      "name": "Band",
+      "label": "Band N",
+      "blurb": "A single analysis band (0..63)."
+    },
+    {
+      "name": "Chroma",
+      "label": "Chroma X",
+      "blurb": "A single chroma bin (C..B)."
+    }
+  ]
+}

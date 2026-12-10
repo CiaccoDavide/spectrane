@@ -147,7 +147,7 @@ impl Particles {
                 label: Some("particles-sprites"),
                 layout: Some(&rl),
                 vertex: wgpu::VertexState { module: &module, entry_point: Some("vs_sprite"), compilation_options: Default::default(), buffers: &[] },
-                primitive: wgpu::PrimitiveState::default(),
+                primitive: wgpu::PrimitiveState { topology: wgpu::PrimitiveTopology::TriangleStrip, ..Default::default() },
                 depth_stencil: None,
                 multisample: Default::default(),
                 fragment: Some(wgpu::FragmentState {
@@ -160,6 +160,14 @@ impl Particles {
                 cache: None,
             }),
         })
+    }
+}
+
+impl Particles {
+    /// Sprites drawn this frame. Raster cost is dominated by primitive count, so live output
+    /// draws half the (fully simulated) particles at double energy; exports draw them all.
+    fn drawn(&self, ctx: &FrameCtx) -> u32 {
+        if ctx.full_res { PARTICLE_COUNT } else { PARTICLE_COUNT / 2 }
     }
 }
 
@@ -202,7 +210,7 @@ impl Scene for Particles {
             cam_right: [right.x, right.y, right.z, 0.0],
             cam_up: [up.x, up.y, up.z, 0.0],
             misc: [self.field_time, burst, PARTICLE_COUNT as f32, (ctx.frame % 65536) as f32],
-            misc2: [proj.y_axis.y, 0.0, 0.0, 0.0],
+            misc2: [proj.y_axis.y, PARTICLE_COUNT as f32 / self.drawn(ctx) as f32, 0.0, 0.0],
         };
         ctx.queue.write_buffer(&self.uniform, 0, bytemuck::bytes_of(&u));
     }
@@ -221,7 +229,7 @@ impl Scene for Particles {
         pass.set_pipeline(&self.pipes.background);
         pass.draw(0..3, 0..1);
         pass.set_pipeline(&self.pipes.sprites);
-        pass.draw(0..6, 0..PARTICLE_COUNT);
+        pass.draw(0..4, 0..self.drawn(ctx));
     }
 }
 

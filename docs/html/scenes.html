@@ -14,72 +14,210 @@
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="search-index.json" />
       </div>
       <ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
-<li><a href="scenes.html" class="active">Scenes</a></li>
-<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
-<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
-<li><a href="video-matte.html">Video matte</a></li>
-<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
-<li><a href="recording-and-export.html">Recording &amp; export</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="shortcuts.html">Shortcuts</a></li>
-<li><a href="showcase.html">Showcase</a></li>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="getting-started.html">Getting started</a>
+</li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="scenes.html" class="active">Scenes</a>
+<ul class="sub">
+<li><a href="scenes/capillary.html">Capillary</a></li>
+<li><a href="scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="scenes/constellation.html">Constellation</a></li>
+<li><a href="scenes/corrosion.html">Corrosion</a></li>
+<li><a href="scenes/feedback.html">Feedback</a></li>
+<li><a href="scenes/geometry.html">Geometry</a></li>
+<li><a href="scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="scenes/mitosis.html">Mitosis</a></li>
+<li><a href="scenes/mycelium.html">Mycelium</a></li>
+<li><a href="scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="scenes/particles.html">Particles</a></li>
+<li><a href="scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="scenes/pigment-wash.html">PigmentWash</a></li>
+<li><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="scenes/raymarch.html">Raymarch</a></li>
+<li><a href="scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="scenes/spore-field.html">SporeField</a></li>
+<li><a href="scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a>
+</li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a>
+</li>
+<li><a href="video-matte.html">Video matte</a>
+</li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="architecture.html">Architecture</a>
+</li>
+<li><a href="shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="showcase.html">Showcase</a>
+</li>
       </ul>
     </aside>
     <main class="main">
       <div id="results"><h2>Search results</h2><ul id="result-list"></ul></div>
       <article class="content">
 <h1 id="scenes">Scenes</h1>
-<p>Twenty-six GPU scenes. Each implements the shared <code>Scene</code> trait and reads <code>AudioUniform</code> + time.</p>
+<p>Twenty-six GPU scenes. Each implements the shared <code>Scene</code> trait and reads <code>AudioUniform</code> + time. Open a page for the demo video, hero still (grabbed while audio is above the silence / presence gate), settings card, and full parameter table.</p>
+<h2 id="catalog">Catalog</h2>
 <div class="table-wrap"><table>
-<tr><th>#</th><th>Name</th><th>Feel</th></tr>
-<tr><td>0</td><td>Particles</td><td>Curl-noise particles + onset bursts</td></tr>
-<tr><td>1</td><td>Raymarch</td><td>KIFS / Mandelbox / Menger SDF worlds</td></tr>
-<tr><td>2</td><td>Geometry</td><td>Displaced icosphere + spectrogram normals</td></tr>
-<tr><td>3</td><td>Feedback</td><td>Ping-pong HDR warp / kaleido / spectrum paint</td></tr>
-<tr><td>4</td><td>GlitchField</td><td>Block scramble, RGB split, datamosh</td></tr>
-<tr><td>5</td><td>SynthHorizon</td><td>Perspective grid, sun disc, chrome hills</td></tr>
-<tr><td>6</td><td>LiminalRooms</td><td>Empty fluorescent corridors (presence → dark)</td></tr>
-<tr><td>7</td><td>PigmentWash</td><td>Watercolour bleed / paper tooth</td></tr>
-<tr><td>8</td><td>CelMesh</td><td>Soft blobs with cel bands + ink</td></tr>
-<tr><td>9</td><td>PhosphorCRT</td><td>CRT wave/spectrum, scan roll, barrel</td></tr>
-<tr><td>10</td><td>SparseLines</td><td>Minimal stroke field; RMS scales density</td></tr>
-<tr><td>11</td><td>HyperFold</td><td>4D-projected non-Euclidean folds</td></tr>
-<tr><td>12</td><td>Topograph</td><td>Spectrum heightfield contour ridges</td></tr>
-<tr><td>13</td><td>StainedShatter</td><td>Voronoi glass that cracks on onset</td></tr>
-<tr><td>14</td><td>HelixWeave</td><td>Double helix twisted by flux</td></tr>
-<tr><td>15</td><td>RainGlass</td><td>Refractive rain from highs</td></tr>
-<tr><td>16</td><td>Constellation</td><td>Star field with mid-energy links</td></tr>
-<tr><td>17</td><td>OrigamiFold</td><td>Paper crease planes on beat</td></tr>
-<tr><td>18</td><td>PlasmaRibbon</td><td>Flowing plasma ribbons</td></tr>
-<tr><td>19</td><td>MirrorAbyss</td><td>Recursive mirror tunnel</td></tr>
-<tr><td>20</td><td>Corrosion</td><td>Rust pits / acid veins eating a metal plate</td></tr>
-<tr><td>21</td><td>Mitosis</td><td>Soft cells pinching and splitting on onset</td></tr>
-<tr><td>22</td><td>Mycelium</td><td>Branching hyphae network across dark field</td></tr>
-<tr><td>23</td><td>Capillary</td><td>Vein tree with beat-pulsed flow</td></tr>
-<tr><td>24</td><td>SporeField</td><td>Floating spores with soft trails / bursts</td></tr>
-<tr><td>25</td><td>TissueVeil</td><td>Translucent membrane, subsurface scatter</td></tr>
+<tr><th>#</th><th>Scene</th><th>Feel</th><th>Manual</th></tr>
+<tr><td>0</td><td><a href="scenes/particles.html">Particles</a></td><td>Curl-noise particles + onset bursts</td><td><a href="scenes/particles.html">Open</a></td></tr>
+<tr><td>1</td><td><a href="scenes/raymarch.html">Raymarch</a></td><td>KIFS / Mandelbox / Menger SDF worlds</td><td><a href="scenes/raymarch.html">Open</a></td></tr>
+<tr><td>2</td><td><a href="scenes/geometry.html">Geometry</a></td><td>Displaced icosphere + spectrogram normals</td><td><a href="scenes/geometry.html">Open</a></td></tr>
+<tr><td>3</td><td><a href="scenes/feedback.html">Feedback</a></td><td>Ping-pong HDR warp / kaleido / spectrum paint</td><td><a href="scenes/feedback.html">Open</a></td></tr>
+<tr><td>4</td><td><a href="scenes/glitch-field.html">GlitchField</a></td><td>Block scramble, RGB split, datamosh</td><td><a href="scenes/glitch-field.html">Open</a></td></tr>
+<tr><td>5</td><td><a href="scenes/synth-horizon.html">SynthHorizon</a></td><td>Perspective grid, sun disc, chrome hills</td><td><a href="scenes/synth-horizon.html">Open</a></td></tr>
+<tr><td>6</td><td><a href="scenes/liminal-rooms.html">LiminalRooms</a></td><td>Empty fluorescent corridors (presence → dark)</td><td><a href="scenes/liminal-rooms.html">Open</a></td></tr>
+<tr><td>7</td><td><a href="scenes/pigment-wash.html">PigmentWash</a></td><td>Watercolour bleed / paper tooth</td><td><a href="scenes/pigment-wash.html">Open</a></td></tr>
+<tr><td>8</td><td><a href="scenes/cel-mesh.html">CelMesh</a></td><td>Soft blobs with cel bands + ink</td><td><a href="scenes/cel-mesh.html">Open</a></td></tr>
+<tr><td>9</td><td><a href="scenes/phosphor-crt.html">PhosphorCRT</a></td><td>CRT wave/spectrum, scan roll, barrel</td><td><a href="scenes/phosphor-crt.html">Open</a></td></tr>
+<tr><td>10</td><td><a href="scenes/sparse-lines.html">SparseLines</a></td><td>Minimal stroke field; RMS scales density</td><td><a href="scenes/sparse-lines.html">Open</a></td></tr>
+<tr><td>11</td><td><a href="scenes/hyper-fold.html">HyperFold</a></td><td>4D-projected non-Euclidean folds</td><td><a href="scenes/hyper-fold.html">Open</a></td></tr>
+<tr><td>12</td><td><a href="scenes/topograph.html">Topograph</a></td><td>Spectrum heightfield contour ridges</td><td><a href="scenes/topograph.html">Open</a></td></tr>
+<tr><td>13</td><td><a href="scenes/stained-shatter.html">StainedShatter</a></td><td>Voronoi glass that cracks on onset</td><td><a href="scenes/stained-shatter.html">Open</a></td></tr>
+<tr><td>14</td><td><a href="scenes/helix-weave.html">HelixWeave</a></td><td>Double helix twisted by flux</td><td><a href="scenes/helix-weave.html">Open</a></td></tr>
+<tr><td>15</td><td><a href="scenes/rain-glass.html">RainGlass</a></td><td>Refractive rain from highs</td><td><a href="scenes/rain-glass.html">Open</a></td></tr>
+<tr><td>16</td><td><a href="scenes/constellation.html">Constellation</a></td><td>Star field with mid-energy links</td><td><a href="scenes/constellation.html">Open</a></td></tr>
+<tr><td>17</td><td><a href="scenes/origami-fold.html">OrigamiFold</a></td><td>Paper crease planes on beat</td><td><a href="scenes/origami-fold.html">Open</a></td></tr>
+<tr><td>18</td><td><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></td><td>Flowing plasma ribbons</td><td><a href="scenes/plasma-ribbon.html">Open</a></td></tr>
+<tr><td>19</td><td><a href="scenes/mirror-abyss.html">MirrorAbyss</a></td><td>Recursive mirror tunnel</td><td><a href="scenes/mirror-abyss.html">Open</a></td></tr>
+<tr><td>20</td><td><a href="scenes/corrosion.html">Corrosion</a></td><td>Rust pits / acid veins eating a metal plate</td><td><a href="scenes/corrosion.html">Open</a></td></tr>
+<tr><td>21</td><td><a href="scenes/mitosis.html">Mitosis</a></td><td>Soft cells pinching and splitting on onset</td><td><a href="scenes/mitosis.html">Open</a></td></tr>
+<tr><td>22</td><td><a href="scenes/mycelium.html">Mycelium</a></td><td>Branching hyphae network across dark field</td><td><a href="scenes/mycelium.html">Open</a></td></tr>
+<tr><td>23</td><td><a href="scenes/capillary.html">Capillary</a></td><td>Vein tree with beat-pulsed flow</td><td><a href="scenes/capillary.html">Open</a></td></tr>
+<tr><td>24</td><td><a href="scenes/spore-field.html">SporeField</a></td><td>Floating spores with soft trails / bursts</td><td><a href="scenes/spore-field.html">Open</a></td></tr>
+<tr><td>25</td><td><a href="scenes/tissue-veil.html">TissueVeil</a></td><td>Translucent membrane, subsurface scatter</td><td><a href="scenes/tissue-veil.html">Open</a></td></tr>
 </table></div>
+<h2 id="gallery">Gallery</h2>
+<h3 id="particles-scenes-particles-md"><a href="scenes/particles.html">Particles</a></h3>
+<p>Curl-noise particles + onset bursts</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/particles.png" src="../media/videos/scenes/particles.mp4"></video></div>
+<p><img src="../media/shots/scenes/particles.png" alt="Particles" loading="lazy" /></p>
+<h3 id="raymarch-scenes-raymarch-md"><a href="scenes/raymarch.html">Raymarch</a></h3>
+<p>KIFS / Mandelbox / Menger SDF worlds</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/raymarch.png" src="../media/videos/scenes/raymarch.mp4"></video></div>
+<p><img src="../media/shots/scenes/raymarch.png" alt="Raymarch" loading="lazy" /></p>
+<h3 id="geometry-scenes-geometry-md"><a href="scenes/geometry.html">Geometry</a></h3>
+<p>Displaced icosphere + spectrogram normals</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/geometry.png" src="../media/videos/scenes/geometry.mp4"></video></div>
+<p><img src="../media/shots/scenes/geometry.png" alt="Geometry" loading="lazy" /></p>
+<h3 id="feedback-scenes-feedback-md"><a href="scenes/feedback.html">Feedback</a></h3>
+<p>Ping-pong HDR warp / kaleido / spectrum paint</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/feedback.png" src="../media/videos/scenes/feedback.mp4"></video></div>
+<p><img src="../media/shots/scenes/feedback.png" alt="Feedback" loading="lazy" /></p>
+<h3 id="glitchfield-scenes-glitch-field-md"><a href="scenes/glitch-field.html">GlitchField</a></h3>
+<p>Block scramble, RGB split, datamosh</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/glitch-field.png" src="../media/videos/scenes/glitch-field.mp4"></video></div>
+<p><img src="../media/shots/scenes/glitch-field.png" alt="GlitchField" loading="lazy" /></p>
+<h3 id="synthhorizon-scenes-synth-horizon-md"><a href="scenes/synth-horizon.html">SynthHorizon</a></h3>
+<p>Perspective grid, sun disc, chrome hills</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/synth-horizon.png" src="../media/videos/scenes/synth-horizon.mp4"></video></div>
+<p><img src="../media/shots/scenes/synth-horizon.png" alt="SynthHorizon" loading="lazy" /></p>
+<h3 id="liminalrooms-scenes-liminal-rooms-md"><a href="scenes/liminal-rooms.html">LiminalRooms</a></h3>
+<p>Empty fluorescent corridors (presence → dark)</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/liminal-rooms.png" src="../media/videos/scenes/liminal-rooms.mp4"></video></div>
+<p><img src="../media/shots/scenes/liminal-rooms.png" alt="LiminalRooms" loading="lazy" /></p>
+<h3 id="pigmentwash-scenes-pigment-wash-md"><a href="scenes/pigment-wash.html">PigmentWash</a></h3>
+<p>Watercolour bleed / paper tooth</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/pigment-wash.png" src="../media/videos/scenes/pigment-wash.mp4"></video></div>
+<p><img src="../media/shots/scenes/pigment-wash.png" alt="PigmentWash" loading="lazy" /></p>
+<h3 id="celmesh-scenes-cel-mesh-md"><a href="scenes/cel-mesh.html">CelMesh</a></h3>
+<p>Soft blobs with cel bands + ink</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/cel-mesh.png" src="../media/videos/scenes/cel-mesh.mp4"></video></div>
+<p><img src="../media/shots/scenes/cel-mesh.png" alt="CelMesh" loading="lazy" /></p>
+<h3 id="phosphorcrt-scenes-phosphor-crt-md"><a href="scenes/phosphor-crt.html">PhosphorCRT</a></h3>
+<p>CRT wave/spectrum, scan roll, barrel</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/phosphor-crt.png" src="../media/videos/scenes/phosphor-crt.mp4"></video></div>
+<p><img src="../media/shots/scenes/phosphor-crt.png" alt="PhosphorCRT" loading="lazy" /></p>
+<h3 id="sparselines-scenes-sparse-lines-md"><a href="scenes/sparse-lines.html">SparseLines</a></h3>
+<p>Minimal stroke field; RMS scales density</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/sparse-lines.png" src="../media/videos/scenes/sparse-lines.mp4"></video></div>
+<p><img src="../media/shots/scenes/sparse-lines.png" alt="SparseLines" loading="lazy" /></p>
+<h3 id="hyperfold-scenes-hyper-fold-md"><a href="scenes/hyper-fold.html">HyperFold</a></h3>
+<p>4D-projected non-Euclidean folds</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/hyper-fold.png" src="../media/videos/scenes/hyper-fold.mp4"></video></div>
+<p><img src="../media/shots/scenes/hyper-fold.png" alt="HyperFold" loading="lazy" /></p>
+<h3 id="topograph-scenes-topograph-md"><a href="scenes/topograph.html">Topograph</a></h3>
+<p>Spectrum heightfield contour ridges</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/topograph.png" src="../media/videos/scenes/topograph.mp4"></video></div>
+<p><img src="../media/shots/scenes/topograph.png" alt="Topograph" loading="lazy" /></p>
+<h3 id="stainedshatter-scenes-stained-shatter-md"><a href="scenes/stained-shatter.html">StainedShatter</a></h3>
+<p>Voronoi glass that cracks on onset</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/stained-shatter.png" src="../media/videos/scenes/stained-shatter.mp4"></video></div>
+<p><img src="../media/shots/scenes/stained-shatter.png" alt="StainedShatter" loading="lazy" /></p>
+<h3 id="helixweave-scenes-helix-weave-md"><a href="scenes/helix-weave.html">HelixWeave</a></h3>
+<p>Double helix twisted by flux</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/helix-weave.png" src="../media/videos/scenes/helix-weave.mp4"></video></div>
+<p><img src="../media/shots/scenes/helix-weave.png" alt="HelixWeave" loading="lazy" /></p>
+<h3 id="rainglass-scenes-rain-glass-md"><a href="scenes/rain-glass.html">RainGlass</a></h3>
+<p>Refractive rain from highs</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/rain-glass.png" src="../media/videos/scenes/rain-glass.mp4"></video></div>
+<p><img src="../media/shots/scenes/rain-glass.png" alt="RainGlass" loading="lazy" /></p>
+<h3 id="constellation-scenes-constellation-md"><a href="scenes/constellation.html">Constellation</a></h3>
+<p>Star field with mid-energy links</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/constellation.png" src="../media/videos/scenes/constellation.mp4"></video></div>
+<p><img src="../media/shots/scenes/constellation.png" alt="Constellation" loading="lazy" /></p>
+<h3 id="origamifold-scenes-origami-fold-md"><a href="scenes/origami-fold.html">OrigamiFold</a></h3>
+<p>Paper crease planes on beat</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/origami-fold.png" src="../media/videos/scenes/origami-fold.mp4"></video></div>
+<p><img src="../media/shots/scenes/origami-fold.png" alt="OrigamiFold" loading="lazy" /></p>
+<h3 id="plasmaribbon-scenes-plasma-ribbon-md"><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></h3>
+<p>Flowing plasma ribbons</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/plasma-ribbon.png" src="../media/videos/scenes/plasma-ribbon.mp4"></video></div>
+<p><img src="../media/shots/scenes/plasma-ribbon.png" alt="PlasmaRibbon" loading="lazy" /></p>
+<h3 id="mirrorabyss-scenes-mirror-abyss-md"><a href="scenes/mirror-abyss.html">MirrorAbyss</a></h3>
+<p>Recursive mirror tunnel</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/mirror-abyss.png" src="../media/videos/scenes/mirror-abyss.mp4"></video></div>
+<p><img src="../media/shots/scenes/mirror-abyss.png" alt="MirrorAbyss" loading="lazy" /></p>
+<h3 id="corrosion-scenes-corrosion-md"><a href="scenes/corrosion.html">Corrosion</a></h3>
+<p>Rust pits / acid veins eating a metal plate</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/corrosion.png" src="../media/videos/scenes/corrosion.mp4"></video></div>
+<p><img src="../media/shots/scenes/corrosion.png" alt="Corrosion" loading="lazy" /></p>
+<h3 id="mitosis-scenes-mitosis-md"><a href="scenes/mitosis.html">Mitosis</a></h3>
+<p>Soft cells pinching and splitting on onset</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/mitosis.png" src="../media/videos/scenes/mitosis.mp4"></video></div>
+<p><img src="../media/shots/scenes/mitosis.png" alt="Mitosis" loading="lazy" /></p>
+<h3 id="mycelium-scenes-mycelium-md"><a href="scenes/mycelium.html">Mycelium</a></h3>
+<p>Branching hyphae network across dark field</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/mycelium.png" src="../media/videos/scenes/mycelium.mp4"></video></div>
+<p><img src="../media/shots/scenes/mycelium.png" alt="Mycelium" loading="lazy" /></p>
+<h3 id="capillary-scenes-capillary-md"><a href="scenes/capillary.html">Capillary</a></h3>
+<p>Vein tree with beat-pulsed flow</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/capillary.png" src="../media/videos/scenes/capillary.mp4"></video></div>
+<p><img src="../media/shots/scenes/capillary.png" alt="Capillary" loading="lazy" /></p>
+<h3 id="sporefield-scenes-spore-field-md"><a href="scenes/spore-field.html">SporeField</a></h3>
+<p>Floating spores with soft trails / bursts</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/spore-field.png" src="../media/videos/scenes/spore-field.mp4"></video></div>
+<p><img src="../media/shots/scenes/spore-field.png" alt="SporeField" loading="lazy" /></p>
+<h3 id="tissueveil-scenes-tissue-veil-md"><a href="scenes/tissue-veil.html">TissueVeil</a></h3>
+<p>Translucent membrane, subsurface scatter</p>
+<div class="video-wrap"><video controls playsinline loop muted poster="../media/shots/scenes/tissue-veil.png" src="../media/videos/scenes/tissue-veil.mp4"></video></div>
+<p><img src="../media/shots/scenes/tissue-veil.png" alt="TissueVeil" loading="lazy" /></p>
 <h2 id="usage">Usage</h2>
 <ul>
 <li>Live: cycle scenes from Control, keys, or timeline cues.</li>
-<li>Offline: pick a look via preset RON, or <code>--scene 20</code> … <code>25</code>.</li>
-<li>Transitions: see <a href="transitions-and-post.html">Transitions &amp; post</a>.</li>
+<li>Offline: pick a look via preset RON, or <code>--scene 0</code> … <code>25</code>.</li>
+<li>Transitions &amp; grade: <a href="transitions-and-post.html">Transitions &amp; post</a>.</li>
 </ul>
-<h2 id="shots">Shots</h2>
-<p>Screenshots (after <code>scripts/build_docs_media.sh</code>):</p>
-<p><img src="../media/shots/particles-nebula.png" alt="Particles / nebula" loading="lazy" /></p>
-<p><img src="../media/shots/synth-horizon.png" alt="SynthHorizon" loading="lazy" /></p>
-<p><img src="../media/shots/glitch-field.png" alt="GlitchField" loading="lazy" /></p>
-<p><img src="../media/shots/hyperfold.png" alt="HyperFold" loading="lazy" /></p>
-<p><img src="../media/shots/phosphor-crt.png" alt="PhosphorCRT" loading="lazy" /></p>
-<p><img src="../media/shots/sparse-lines.png" alt="SparseLines" loading="lazy" /></p>
-<p>Full motion clips: <a href="showcase.html">Showcase</a>.</p>
+<p>Curated longer clips: <a href="showcase.html">Showcase</a>.</p>
       </article>
     </main>
   </div>

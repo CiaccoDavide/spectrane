@@ -14,21 +14,61 @@
     <aside class="nav">
       <div class="brand">Spectrane<span>Documentation</span></div>
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search docs…" autocomplete="off" data-index="search-index.json" />
       </div>
       <ul>
-<li><a href="index.html">Overview</a></li>
-<li><a href="getting-started.html">Getting started</a></li>
-<li><a href="wizard-and-projects.html">Wizard &amp; projects</a></li>
-<li><a href="scenes.html">Scenes</a></li>
-<li><a href="transitions-and-post.html">Transitions &amp; post</a></li>
-<li><a href="audio-and-modulation.html">Audio &amp; modulation</a></li>
-<li><a href="video-matte.html">Video matte</a></li>
-<li><a href="presets-and-themes.html">Presets &amp; themes</a></li>
-<li><a href="recording-and-export.html">Recording &amp; export</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="shortcuts.html">Shortcuts</a></li>
-<li><a href="showcase.html" class="active">Showcase</a></li>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="getting-started.html">Getting started</a>
+</li>
+<li><a href="wizard-and-projects.html">Wizard &amp; projects</a>
+</li>
+<li><a href="scenes.html">Scenes</a>
+<ul class="sub">
+<li><a href="scenes/capillary.html">Capillary</a></li>
+<li><a href="scenes/cel-mesh.html">CelMesh</a></li>
+<li><a href="scenes/constellation.html">Constellation</a></li>
+<li><a href="scenes/corrosion.html">Corrosion</a></li>
+<li><a href="scenes/feedback.html">Feedback</a></li>
+<li><a href="scenes/geometry.html">Geometry</a></li>
+<li><a href="scenes/glitch-field.html">GlitchField</a></li>
+<li><a href="scenes/helix-weave.html">HelixWeave</a></li>
+<li><a href="scenes/hyper-fold.html">HyperFold</a></li>
+<li><a href="scenes/liminal-rooms.html">LiminalRooms</a></li>
+<li><a href="scenes/mirror-abyss.html">MirrorAbyss</a></li>
+<li><a href="scenes/mitosis.html">Mitosis</a></li>
+<li><a href="scenes/mycelium.html">Mycelium</a></li>
+<li><a href="scenes/origami-fold.html">OrigamiFold</a></li>
+<li><a href="scenes/particles.html">Particles</a></li>
+<li><a href="scenes/phosphor-crt.html">PhosphorCRT</a></li>
+<li><a href="scenes/pigment-wash.html">PigmentWash</a></li>
+<li><a href="scenes/plasma-ribbon.html">PlasmaRibbon</a></li>
+<li><a href="scenes/rain-glass.html">RainGlass</a></li>
+<li><a href="scenes/raymarch.html">Raymarch</a></li>
+<li><a href="scenes/sparse-lines.html">SparseLines</a></li>
+<li><a href="scenes/spore-field.html">SporeField</a></li>
+<li><a href="scenes/stained-shatter.html">StainedShatter</a></li>
+<li><a href="scenes/synth-horizon.html">SynthHorizon</a></li>
+<li><a href="scenes/tissue-veil.html">TissueVeil</a></li>
+<li><a href="scenes/topograph.html">Topograph</a></li>
+</ul>
+</li>
+<li><a href="transitions-and-post.html">Transitions &amp; post</a>
+</li>
+<li><a href="audio-and-modulation.html">Audio &amp; modulation</a>
+</li>
+<li><a href="video-matte.html">Video matte</a>
+</li>
+<li><a href="presets-and-themes.html">Presets &amp; themes</a>
+</li>
+<li><a href="recording-and-export.html">Recording &amp; export</a>
+</li>
+<li><a href="architecture.html">Architecture</a>
+</li>
+<li><a href="shortcuts.html">Shortcuts</a>
+</li>
+<li><a href="showcase.html" class="active">Showcase</a>
+</li>
       </ul>
     </aside>
     <main class="main">
@@ -36,6 +76,7 @@
       <article class="content">
 <h1 id="showcase">Showcase</h1>
 <p>Clips below are offline-rendered with synthesized audio (<code>scripts/gen_showcase_audio.py</code>) and <code>spectrane render</code>. Regenerate with <code>./scripts/build_docs_media.sh</code>.</p>
+<p>Every scene also has a shorter demo clip on its <a href="scenes.html">manual page</a> (and in the gallery there), with a still grabbed while the demo audio is above the silence / presence gate.</p>
 <h2 id="particles-nebula-silk">Particles — nebula silk</h2>
 <p>Audio: <code>full-mix.wav</code> / <code>kick-pulse.wav</code> · Preset: <code>01-nebula-silk</code></p>
 <div class="video-wrap"><video controls playsinline poster="../media/shots/particles-nebula.png" src="../media/videos/particles-nebula.mp4"></video></div>
@@ -54,6 +95,15 @@
 <h2 id="sparselines-steel">SparseLines — steel</h2>
 <p>Audio: <code>bass-drone.wav</code> · Preset: <code>15-sparse-steel</code></p>
 <div class="video-wrap"><video controls playsinline poster="../media/shots/sparse-lines.png" src="../media/videos/sparse-lines.mp4"></video></div>
+<h2 id="liminalrooms-mono">LiminalRooms — mono</h2>
+<p>Audio: <code>pad-swell.wav</code> · Preset: <code>11-liminal-mono</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/liminal-rooms.png" src="../media/videos/liminal-rooms.mp4"></video></div>
+<h2 id="pigmentwash-paper">PigmentWash — paper</h2>
+<p>Audio: <code>pad-swell.wav</code> · Preset: <code>12-pigment-paper</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/pigment-wash.png" src="../media/videos/pigment-wash.mp4"></video></div>
+<h2 id="celmesh-sunset">CelMesh — sunset</h2>
+<p>Audio: <code>kick-pulse.wav</code> · Preset: <code>13-cel-sunset</code></p>
+<div class="video-wrap"><video controls playsinline poster="../media/shots/cel-mesh.png" src="../media/videos/cel-mesh.mp4"></video></div>
 <h2 id="synth-audio-cast">Synth audio cast</h2>
 <div class="table-wrap"><table>
 <tr><th>File</th><th>Character</th></tr>

@@ -1,49 +1,23 @@
 #include "common.wgsl"
 
+// Backdrop only: stars and links are instanced glow capsules (see src/scenes/constellation.rs).
 struct U { p: array<vec4<f32>, 4>, misc: vec4<f32> };
 @group(1) @binding(0) var<uniform> u: U;
 fn p(i: u32) -> f32 { return u.p[i / 4u][i % 4u]; }
 
-fn star_pos(i: f32) -> vec2<f32> {
-    let seed = vec2<f32>(i * 0.618, i * 1.732);
-    var o = vec2<f32>(hash21(seed), hash21(seed + 4.2)) * 2.0 - 1.0;
-    o = o * 0.9;
-    o = o + vec2<f32>(sin(u.misc.x * p(3u) + i), cos(u.misc.x * p(3u) * 0.7 + i)) * 0.04 * p(7u);
-    return o;
-}
-
-fn sd_segment(pt: vec2<f32>, a: vec2<f32>, b: vec2<f32>) -> f32 {
-    let pa = pt - a; let ba = b - a;
-    let h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);
-    return length(pa - ba * h);
-}
-
 @fragment
 fn fs_main(in: FsOut) -> @location(0) vec4<f32> {
-    let gate = presence();
-    if (gate < 0.01) { return vec4<f32>(0.0); }
+    let gate = presence_fade();
     let uv = (in.uv - 0.5) * vec2<f32>(audio.aspect, 1.0);
-    let n = i32(clamp(floor(p(0u) * gate * 28.0), 0.0, 32.0));
-    let link = p(1u) * (0.7 + audio.mid * 0.6);
-    let lw = 0.0015 * p(4u);
-    var c = vec3<f32>(0.0);
-
-    for (var i = 0; i < 32; i = i + 1) {
-        if (i >= n) { break; }
-        let a = star_pos(f32(i));
-        let tw = 0.6 + 0.4 * sin(u.misc.x * 5.0 + f32(i) * 2.0) * p(2u);
-        let d = length(uv - a);
-        c = c + theme_color(p(6u)) * smoothstep(0.012, 0.0, d) * tw;
-        for (var j = i + 1; j < 32; j = j + 1) {
-            if (j >= n) { break; }
-            let b = star_pos(f32(j));
-            if (length(a - b) < link) {
-                let seg = sd_segment(uv, a, b);
-                c = c + theme_color(p(6u) + 0.2) * smoothstep(lw * 2.5, 0.0, seg) * 0.45 * gate;
-            }
-        }
-    }
-
-    c = c * p(5u) * gate;
+    let t = u.misc.x * 0.01 * (0.3 + p(3u));
+    var q = uv * 1.6 + vec2<f32>(t, -t * 0.6);
+    let warp = vec2<f32>(noise2(q * 1.3 + 4.1), noise2(q * 1.3 - 2.7));
+    q = q + warp * 0.35;
+    let n = noise2(q) * 0.55 + noise2(q * 2.1 + 9.0) * 0.3 + noise2(q * 4.3 - 3.0) * 0.15;
+    let cloud = smoothstep(-0.1, 0.8, n);
+    let lane = smoothstep(0.55, 0.0, abs(uv.y + uv.x * 0.25 + warp.y * 0.15));
+    var c = theme_color(p(6u) + 0.45 + n * 0.12) * cloud * (0.04 + lane * 0.06);
+    c = c + theme_color(p(6u) + 0.6) * 0.012 * (1.0 - length(uv));
+    c = c * p(5u) * gate * (0.8 + u.misc.y * 0.6);
     return vec4<f32>(max(c, vec3<f32>(0.0)), 1.0);
 }

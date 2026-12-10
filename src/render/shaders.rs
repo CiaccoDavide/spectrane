@@ -15,6 +15,8 @@ const EMBEDDED: &[(&str, &str)] = &[
     ("particles.wgsl", include_str!("../../shaders/particles.wgsl")),
     ("raymarch.wgsl", include_str!("../../shaders/raymarch.wgsl")),
     ("feedback.wgsl", include_str!("../../shaders/feedback.wgsl")),
+    ("glow.wgsl", include_str!("../../shaders/glow.wgsl")),
+    ("upscale.wgsl", include_str!("../../shaders/upscale.wgsl")),
 ];
 
 pub struct ShaderLibrary {

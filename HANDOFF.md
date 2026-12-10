@@ -12,6 +12,15 @@
 - **Music analysis**: beat confidence, half/eighth, transient/sustain, chroma/key, YIN F0, flatness on GPU + ModSource.
 - Prior: 26 scenes, 16 transitions, video chroma key + freehand exclude mask, wizard / Performance / Studio.
 
+### Performance / looks pass (2026-12-10)
+Mean scene cost at 2560×1440 on M2 Pro went from 13.1 → 4.0 ms/frame (scene + post). Benchmark:
+`B=$(ls -t target/release/deps/spectrane-* | rg -v '\.d$' | head -1); $B bench_scenes --ignored --nocapture`
+(`SPECTRANE_BENCH_SIZE`, `SPECTRANE_BENCH_FRAMES` override defaults).
+- **GlowCore** (`src/scenes/glow.rs`, `shaders/glow.wgsl`): CPU-built instanced additive capsules. Constellation, Capillary, Mycelium, SporeField, HelixWeave and SparseLines draw with it (optional FsCore backdrop) instead of per-pixel loops over every segment.
+- **FsCore::with_scale**: renders at reduced resolution plus a Catmull-Rom upscale while live; `FrameCtx.full_res` (set by offline render and Studio) forces full resolution for exports. Used by Raymarch, HyperFold (0.7) and Mitosis (0.75).
+- **Particles**: instanced triangle strips with dead-particle culling; live output draws half the simulated particles at double energy (the cost is raster-bound on primitive count); exports draw all 1M.
+- **Shader rewrites**: RainGlass (cell-based sliding drops + bokeh lens), Mitosis (3×3 neighbour search, no seams), StainedShatter (exact Voronoi lead lines, fracture lines), Topograph (one height evaluation, pixel-constant contours + index lines), CelMesh (smooth-union metaballs, bounding sphere, halftone backdrop), HyperFold (fixed: attractor was empty, scene rendered black), Dissolve/BurnAway transitions use 2D fBm.
+
 ### Docs entry
 Open [`docs/html/index.html`](docs/html/index.html) (or [`docs/index.html`](docs/index.html) redirect). Product overview: [`README.md`](README.md).
 
@@ -28,6 +37,7 @@ cargo build --release
 cargo test --release
 cargo run --release -- live
 # binary: target/release/spectrane
+./scripts/build_docs_media.sh   # curated clips + all 26 scene videos/stills + HTML
 ```
 
 ### Manual checks

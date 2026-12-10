@@ -22,14 +22,24 @@ fn fs_main(in: FsOut) -> @location(0) vec4<f32> {
     let uv = in.uv;
     let h = height_field(uv);
     let levels = max(p(2u), 3.0);
-    let band = fract(h * levels);
-    let e = 1.5 / audio.resolution.y;
-    let hx = height_field(uv + vec2<f32>(e, 0.0));
-    let hy = height_field(uv + vec2<f32>(0.0, e));
-    let grad = length(vec2<f32>(hx - h, hy - h));
-    let ridge = smoothstep(0.08 / p(0u), 0.0, abs(band - 0.5) / max(p(4u), 0.2) - grad * 8.0);
-    var c = theme_color(p(6u) + h * 0.25) * ridge * (0.6 + audio.mid);
-    c = c + theme_color(p(6u) + 0.4) * grad * 4.0 * gate * 0.25;
+    let x = h * levels;
+    // Screen-space derivatives give the contour gradient from one height evaluation,
+    // and keep line width constant in pixels regardless of slope.
+    let fw = max(fwidth(x), 1e-4);
+    let dist = abs(fract(x + 0.5) - 0.5) / fw;
+    let width = 0.6 * p(4u) / max(p(0u), 0.2) + 0.4;
+    let line = 1.0 - smoothstep(width, width + 1.2, dist);
+    // Every fifth contour is an index line: brighter and heavier, like a printed topo map.
+    let index = step(abs(fract(x / 5.0 + 0.1) - 0.1), 0.5 / 5.0 * 0.4);
+    let index_line = 1.0 - smoothstep(width * 1.8, width * 1.8 + 1.2, dist);
+    let slope = clamp(length(vec2<f32>(dpdx(h), dpdy(h))) * audio.resolution.y * 0.25, 0.0, 1.0);
+
+    let tint = theme_color(p(6u) + h * 0.25);
+    var c = tint * line * (0.45 + audio.mid * 0.8);
+    c = c + theme_color(p(6u) + 0.1 + h * 0.25) * index_line * index * (0.6 + audio.mid);
+    // Hypsometric wash between lines plus slope shading so the relief reads in depth.
+    c = c + theme_color(p(6u) + 0.4 + h * 0.15) * (0.015 + h * 0.035) * (1.0 - slope * 0.5);
+    c = c + theme_color(p(6u) + 0.4) * slope * 0.12 * gate;
     c = c * p(5u) * gate;
     return vec4<f32>(max(c, vec3<f32>(0.0)), 1.0);
 }

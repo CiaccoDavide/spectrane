@@ -32,9 +32,20 @@ render() {
     --duration "$dur" \
     --crf 23 \
     --codec h264
-  local mid
-  mid="$(python3 -c "print(max(0.5, float('$dur') * 0.45))")"
-  ffmpeg -y -loglevel error -ss "$mid" -i "$out" -frames:v 1 "$shot"
+  # Still: brightest frame among times where demo audio clears the presence knee.
+  python3 - "$ROOT" "$AUD/$audio" "$out" "$shot" "$dur" <<'PY'
+import importlib.util, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location(
+    "shots", root / "scripts" / "render_manual_scene_shots.py"
+)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+audio, mp4, shot, dur = Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), float(sys.argv[5])
+t = mod.pick_still_from_video(mp4, audio, dur, shot)
+print(f"  still@{t:.2f}s → {shot.name}")
+PY
 }
 
 # Curated showcase set from the docs plan.
@@ -54,4 +65,11 @@ render "cel-mesh"              "kick-pulse.wav"   "13-cel-sunset.ron"     6
 # README hero GIF: 2×2 grid × 3 banks (12 looks) + center Ice-HUD panel/spectrum.
 python3 "$ROOT/scripts/build_showcase_gif.py"
 
-echo "docs media ready under docs/media/{videos,shots}"
+# Product manual: catalog → settings cards → per-scene demo videos + presence stills → MD pages → HTML.
+python3 "$ROOT/scripts/dump_manual_catalog.py"
+python3 "$ROOT/scripts/render_settings_cards.py"
+python3 "$ROOT/scripts/render_manual_scene_shots.py" --force
+python3 "$ROOT/scripts/build_manual_pages.py"
+python3 "$ROOT/scripts/build_docs_site.py"
+
+echo "docs media ready under docs/media/{videos,shots} (+ HTML rebuilt)"

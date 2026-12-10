@@ -54,6 +54,9 @@ a:hover { color: #b8e4f4; text-decoration: underline; }
 }
 .nav a:hover, .nav a.active { color: var(--text); background: var(--bg2); text-decoration: none; }
 .nav a.active { border-left: 2px solid var(--ice); padding-left: calc(0.5rem - 2px); }
+.nav .sub { list-style: none; padding: 0.15rem 0 0.5rem 0.65rem; margin: 0 0 0.35rem; border-left: 1px solid var(--line); }
+.nav .sub a { font-size: 0.78rem; padding: 0.2rem 0.45rem; color: var(--muted); }
+.nav .sub a.active { color: var(--text); background: var(--bg2); }
 .main { padding: 2rem 2.5rem 4rem; max-width: 920px; }
 .content h1 { font-family: var(--font-display); font-weight: 600; font-size: 2rem;
   letter-spacing: -0.02em; margin: 0 0 1rem; color: #e8eef5; }
