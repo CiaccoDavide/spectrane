@@ -51,21 +51,7 @@ render "liminal-rooms"         "pad-swell.wav"    "11-liminal-mono.ron"   8
 render "pigment-wash"          "pad-swell.wav"    "12-pigment-paper.ron"  6
 render "cel-mesh"              "kick-pulse.wav"   "13-cel-sunset.ron"     6
 
-# README hero GIF from particles trailer (~2.5s, 480w, palette-optimized).
-TRAILER="$VID/particles-trailer.mp4"
-GIF="$SHOT/showcase.gif"
-if [[ -f "$TRAILER" ]]; then
-  echo "→ showcase.gif"
-  PAL="$(mktemp -t spectrane-gif-palette).png"
-  ffmpeg -y -loglevel error -ss 1.2 -t 2.5 -i "$TRAILER" \
-    -vf "fps=10,scale=480:-1:flags=lanczos,palettegen=max_colors=128:stats_mode=diff" \
-    "$PAL"
-  ffmpeg -y -loglevel error -ss 1.2 -t 2.5 -i "$TRAILER" -i "$PAL" \
-    -filter_complex "[0:v]fps=10,scale=480:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" \
-    "$GIF"
-  rm -f "$PAL"
-else
-  echo "skip showcase.gif (missing $TRAILER)"
-fi
+# README hero GIF: 2×2 grid × 3 banks (12 looks) + center Ice-HUD panel/spectrum.
+python3 "$ROOT/scripts/build_showcase_gif.py"
 
 echo "docs media ready under docs/media/{videos,shots}"
